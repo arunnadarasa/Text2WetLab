@@ -1,0 +1,273 @@
+{
+  "title": "NHS GMS 24-Patient Pre-Treatment DPYD and ctDNA 1.2x SPRI Magnetic-Bead Purification",
+  "containers": [
+    {
+      "name": "patient_pcr_plate",
+      "kind": "plate_96",
+      "description": "96-well plate with 50 µL patient DPYD/ctDNA PCR reactions in A1:C8",
+      "assumed": false
+    },
+    {
+      "name": "spri_beads_reservoir",
+      "kind": "reservoir",
+      "description": "Paramagnetic SPRI / AMPure XP bead suspension (1.2x ratio)",
+      "assumed": false
+    },
+    {
+      "name": "ethanol_80_reservoir",
+      "kind": "reservoir",
+      "description": "Freshly prepared 80% molecular-grade ethanol",
+      "assumed": false
+    },
+    {
+      "name": "te_elution_reservoir",
+      "kind": "reservoir",
+      "description": "Low-EDTA Tris-HCl pH 8.0 elution buffer",
+      "assumed": false
+    },
+    {
+      "name": "liquid_waste",
+      "kind": "waste",
+      "description": "Biohazard supernatant and ethanol waste trough",
+      "assumed": true
+    },
+    {
+      "name": "diagnostic_elution_plate",
+      "kind": "plate_96",
+      "description": "Clean barcoded 96-well diagnostic plate receiving purified patient DPYD DNA",
+      "assumed": false
+    }
+  ],
+  "initial_contents": [
+    {
+      "container": "patient_pcr_plate",
+      "wells": [
+        "A1:C8"
+      ],
+      "reagent": "patient_dpyd_amplicon",
+      "volume_ul": 50,
+      "assumed": false
+    },
+    {
+      "container": "spri_beads_reservoir",
+      "wells": [],
+      "reagent": "spri_paramagnetic_beads",
+      "volume_ul": null,
+      "assumed": false
+    },
+    {
+      "container": "ethanol_80_reservoir",
+      "wells": [],
+      "reagent": "ethanol_80pct",
+      "volume_ul": null,
+      "assumed": false
+    },
+    {
+      "container": "te_elution_reservoir",
+      "wells": [],
+      "reagent": "low_edta_te_buffer",
+      "volume_ul": null,
+      "assumed": false
+    }
+  ],
+  "steps": [
+    {
+      "kind": "transfer",
+      "source": "spri_beads_reservoir",
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": 60,
+      "reagent": "spri_paramagnetic_beads",
+      "mix_cycles": 8,
+      "action": "",
+      "source_quote": "add 60 µL (1.2×) SPRI beads to each 50 µL patient reaction in A1:C8 and mix 8 times",
+      "assumed": false,
+      "note": "1.2x ratio retains short 120–180 bp DPYD/ctDNA fragments; fresh tip per patient mandatory (DCB0129)"
+    },
+    {
+      "kind": "manual",
+      "source": null,
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Incubate patient_pcr_plate 5 min at room temperature for ctDNA/DPYD amplicon binding",
+      "source_quote": "incubate 5 min at room temperature",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "manual",
+      "source": null,
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Engage magnetic stand for 5 min until paramagnetic bead pellets clear",
+      "source_quote": "place on magnet 5 min until clear",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "patient_pcr_plate",
+      "source_wells": [
+        "A1:C8"
+      ],
+      "dest": "liquid_waste",
+      "dest_wells": [],
+      "volume_ul": 110,
+      "reagent": "unbound_supernatant",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "aspirate 110 µL supernatant to waste using a fresh tip per patient well",
+      "assumed": false,
+      "note": "50 + 60 = 110 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "ethanol_80_reservoir",
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": 180,
+      "reagent": "ethanol_80pct",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "dispense 180 µL of 80% ethanol into A1:C8 (Wash 1)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "patient_pcr_plate",
+      "source_wells": [
+        "A1:C8"
+      ],
+      "dest": "liquid_waste",
+      "dest_wells": [],
+      "volume_ul": 180,
+      "reagent": "ethanol_wash_1",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "remove 180 µL Wash 1 completely to waste",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "ethanol_80_reservoir",
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": 180,
+      "reagent": "ethanol_80pct",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "dispense 180 µL of 80% ethanol into A1:C8 (Wash 2)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "patient_pcr_plate",
+      "source_wells": [
+        "A1:C8"
+      ],
+      "dest": "liquid_waste",
+      "dest_wells": [],
+      "volume_ul": 180,
+      "reagent": "ethanol_wash_2",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "remove 180 µL Wash 2 completely to waste",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "manual",
+      "source": null,
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Air-dry bead pellets 5 min at room temperature and disengage magnet",
+      "source_quote": "air-dry 5 min, remove from magnet",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "te_elution_reservoir",
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": 40,
+      "reagent": "low_edta_te_buffer",
+      "mix_cycles": 8,
+      "action": "",
+      "source_quote": "elute in 40 µL low-EDTA TE buffer with 8 resuspension mixes",
+      "assumed": false,
+      "note": "Fresh tip per patient well"
+    },
+    {
+      "kind": "manual",
+      "source": null,
+      "source_wells": [],
+      "dest": "patient_pcr_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Incubate 2 min, re-engage magnet 3 min until clear",
+      "source_quote": "incubate 2 min and engage magnet 3 min",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "patient_pcr_plate",
+      "source_wells": [
+        "A1:C8"
+      ],
+      "dest": "diagnostic_elution_plate",
+      "dest_wells": [
+        "A1:C8"
+      ],
+      "volume_ul": 35,
+      "reagent": "purified_patient_dpyd_dna",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "transfer 35 µL bead-free eluate into matching A1:C8 wells of diagnostic_elution_plate",
+      "assumed": false,
+      "note": "Leaves 5 µL dead volume to prevent paramagnetic bead carryover into Sanger/NGS"
+    }
+  ],
+  "assumptions": [
+    "24 patient samples occupy wells A1:C8 (3 rows x 8 columns) on patient_pcr_plate and map 1-to-1 to diagnostic_elution_plate A1:C8.",
+    "NHS DCB0129 Hazard Control: Any reuse of a tip across patient wells causes cross-patient mutant allele carryover (false-positive DPYD deficiency call) and fails tips_and_contamination."
+  ]
+}

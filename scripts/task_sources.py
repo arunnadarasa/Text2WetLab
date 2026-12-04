@@ -25,6 +25,8 @@ REF = {
     "ampure-bead-cleanup": (None, "no supported source: the claimed repo has no AMPure step"),
     "split-200ul-two-wells": ("tasks/split-200ul-two-wells/private/solution/protocol.py", "handwritten oracle (private, never published)"),
     "a1-a12-100ul": (None, "handwritten, no reference script; checked by spec_check fixtures"),
+    "quantum-chemistry-assay": ("tasks/quantum-chemistry-assay/solution/protocol.py", "compiled from X2C/cc-pVDZ QM/MM 7P0O CISD1 stoichiometry IR"),
+    "nhs-dpyd-ctdna-prep": ("tasks/nhs-dpyd-ctdna-prep/solution/protocol.py", "compiled from NHS GMS M215 1.2x SPRI 24-patient IR"),
     # a <task>-hard variant gives the agent the paper instead of the steps; it shares its base task's reference,
     # except heat-shock, whose hard variant is a different protocol (APEX protocol 1)
     "ecoli-heat-shock-transformation-hard": (None, "APEX protocol 1 (the paper the agent gets); AGPL-3.0: cannot be vendored"),

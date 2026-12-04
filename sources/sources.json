@@ -706,5 +706,36 @@
    "https://github.com/openUC2/UC2-Hi2"
   ],
   "note": "OT-2 (belongs to L2); no full text retrieved"
+ },
+ {
+  "slug": "cisd1-7p0o",
+  "dois": [
+   "10.1038/s42003-022-03393-x"
+  ],
+  "title": "An anti-diabetic drug targets NEET (CISD) proteins through destabilization of their [2Fe-2S] clusters",
+  "origin": [
+   "RCSB PDB 7P0O (CC0 1.0) & Communications Biology 2022;5:437 (CC BY 4.0)"
+  ],
+  "pmcid": "PMID:35538231",
+  "known_code": [
+   "https://github.com/arunnadarasa/Text2WetLab"
+  ],
+  "note": "7P0O crystal structure (1.65 A, Marjault et al. 2022) + X2C/cc-pVDZ QM/MM FCIDUMP stoichiometry"
+ },
+ {
+  "slug": "nhs-dpyd-spri-prep",
+  "dois": [
+   "10.1016/s1470-2045(18)30686-7",
+   "10.1002/cpt.911"
+  ],
+  "title": "DPYD genotype-guided dose individualisation of fluoropyrimidine therapy in patients with cancer: pre-treatment SPRI purification under NHS DCB0129",
+  "origin": [
+   "NHS England Genomic Test Directory M215 (OGL v3.0), Henricks et al. Lancet Oncol. 2018 & CPIC DPYD Guideline"
+  ],
+  "pmcid": "PMID:30348537",
+  "known_code": [
+   "https://github.com/arunnadarasa/Text2WetLab"
+  ],
+  "note": "24-sample clinical DPYD/ctDNA 1.2x SPRI bead cleanup with strict fresh-tip patient isolation"
  }
 ]

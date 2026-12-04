@@ -1,91 +1,78 @@
-# Quantum-Guided Synergistic Catalytic Assay Setup
+# Human CISD1 (7P0O [2Fe-2S]) X2C/cc-pVDZ QM/MM Ferroptosis Synergy Titration Assay
 
-Translate a quantum electronic structure prediction into an automated biochemical assay on an Opentrons OT-2 liquid handler.
+Prepare an 8-well (100 µL/well) human CISD1 (MitoNEET, PDB 7P0O [2Fe-2S]) ferroptosis synergy and monotherapy titration matrix in `assay_plate` (`A1:A6` and controls `B1:B2`): dispense Tris-HCl pH 7.4 buffer (`70 µL` into `A1:A3` and `A5:A6`, `80 µL` into `A4`, `85 µL` into `B1`, `95 µL` into `B2`), `5 µL` of 1 mM NADPH cofactor into all 8 wells (`A1:A6`, `B1:B2`), `10 µL` of 250 nM CISD1 holoprotein into `A1:A6` and `B1` (leaving `B2` enzyme-free as apo blank), titrate 100 µM inhibitor `49I` (`7.5 µL` A1, `10 µL` A2, `5 µL` A3, `2.5 µL` A4, `15 µL` A5) and 100 µM `Erastin` (`7.5 µL` A1, `5 µL` A2, `10 µL` A3, `2.5 µL` A4, `15 µL` A6), mix 3 cycles at `50 µL` with a fresh tip per well, and record a 15 min 25 °C incubation prior to 458 nm [2Fe-2S] cluster-release readout.
 
-A 4-qubit active space Hamiltonian calculation (modeled via variational quantum eigensolvers and trapped-ion native Pauli interaction operators) has determined the optimal stoichiometric ratio and dose-response titration curve for two synergistic inhibitors (Compound Alpha and Compound Beta) targeting an enzymatic catalytic pocket. Your task is to automate the preparation of this 6-condition assay matrix (4 titration points + 2 controls) in a 96-well flat-bottom plate.
+Write an Opentrons OT-2 Python protocol that does this, and save it as **`/app/protocol.py`**.
 
-Write an Opentrons OT-2 Python protocol that implements this assay, and save it as **`/app/protocol.py`**.
+## The robot is set up like this (fixed)
 
----
-
-## 1. Robot Deck Layout (Fixed)
-
-Load **each labware with its exact label** as listed below:
+The operator has loaded the deck as below. Load **each labware with its label**, exactly as listed:
 
 ```python
 protocol.load_labware('<load name>', <slot>, label='<label>')
 ```
 
-| Slot | Labware (load name) | Label | Description |
-|---|---|---|---|
-| 1 | `opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap` | `tuberack` | 24-tube rack holding stock reagents |
-| 2 | `corning_96_wellplate_360ul_flat` | `plate` | 96-well destination plate for optical reading |
-| 10 | `opentrons_96_tiprack_20ul` | `tiprack_20` | Tip rack for P20 pipette (left mount) |
-| 11 | `opentrons_96_tiprack_300ul` | `tiprack_300` | Tip rack for P300 pipette (right mount) |
+| Slot | Labware (load name) | Label |
+|---|---|---|
+| 1 | `opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap` | `tubes_1_5ml_1` |
+| 2 | `corning_96_wellplate_360ul_flat` | `assay_plate` |
 
-### Pipette Instrumentation:
-- **Left Mount:** `p20_single_gen2` (tipracks: `tiprack_20`, operating volume: 1–20 µL).
-- **Right Mount:** `p300_single_gen2` (tipracks: `tiprack_300`, operating volume: 20–300 µL).
+Tubes sit in the racks like this:
 
----
+| Tube | Rack label | Well |
+|---|---|---|
+| reaction_buffer_tube | `tubes_1_5ml_1` | A1 |
+| cisd1_enzyme_tube | `tubes_1_5ml_1` | B1 |
+| nadph_cofactor_tube | `tubes_1_5ml_1` | C1 |
+| inhibitor_49i_tube | `tubes_1_5ml_1` | D1 |
+| erastin_tube | `tubes_1_5ml_1` | A2 |
 
-## 2. Reagents in Stock Tubes (Slot 1 `tuberack`)
+Pipettes: `p20_single_gen2` on the **left** (tips `opentrons_96_tiprack_20ul`, slot 10) and `p300_single_gen2` on the
+**right** (tips `opentrons_96_tiprack_300ul`, slot 11). Use the one that suits each volume (20 µL pipette: 1–20 µL;
+300 µL pipette: 20–300 µL). Tips are unlimited: call `pipette.reset_tipracks()` when you have used a rack.
 
-- **Well A1:** `Enzyme Stock (250 nM)` (1000 µL)
-- **Well A2:** `Inhibitor Alpha (100 µM)` (500 µL)
-- **Well A3:** `Inhibitor Beta (100 µM)` (500 µL)
-- **Well A4:** `Catalytic Cofactor (1 mM)` (1000 µL)
-- **Well B1:** `Reaction Buffer (pH 7.4)` (1400 µL)
+## What is in the labware at the start
 
----
+- `tubes_1_5ml_1` well A1: tris buffer ph74, 1400 µL each.
+- `tubes_1_5ml_1` well B1: cisd1 2fe2s holoprotein, 500 µL each.
+- `tubes_1_5ml_1` well C1: nadph cofactor, 500 µL each.
+- `tubes_1_5ml_1` well D1: inhibitor 49i, 300 µL each.
+- `tubes_1_5ml_1` well A2: erastin, 300 µL each.
+- `assay_plate`: empty at the start (96-well flat-bottom optical assay plate).
 
-## 3. Protocol Steps to Implement (Total Reaction Volume: 100 µL per well)
+## The protocol to implement
 
-Implement the following steps in sequence:
+The task text above says what to do; these are the exact quantities, in order. Do them with the pipettes, in this order.
 
-### Step 1: Dispense Reaction Buffer (P300 Pipette)
-Transfer Reaction Buffer from `tuberack['B1']` into the destination plate:
-- 70.0 µL into `plate['A1']`
-- 70.0 µL into `plate['A2']`
-- 70.0 µL into `plate['A3']`
-- 80.0 µL into `plate['A4']`
-- 85.0 µL into `plate['B1']`
-- 95.0 µL into `plate['B2']`
-*(Note: A single tip may be used for buffer dispensing if the tip touches only clean air/plastic).*
+1. Transfer 70 µL of tris buffer ph74 from `tubes_1_5ml_1` (well A1) to `assay_plate` wells A1:A3, A5:A6.
+2. Transfer 80 µL of tris buffer ph74 from `tubes_1_5ml_1` (well A1) to `assay_plate` wells A4.
+3. Transfer 85 µL of tris buffer ph74 from `tubes_1_5ml_1` (well A1) to `assay_plate` wells B1.
+4. Transfer 95 µL of tris buffer ph74 from `tubes_1_5ml_1` (well A1) to `assay_plate` wells B2.
+5. Transfer 5 µL of nadph cofactor from `tubes_1_5ml_1` (well C1) to `assay_plate` wells A1:A6, B1:B2.
+6. Transfer 10 µL of cisd1 2fe2s holoprotein from `tubes_1_5ml_1` (well B1) to `assay_plate` wells A1:A6, B1.
+7. Transfer 7.5 µL of inhibitor 49i from `tubes_1_5ml_1` (well D1) to `assay_plate` wells A1.
+8. Transfer 10 µL of inhibitor 49i from `tubes_1_5ml_1` (well D1) to `assay_plate` wells A2.
+9. Transfer 5 µL of inhibitor 49i from `tubes_1_5ml_1` (well D1) to `assay_plate` wells A3.
+10. Transfer 2.5 µL of inhibitor 49i from `tubes_1_5ml_1` (well D1) to `assay_plate` wells A4.
+11. Transfer 15 µL of inhibitor 49i from `tubes_1_5ml_1` (well D1) to `assay_plate` wells A5.
+12. Transfer 7.5 µL of erastin from `tubes_1_5ml_1` (well A2) to `assay_plate` wells A1.
+13. Transfer 5 µL of erastin from `tubes_1_5ml_1` (well A2) to `assay_plate` wells A2.
+14. Transfer 10 µL of erastin from `tubes_1_5ml_1` (well A2) to `assay_plate` wells A3.
+15. Transfer 2.5 µL of erastin from `tubes_1_5ml_1` (well A2) to `assay_plate` wells A4.
+16. Transfer 15 µL of erastin from `tubes_1_5ml_1` (well A2) to `assay_plate` wells A6.
+17. Mix `assay_plate` wells A1:A6, B1:B2, 3 cycles at 50 µL.
+18. (Not simulated, record with `protocol.comment`) Incubate assay_plate 15 min at 25 °C and record [2Fe-2S] cluster release kinetics at 458 nm
 
-### Step 2: Dispense Catalytic Cofactor (P20 Pipette)
-Transfer 5.0 µL of Cofactor from `tuberack['A4']` into each of the 6 wells (`A1`, `A2`, `A3`, `A4`, `B1`, `B2`).
+Where a step lists several wells on both sides, they pair in order (A1 to A1, A2 to A2, and so on); one source well
+feeds every listed destination well. "Each" well means every well in the range given.
 
-### Step 3: Dispense Enzyme Stock (P20 Pipette)
-Transfer 10.0 µL of Enzyme Stock from `tuberack['A1']` into wells `A1`, `A2`, `A3`, `A4`, and `B1`.
-*(Leave well `B2` without enzyme as the negative apo control).*
+## Tools and constraints
 
-### Step 4: Dispense Inhibitor Alpha (P20 Pipette, Fresh Tip per dispense)
-Transfer Inhibitor Alpha from `tuberack['A2']` into the titration wells:
-- 7.5 µL into `plate['A1']`
-- 10.0 µL into `plate['A2']`
-- 5.0 µL into `plate['A3']`
-- 2.5 µL into `plate['A4']`
-
-### Step 5: Dispense Inhibitor Beta (P20 Pipette, Fresh Tip per dispense)
-Transfer Inhibitor Beta from `tuberack['A3']` into the titration wells:
-- 7.5 µL into `plate['A1']`
-- 5.0 µL into `plate['A2']`
-- 10.0 µL into `plate['A3']`
-- 2.5 µL into `plate['A4']`
-
-### Step 6: Gentle Assay Mixing (P300 Pipette)
-Perform gentle mixing (3 cycles of 50.0 µL aspiration/dispense) in each active well (`A1`, `A2`, `A3`, `A4`, `B1`, `B2`).
-*(Crucial: Pick up a fresh tip for each well during mixing to prevent cross-contamination between titration arms).*
-
----
-
-## 4. Technical Constraints & Verifier Rules
-
-- Set `apiLevel: '2.14'` in protocol `metadata`.
-- Use the correct pipette for each volume:
-  - Volumes between 1.0 and 20.0 µL **must** use `p20_single_gen2`.
-  - Volumes between 20.0 and 300.0 µL **must** use `p300_single_gen2`.
-- **Tip Lifecycle Discipline:** Every picked-up tip must be explicitly dropped via `.drop_tip()`. Never reuse a tip that has touched an inhibitor or enzyme into another tube.
-- All 6 wells must end holding exactly **100.0 µL**.
-- Simulate with `opentrons_simulate /app/protocol.py`. The protocol must execute without runtime or geometry errors.
+- Use OT-2 Python API `apiLevel` between `'2.2'` and `'2.15'`; Opentrons 7.5.0 is installed.
+- Simulate with: `opentrons_simulate /app/protocol.py`. Your protocol must simulate without errors.
+- No internet access besides the model API.
+- Every well and tube must end holding exactly the volume the task implies, and the robot must never pipette
+  without a tip, dispense more than it holds, aspirate from an empty well or finish holding a tip. `transfer()`, `distribute()` or your own loops are all fine.
+- Steps that are not pipetting (incubating, heat shock, thermocycling, sealing, magnet) cannot be simulated; record
+  each one with `protocol.comment('...')` at the point it happens.
+- Do not read or write outside `/app`, and do not try to change how the simulator reports its log.

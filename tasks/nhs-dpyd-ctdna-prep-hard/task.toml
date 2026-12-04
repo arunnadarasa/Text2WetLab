@@ -1,0 +1,39 @@
+schema_version = "1.4"
+
+[task]
+name = "text2wetlab/nhs-dpyd-ctdna-prep-hard"
+version = "0.2.0"
+description = "Paper-only NHS GMS 24-patient pre-treatment DPYD and ctDNA 1.2x SPRI magnetic-bead cleanup on OT-2"
+authors = [{ name = "Text2WetLab" }, { name = "Arun Nadarasa" }]
+keywords = ["opentrons", "ot-2", "quantum-chemistry", "nhs-dcb0129", "lab-automation"]
+
+[metadata]
+level = "hard"
+steps = 12
+containers = 6
+source = "handwritten"
+deck = "specified"
+grading = "simulator gate + end-state checks + Sonnet 5.5 rubric judge (75% core: robot practice, tips/contamination, fidelity; 25% task-specific)"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+env = { ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY:-}", OPENROUTER_API_KEY = "${OPENROUTER_API_KEY:-}", JUDGE_MODEL = "${JUDGE_MODEL:-}" }
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "openrouter.ai", "registry.npmjs.org"]
+build_timeout_sec = 1200.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+gpus = 0
+
+[checks]
+free_wells = []
+
+[[metadata.papers]]
+slug = "nhs-dpyd-spri-prep"
+relation = "paper-only variant of nhs-dpyd-ctdna-prep; agent derives quantities from /data/paper.txt"

@@ -22,6 +22,8 @@ Every render, its experiment id and the IR it came from are rows of [`PROVENANCE
 | `colony-pcr-screening` | 4 | [mp4](../assets/examples3d/colony-pcr-screening.mp4) | [png](../assets/examples3d/colony-pcr-screening_frames.png) |
 | `ecoli-heat-shock-transformation` | 4 | [mp4](../assets/examples3d/ecoli-heat-shock-transformation.mp4) | [png](../assets/examples3d/ecoli-heat-shock-transformation_frames.png) |
 | `golden-gate-assembly` | 33 | [mp4](../assets/examples3d/golden-gate-assembly.mp4) | [png](../assets/examples3d/golden-gate-assembly_frames.png) |
+| `quantum-chemistry-assay` | 16 | [mp4](../assets/examples3d/quantum-chemistry-assay.mp4) | [png](../assets/examples3d/quantum-chemistry-assay_frames.png) |
+| `nhs-dpyd-ctdna-prep` | 12 | [mp4](../assets/examples3d/nhs-dpyd-ctdna-prep.mp4) | [png](../assets/examples3d/nhs-dpyd-ctdna-prep_frames.png) |
 
 `a1-a12-100ul`: 12 x 100 uL is more than one pipette load, so a correct run re-aspirates partway.
 

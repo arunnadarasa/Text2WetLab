@@ -1,0 +1,56 @@
+{
+  "ledger": "LEDGER_A_UPSTREAM_BIOTECH_RD_ENPV",
+  "never_mixed_with_nhs_inmb": true,
+  "target_program": "7P0O Human CISD1 [2Fe-2S] Ferroptosis Selective Inhibitor (CTA Preclinical Program)",
+  "wacc_discount_rate": 0.105,
+  "ot2_wetlab_waste_model": {
+    "annual_screening_plates": 180,
+    "cost_per_ruined_ot2_plate_gbp": 592.0,
+    "cost_breakdown_gbp": {
+      "recombinant_cisd1_2fe2s_protein": 285.0,
+      "inhibitor_49i_erastin_stocks": 95.0,
+      "corning_96well_and_ot2_filter_tips": 42.0,
+      "bench_scientist_rework_2p5h": 170.0
+    },
+    "unshielded_llm_failure_rate": 0.36,
+    "verifier_gated_residual_failure_rate": 0.015,
+    "ruined_plates_avoided_per_year": 62.1,
+    "annual_wetlab_waste_avoided_gbp": 36763.2
+  },
+  "baseline_conventional_rd": {
+    "enpv_gbp_m": 2.3683,
+    "pv_expected_costs_gbp_m": 17.2782,
+    "pv_expected_launch_value_gbp_m": 19.6466,
+    "cumulative_launch_probability_pct": 1.497,
+    "time_to_launch_yr": 11.65
+  },
+  "quantum_ot2_zero_ptrs_lift_floor": {
+    "enpv_gbp_m": 2.5133,
+    "pv_expected_costs_gbp_m": 17.6298,
+    "pv_expected_launch_value_gbp_m": 20.1431,
+    "cumulative_launch_probability_pct": 1.497,
+    "time_to_launch_yr": 11.4,
+    "delta_enpv_gbp_m": 0.145
+  },
+  "quantum_ot2_base_case": {
+    "enpv_gbp_m": 3.0274,
+    "pv_expected_costs_gbp_m": 17.7452,
+    "pv_expected_launch_value_gbp_m": 20.7726,
+    "cumulative_launch_probability_pct": 1.5437,
+    "time_to_launch_yr": 11.4,
+    "delta_enpv_gbp_m": 0.6591
+  },
+  "quantum_ot2_upside_case": {
+    "enpv_gbp_m": 3.6065,
+    "pv_expected_costs_gbp_m": 18.0643,
+    "pv_expected_launch_value_gbp_m": 21.6709,
+    "cumulative_launch_probability_pct": 1.5905,
+    "time_to_launch_yr": 11.275,
+    "delta_enpv_gbp_m": 1.2382
+  },
+  "wacc_sensitivity_delta_enpv_gbp_m": {
+    "wacc_8.5pct": 0.8417,
+    "wacc_10.5pct": 0.6591,
+    "wacc_12.0pct": 0.5343
+  }
+}

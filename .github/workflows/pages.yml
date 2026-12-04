@@ -7,11 +7,14 @@ on:
     branches: [main]
     paths:
       - index.html
+      - quantum-wetlab-studio.html
       - plr_*.html
       - docs/**
       - assets/**
-      - results/runs/**
+      - results/**
+      - sources/cisd1-7p0o/**
       - manuscript/**
+      - manuscript_quantum_nhs/**
       - scripts/build_site.py
       - .github/workflows/pages.yml
   workflow_dispatch:

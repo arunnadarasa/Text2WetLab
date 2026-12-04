@@ -1,0 +1,35 @@
+{
+ "level": "hard",
+ "core": [
+  {
+   "id": "robot_practice",
+   "text": "Sound OT-2 practice: a valid apiLevel and metadata; every volume handled by a pipette whose range covers it (nothing below its minimum or above its maximum); no well filled beyond its capacity; modules and labware used as intended; nothing physically unsafe or nonsensical (e.g. pipetting from or into the wrong labware, or needless extra handling that puts samples at risk)."
+  },
+  {
+   "id": "tips_and_contamination",
+   "text": "Never aspirates, dispenses or mixes without a tip attached, and drops every tip so that no tip is left on a pipette at the end of the run. A fresh tip whenever the pipette moves on to a different sample, template or stock that carryover would contaminate, and no cross-contamination of samples or reagent stocks. A fresh tip whenever touching a different sample well (bead mixing, supernatant removal, ethanol removal, elution mixing, recovery); one tip may dispense a reagent into several wells only if it never aspirates from them."
+  },
+  {
+   "id": "fidelity_to_paper",
+   "text": "All-or-nothing bonus for fidelity to /data/paper.txt and the brief: every step, concentration, stoichiometric ratio, incubation/magnet step, and tip-isolation constraint stated in the paper is accurately implemented without hallucinated steps or omissions."
+  }
+ ],
+ "task": [
+  {
+   "id": "buffer_and_cofactor",
+   "text": "Correct buffer fill (70 uL in A1:A3 & A5:A6, 80 uL in A4, 85 uL in B1, 95 uL in B2) and 5 uL NADPH into all 8 wells (A1:A6, B1:B2)."
+  },
+  {
+   "id": "holo_vs_apo_controls",
+   "text": "10 uL CISD1 [2Fe-2S] holoprotein added to A1:A6 and B1, and omitted from B2 (apo control)."
+  },
+  {
+   "id": "qmmm_synergy_titration",
+   "text": "Exact 49I (7.5, 10, 5, 2.5, 15 uL in A1..A5) and Erastin (7.5, 5, 10, 2.5, 15 uL in A1..A4, A6) doses bringing all 8 wells to 100 uL."
+  },
+  {
+   "id": "fresh_tip_mixing_and_readout",
+   "text": "3-cycle 50 uL mixing with a fresh tip per well across A1:A6, B1:B2, followed by a 15 min 25 C 458 nm incubation comment."
+  }
+ ]
+}

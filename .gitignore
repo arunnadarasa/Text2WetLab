@@ -36,3 +36,5 @@ sources/uc2-hi2/pipeline/paper.json
 .env
 _site/
 manuscript/*.pdf
+manuscript_quantum_nhs/*.pdf
+manuscript_quantum_nhs/previews/

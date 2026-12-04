@@ -23,7 +23,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PROTOCOL = ROOT / "tasks" / "quantum-chemistry-assay" / "solution" / "protocol.py"
-DATA_FILE = ROOT / "tasks" / "quantum-chemistry-assay" / "data" / "quantum_catalytic_parameters.json"
 
 
 def verify_quantum_protocol(protocol_path: Path):

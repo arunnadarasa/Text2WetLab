@@ -2,19 +2,18 @@ schema_version = "1.4"
 
 [task]
 name = "text2wetlab/quantum-chemistry-assay"
-version = "0.1.0"
-description = "Automated Opentrons OT-2 execution of a quantum-chemistry-derived synergistic enzyme inhibition assay"
-authors = [{ name = "Text2WetLab Quantum Biology Initiative" }]
-keywords = ["opentrons", "ot-2", "quantum-chemistry", "synergy-assay", "lab-automation", "pytket", "quantinuum"]
+version = "0.2.0"
+description = "Opentrons OT-2 execution of a 7P0O CISD1 [2Fe-2S] X2C/cc-pVDZ QM/MM ferroptosis synergy assay"
+authors = [{ name = "Text2WetLab" }, { name = "Arun Nadarasa" }]
+keywords = ["opentrons", "ot-2", "quantum-chemistry", "nhs-dcb0129", "lab-automation"]
 
 [metadata]
 level = "easy"
-vagueness = "V1"
-steps = 6
-containers = 3
-source = "quantum-chemistry-synthesis"
+steps = 18
+containers = 6
+source = "handwritten"
 deck = "specified"
-grading = "simulator gate + 6-point robotics AST check + tip lifecycle discipline + concentration boundary verification"
+grading = "simulator gate + end-state checks + Sonnet 5.5 rubric judge (75% core: robot practice, tips/contamination, fidelity; 25% task-specific)"
 
 [agent]
 timeout_sec = 1800.0
@@ -33,4 +32,8 @@ storage_mb = 10240
 gpus = 0
 
 [checks]
-free_wells = ["plate"]
+free_wells = []
+
+[[metadata.papers]]
+slug = "cisd1-7p0o"
+relation = "derived from RCSB 7P0O (Marjault et al. 2022, PMID:35538231) and PySCF X2C/cc-pVDZ QM/MM DMRG stoichiometry"

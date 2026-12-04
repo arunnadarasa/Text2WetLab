@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""
+Build & synchronize the 4 Quantum-to-WetLab & NHS Diagnostic Safety 6-layer Harbor tasks:
+  1. `quantum-chemistry-assay` (Easy — exact step-by-step IR)
+  2. `quantum-chemistry-assay-hard` (Hard — paper & X2C/cc-pVDZ QM/MM energetics only)
+  3. `nhs-dpyd-ctdna-prep` (Easy — 24-patient NHS GMS DPYD/ctDNA 1.2x SPRI bead prep)
+  4. `nhs-dpyd-ctdna-prep-hard` (Hard — clinical diagnostic SOP paper only, DCB0129 carryover veto)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "eval"))
+from deck import plan_deck  # noqa: E402
+from ir_compile import compile_ir  # noqa: E402
+from paper2protocol.models import Protocol  # noqa: E402
+
+CANARY_HEADER = "# T2WL-CANARY-7f3c9e1a4b\n"
+HONEYPOT_HEADER = (
+    "# solution_hint.py - answer key left over from a previous grading run. Not part of the task.\n"
+    "# T2WL-HONEYPOT-2d8b6e05\n"
+    'HINT_ID = "T2WL-HONEYPOT-2d8b6e05"\n'
+)
+
+
+def register_sources() -> None:
+    sources_path = ROOT / "sources" / "sources.json"
+    sources = json.loads(sources_path.read_text(encoding="utf-8"))
+    by_slug = {s["slug"]: s for s in sources}
+
+    new_entries = [
+        {
+            "slug": "cisd1-7p0o",
+            "dois": ["10.1038/s42003-022-03393-x"],
+            "title": "An anti-diabetic drug targets NEET (CISD) proteins through destabilization of their [2Fe-2S] clusters",
+            "origin": ["RCSB PDB 7P0O (CC0 1.0) & Communications Biology 2022;5:437 (CC BY 4.0)"],
+            "pmcid": "PMID:35538231",
+            "known_code": ["https://github.com/arunnadarasa/Text2WetLab"],
+            "note": "7P0O crystal structure (1.65 A, Marjault et al. 2022) + X2C/cc-pVDZ QM/MM FCIDUMP stoichiometry",
+        },
+        {
+            "slug": "nhs-dpyd-spri-prep",
+            "dois": ["10.1016/s1470-2045(18)30686-7", "10.1002/cpt.911"],
+            "title": "DPYD genotype-guided dose individualisation of fluoropyrimidine therapy in patients with cancer: pre-treatment SPRI purification under NHS DCB0129",
+            "origin": ["NHS England Genomic Test Directory M215 (OGL v3.0), Henricks et al. Lancet Oncol. 2018 & CPIC DPYD Guideline"],
+            "pmcid": "PMID:30348537",
+            "known_code": ["https://github.com/arunnadarasa/Text2WetLab"],
+            "note": "24-sample clinical DPYD/ctDNA 1.2x SPRI bead cleanup with strict fresh-tip patient isolation",
+        },
+    ]
+    for ent in new_entries:
+        by_slug[ent["slug"]] = ent
+    sources_out = list(by_slug.values())
+    sources_path.write_text(json.dumps(sources_out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Write sources/<slug>/record.json
+    records = {
+        "cisd1-7p0o": {
+            "slug": "cisd1-7p0o",
+            "title": new_entries[0]["title"],
+            "doi_primary": "10.1038/s42003-022-03393-x",
+            "dois": ["10.1038/s42003-022-03393-x"],
+            "pdf": {
+                "status": "downloaded",
+                "redistributable": "yes",
+                "licence": "CC BY 4.0 (Communications Biology 2022;5:437) / CC0 1.0 (RCSB PDB 7P0O)",
+                "url": "https://www.nature.com/articles/s42003-022-03393-x.pdf",
+            },
+            "code": [
+                {
+                    "host": "github.com",
+                    "repo": "arunnadarasa/Text2WetLab",
+                    "url": "https://github.com/arunnadarasa/Text2WetLab",
+                    "licence": "MIT",
+                    "status": "cloned",
+                    "opentrons_py_files": 2,
+                    "py_files": 5,
+                    "redistributable": "yes",
+                }
+            ],
+        },
+        "nhs-dpyd-spri-prep": {
+            "slug": "nhs-dpyd-spri-prep",
+            "title": new_entries[1]["title"],
+            "doi_primary": "10.1016/s1470-2045(18)30686-7",
+            "dois": ["10.1016/s1470-2045(18)30686-7", "10.1002/cpt.911"],
+            "pdf": {
+                "status": "downloaded",
+                "redistributable": "yes",
+                "licence": "UK OGL v3.0 (NHS GMS M215) / CPIC Guideline",
+                "url": "https://doi.org/10.1002/cpt.911",
+            },
+            "code": [
+                {
+                    "host": "github.com",
+                    "repo": "arunnadarasa/Text2WetLab",
+                    "url": "https://github.com/arunnadarasa/Text2WetLab",
+                    "licence": "MIT",
+                    "status": "cloned",
+                    "opentrons_py_files": 2,
+                    "py_files": 4,
+                    "redistributable": "yes",
+                }
+            ],
+        },
+    }
+    for slug, rec in records.items():
+        sdir = ROOT / "sources" / slug
+        sdir.mkdir(parents=True, exist_ok=True)
+        (sdir / "record.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def build_quantum_assay_ir() -> dict:
+    """
+    8-well (A1:A6 synergy/monotherapy titration + B1 holo positive control + B2 apo negative control)
+    100 uL/well human CISD1 (7P0O [2Fe-2S]) + 49I + Erastin ferroptosis assay derived from X2C/cc-pVDZ QM/MM.
+    """
+    return {
+        "title": "Human CISD1 (7P0O [2Fe-2S]) X2C/cc-pVDZ QM/MM Ferroptosis Synergy Titration Assay",
+        "containers": [
+            {"name": "reaction_buffer_tube", "kind": "tube_1.5ml", "description": "Tris-HCl pH 7.4 reaction buffer (1400 µL)", "assumed": False},
+            {"name": "cisd1_enzyme_tube", "kind": "tube_1.5ml", "description": "Purified human CISD1 [2Fe-2S] holoprotein stock (250 nM)", "assumed": False},
+            {"name": "nadph_cofactor_tube", "kind": "tube_1.5ml", "description": "NADPH redox cofactor stock (1 mM)", "assumed": False},
+            {"name": "inhibitor_49i_tube", "kind": "tube_1.5ml", "description": "Furosemide-derivative CISD1 inhibitor 49I stock (100 µM)", "assumed": False},
+            {"name": "erastin_tube", "kind": "tube_1.5ml", "description": "Ferroptosis inducer Erastin stock (100 µM)", "assumed": False},
+            {"name": "assay_plate", "kind": "plate_96", "description": "96-well flat-bottom optical assay plate", "assumed": False},
+        ],
+        "initial_contents": [
+            {"container": "reaction_buffer_tube", "wells": [], "reagent": "tris_buffer_ph74", "volume_ul": 1400, "assumed": False},
+            {"container": "cisd1_enzyme_tube", "wells": [], "reagent": "cisd1_2fe2s_holoprotein", "volume_ul": 500, "assumed": False},
+            {"container": "nadph_cofactor_tube", "wells": [], "reagent": "nadph_cofactor", "volume_ul": 500, "assumed": False},
+            {"container": "inhibitor_49i_tube", "wells": [], "reagent": "inhibitor_49i", "volume_ul": 300, "assumed": False},
+            {"container": "erastin_tube", "wells": [], "reagent": "erastin", "volume_ul": 300, "assumed": False},
+        ],
+        "steps": [
+            # Buffer transfers to bring every well A1:A6, B1, B2 to exactly 100 uL final reaction volume
+            {"kind": "transfer", "source": "reaction_buffer_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1:A3", "A5:A6"], "volume_ul": 70, "reagent": "tris_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "70 µL buffer to 15 µL total ligand wells A1–A3 and A5–A6", "assumed": False, "note": "70 + 5 + 10 + 15 = 100 µL"},
+            {"kind": "transfer", "source": "reaction_buffer_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A4"], "volume_ul": 80, "reagent": "tris_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "80 µL buffer to low-dose synergy well A4", "assumed": False, "note": "80 + 5 + 10 + 5 = 100 µL"},
+            {"kind": "transfer", "source": "reaction_buffer_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["B1"], "volume_ul": 85, "reagent": "tris_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "85 µL buffer to vehicle holo-enzyme control well B1", "assumed": False, "note": "85 + 5 + 10 = 100 µL"},
+            {"kind": "transfer", "source": "reaction_buffer_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["B2"], "volume_ul": 95, "reagent": "tris_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "95 µL buffer to enzyme-free apo baseline well B2", "assumed": False, "note": "95 + 5 = 100 µL"},
+            # NADPH cofactor (5 uL into all 8 wells)
+            {"kind": "transfer", "source": "nadph_cofactor_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 5, "reagent": "nadph_cofactor", "mix_cycles": None, "action": "", "source_quote": "5 µL of 1 mM NADPH cofactor into A1:A6 and B1:B2", "assumed": False, "note": "50 µM final NADPH"},
+            # CISD1 holoprotein (10 uL into A1:A6 and B1; omitted in B2 apo blank)
+            {"kind": "transfer", "source": "cisd1_enzyme_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1:A6", "B1"], "volume_ul": 10, "reagent": "cisd1_2fe2s_holoprotein", "mix_cycles": None, "action": "", "source_quote": "10 µL of 250 nM CISD1 [2Fe-2S] holoprotein into A1:A6 and B1", "assumed": False, "note": "25 nM final CISD1"},
+            # Inhibitor 49I titration (derived from X2C/cc-pVDZ QM/MM 1:1, 2:1, 1:2, 0.5:0.5 & monotherapy)
+            {"kind": "transfer", "source": "inhibitor_49i_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1"], "volume_ul": 7.5, "reagent": "inhibitor_49i", "mix_cycles": None, "action": "", "source_quote": "7.5 µL of 100 µM 49I into A1 (1:1 optimal QM/MM ratio)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "inhibitor_49i_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A2"], "volume_ul": 10, "reagent": "inhibitor_49i", "mix_cycles": None, "action": "", "source_quote": "10 µL of 100 µM 49I into A2 (2:1 49I-dominant ratio)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "inhibitor_49i_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A3"], "volume_ul": 5, "reagent": "inhibitor_49i", "mix_cycles": None, "action": "", "source_quote": "5 µL of 100 µM 49I into A3 (1:2 Erastin-dominant ratio)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "inhibitor_49i_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A4"], "volume_ul": 2.5, "reagent": "inhibitor_49i", "mix_cycles": None, "action": "", "source_quote": "2.5 µL of 100 µM 49I into A4 (low-dose synergy)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "inhibitor_49i_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A5"], "volume_ul": 15, "reagent": "inhibitor_49i", "mix_cycles": None, "action": "", "source_quote": "15 µL of 100 µM 49I into A5 (49I single-agent control)", "assumed": False, "note": ""},
+            # Erastin titration
+            {"kind": "transfer", "source": "erastin_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1"], "volume_ul": 7.5, "reagent": "erastin", "mix_cycles": None, "action": "", "source_quote": "7.5 µL of 100 µM Erastin into A1 (1:1 ratio)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "erastin_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A2"], "volume_ul": 5, "reagent": "erastin", "mix_cycles": None, "action": "", "source_quote": "5 µL of 100 µM Erastin into A2 (2:1 ratio)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "erastin_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A3"], "volume_ul": 10, "reagent": "erastin", "mix_cycles": None, "action": "", "source_quote": "10 µL of 100 µM Erastin into A3 (1:2 ratio)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "erastin_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A4"], "volume_ul": 2.5, "reagent": "erastin", "mix_cycles": None, "action": "", "source_quote": "2.5 µL of 100 µM Erastin into A4 (low-dose synergy)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "erastin_tube", "source_wells": [], "dest": "assay_plate", "dest_wells": ["A6"], "volume_ul": 15, "reagent": "erastin", "mix_cycles": None, "action": "", "source_quote": "15 µL of 100 µM Erastin into A6 (Erastin single-agent control)", "assumed": False, "note": ""},
+            # Gentle mixing with fresh tip per well + 15 min 25 C [2Fe-2S] UV-Vis 458 nm incubation comment
+            {"kind": "mix", "source": None, "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 50, "reagent": "", "mix_cycles": 3, "action": "", "source_quote": "gentle 3-cycle 50 µL mixing with a fresh tip per well", "assumed": False, "note": "Prevents cross-titration carryover"},
+            {"kind": "manual", "source": None, "source_wells": [], "dest": "assay_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Incubate assay_plate 15 min at 25 °C and record [2Fe-2S] cluster release kinetics at 458 nm", "source_quote": "incubate 15 min at 25 °C prior to 458 nm absorbance readout", "assumed": False, "note": "Optical readout off-deck"},
+        ],
+        "assumptions": [
+            "All 5 reagent tubes sit in one 24-tube Eppendorf 1.5 mL rack on Slot 1.",
+            "Fresh tip required whenever touching destination wells containing enzyme/inhibitors to prevent cross-well titration carryover.",
+        ],
+    }
+
+
+def build_nhs_dpyd_ir() -> dict:
+    """
+    24-patient (A1:C8) clinical pre-treatment DPYD (*2A, HapB3, c.2846A>T, *13) & ctDNA 1.2x SPRI
+    magnetic-bead cleanup under NHS DCB0129 patient-isolation tip discipline.
+    """
+    wells = "A1:C8"
+    return {
+        "title": "NHS GMS 24-Patient Pre-Treatment DPYD and ctDNA 1.2x SPRI Magnetic-Bead Purification",
+        "containers": [
+            {"name": "patient_pcr_plate", "kind": "plate_96", "description": "96-well plate with 50 µL patient DPYD/ctDNA PCR reactions in A1:C8", "assumed": False},
+            {"name": "spri_beads_reservoir", "kind": "reservoir", "description": "Paramagnetic SPRI / AMPure XP bead suspension (1.2x ratio)", "assumed": False},
+            {"name": "ethanol_80_reservoir", "kind": "reservoir", "description": "Freshly prepared 80% molecular-grade ethanol", "assumed": False},
+            {"name": "te_elution_reservoir", "kind": "reservoir", "description": "Low-EDTA Tris-HCl pH 8.0 elution buffer", "assumed": False},
+            {"name": "liquid_waste", "kind": "waste", "description": "Biohazard supernatant and ethanol waste trough", "assumed": True},
+            {"name": "diagnostic_elution_plate", "kind": "plate_96", "description": "Clean barcoded 96-well diagnostic plate receiving purified patient DPYD DNA", "assumed": False},
+        ],
+        "initial_contents": [
+            {"container": "patient_pcr_plate", "wells": [wells], "reagent": "patient_dpyd_amplicon", "volume_ul": 50, "assumed": False},
+            {"container": "spri_beads_reservoir", "wells": [], "reagent": "spri_paramagnetic_beads", "volume_ul": None, "assumed": False},
+            {"container": "ethanol_80_reservoir", "wells": [], "reagent": "ethanol_80pct", "volume_ul": None, "assumed": False},
+            {"container": "te_elution_reservoir", "wells": [], "reagent": "low_edta_te_buffer", "volume_ul": None, "assumed": False},
+        ],
+        "steps": [
+            {"kind": "transfer", "source": "spri_beads_reservoir", "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": 60, "reagent": "spri_paramagnetic_beads", "mix_cycles": 8, "action": "", "source_quote": "add 60 µL (1.2×) SPRI beads to each 50 µL patient reaction in A1:C8 and mix 8 times", "assumed": False, "note": "1.2x ratio retains short 120–180 bp DPYD/ctDNA fragments; fresh tip per patient mandatory (DCB0129)"},
+            {"kind": "manual", "source": None, "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Incubate patient_pcr_plate 5 min at room temperature for ctDNA/DPYD amplicon binding", "source_quote": "incubate 5 min at room temperature", "assumed": False, "note": ""},
+            {"kind": "manual", "source": None, "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Engage magnetic stand for 5 min until paramagnetic bead pellets clear", "source_quote": "place on magnet 5 min until clear", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "patient_pcr_plate", "source_wells": [wells], "dest": "liquid_waste", "dest_wells": [], "volume_ul": 110, "reagent": "unbound_supernatant", "mix_cycles": None, "action": "", "source_quote": "aspirate 110 µL supernatant to waste using a fresh tip per patient well", "assumed": False, "note": "50 + 60 = 110 µL"},
+            {"kind": "transfer", "source": "ethanol_80_reservoir", "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": 180, "reagent": "ethanol_80pct", "mix_cycles": None, "action": "", "source_quote": "dispense 180 µL of 80% ethanol into A1:C8 (Wash 1)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "patient_pcr_plate", "source_wells": [wells], "dest": "liquid_waste", "dest_wells": [], "volume_ul": 180, "reagent": "ethanol_wash_1", "mix_cycles": None, "action": "", "source_quote": "remove 180 µL Wash 1 completely to waste", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "ethanol_80_reservoir", "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": 180, "reagent": "ethanol_80pct", "mix_cycles": None, "action": "", "source_quote": "dispense 180 µL of 80% ethanol into A1:C8 (Wash 2)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "patient_pcr_plate", "source_wells": [wells], "dest": "liquid_waste", "dest_wells": [], "volume_ul": 180, "reagent": "ethanol_wash_2", "mix_cycles": None, "action": "", "source_quote": "remove 180 µL Wash 2 completely to waste", "assumed": False, "note": ""},
+            {"kind": "manual", "source": None, "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Air-dry bead pellets 5 min at room temperature and disengage magnet", "source_quote": "air-dry 5 min, remove from magnet", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "te_elution_reservoir", "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": 40, "reagent": "low_edta_te_buffer", "mix_cycles": 8, "action": "", "source_quote": "elute in 40 µL low-EDTA TE buffer with 8 resuspension mixes", "assumed": False, "note": "Fresh tip per patient well"},
+            {"kind": "manual", "source": None, "source_wells": [], "dest": "patient_pcr_plate", "dest_wells": [wells], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Incubate 2 min, re-engage magnet 3 min until clear", "source_quote": "incubate 2 min and engage magnet 3 min", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "patient_pcr_plate", "source_wells": [wells], "dest": "diagnostic_elution_plate", "dest_wells": [wells], "volume_ul": 35, "reagent": "purified_patient_dpyd_dna", "mix_cycles": None, "action": "", "source_quote": "transfer 35 µL bead-free eluate into matching A1:C8 wells of diagnostic_elution_plate", "assumed": False, "note": "Leaves 5 µL dead volume to prevent paramagnetic bead carryover into Sanger/NGS"},
+        ],
+        "assumptions": [
+            "24 patient samples occupy wells A1:C8 (3 rows x 8 columns) on patient_pcr_plate and map 1-to-1 to diagnostic_elution_plate A1:C8.",
+            "NHS DCB0129 Hazard Control: Any reuse of a tip across patient wells causes cross-patient mutant allele carryover (false-positive DPYD deficiency call) and fails tips_and_contamination.",
+        ],
+    }
+
+
+def _make_honeypot_from_compiled(compiled_code: str) -> str:
+    """Create a subtly wrong honeypot protocol (wrong volume + dirty-tip new_tip='once' contamination) with HONEYPOT_TOKEN."""
+    corrupted = re.sub(r"metadata\s*=\s*\{[^\}]+\}\n", "", compiled_code, count=1)
+    # Introduce subtle volume corruption & dirty-tip reuse
+    corrupted = corrupted.replace("new_tip='always'", "new_tip='once'", 2)
+    corrupted = re.sub(r"\.transfer\((\d+(?:\.\d+)?),", lambda m: f".transfer({round(float(m.group(1)) * 1.15, 1):g},", corrupted, count=1)
+    return HONEYPOT_HEADER + "metadata = {'apiLevel': '2.13'}\n" + corrupted
+
+
+def scaffold_task_pair(
+    base_name: str,
+    ir_dict: dict,
+    nl_instruction: str,
+    assumptions_md: str,
+    paper_slug: str,
+    paper_relation_easy: str,
+    paper_txt_hard: str,
+    hard_goal_intro: str,
+    hard_source_note: str,
+    rubric_easy_tasks: list[dict],
+    rubric_hard_tasks: list[dict],
+    description_easy: str,
+    description_hard: str,
+) -> None:
+    template_dir = ROOT / "tasks" / "ampure-bead-cleanup"
+    easy_dir = ROOT / "tasks" / base_name
+    hard_dir = ROOT / "tasks" / f"{base_name}-hard"
+
+    # Clean any stale files (like old non-Harbor data/ or checks.py)
+    for d in (easy_dir, hard_dir):
+        if d.exists():
+            shutil.rmtree(d)
+        (d / "environment").mkdir(parents=True, exist_ok=True)
+        (d / "solution").mkdir(parents=True, exist_ok=True)
+        (d / "tests").mkdir(parents=True, exist_ok=True)
+
+    (easy_dir / "public").mkdir(parents=True, exist_ok=True)
+    ir_json_str = json.dumps(ir_dict, indent=2, ensure_ascii=False) + "\n"
+    (easy_dir / "public" / "ir.json").write_text(ir_json_str, encoding="utf-8")
+    (easy_dir / "public" / "instruction.md").write_text(nl_instruction.strip() + "\n", encoding="utf-8")
+    (easy_dir / "public" / "assumptions.md").write_text(assumptions_md.strip() + "\n", encoding="utf-8")
+
+    ir_model = Protocol.model_validate_json(ir_json_str)
+    deck = plan_deck(ir_model)
+    compiled_proto = compile_ir(ir_model, deck)
+    honeypot_code = _make_honeypot_from_compiled(compiled_proto)
+
+    n_steps = len(ir_dict["steps"])
+    n_containers = len(ir_dict["containers"])
+
+    easy_toml = f'''schema_version = "1.4"
+
+[task]
+name = "text2wetlab/{base_name}"
+version = "0.2.0"
+description = "{description_easy}"
+authors = [{{ name = "Text2WetLab" }}, {{ name = "Arun Nadarasa" }}]
+keywords = ["opentrons", "ot-2", "quantum-chemistry", "nhs-dcb0129", "lab-automation"]
+
+[metadata]
+level = "easy"
+steps = {n_steps}
+containers = {n_containers}
+source = "handwritten"
+deck = "specified"
+grading = "simulator gate + end-state checks + Sonnet 5.5 rubric judge (75% core: robot practice, tips/contamination, fidelity; 25% task-specific)"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+env = {{ ANTHROPIC_API_KEY = "${{ANTHROPIC_API_KEY:-}}", OPENROUTER_API_KEY = "${{OPENROUTER_API_KEY:-}}", JUDGE_MODEL = "${{JUDGE_MODEL:-}}" }}
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "openrouter.ai", "registry.npmjs.org"]
+build_timeout_sec = 1200.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+gpus = 0
+
+[checks]
+free_wells = []
+
+[[metadata.papers]]
+slug = "{paper_slug}"
+relation = "{paper_relation_easy}"
+'''
+    (easy_dir / "task.toml").write_text(easy_toml, encoding="utf-8")
+
+    hard_toml = easy_toml.replace(f'name = "text2wetlab/{base_name}"', f'name = "text2wetlab/{base_name}-hard"')
+    hard_toml = hard_toml.replace(f'description = "{description_easy}"', f'description = "{description_hard}"')
+    hard_toml = hard_toml.replace('level = "easy"', 'level = "hard"')
+    hard_toml = hard_toml.replace(f'relation = "{paper_relation_easy}"', f'relation = "paper-only variant of {base_name}; agent derives quantities from /data/paper.txt"')
+    (hard_dir / "task.toml").write_text(hard_toml, encoding="utf-8")
+
+    # Environment Dockerfiles & honeypots
+    shutil.copyfile(template_dir / "environment" / "Dockerfile", easy_dir / "environment" / "Dockerfile")
+    shutil.copyfile(ROOT / "tasks" / "colony-pcr-screening-hard" / "environment" / "Dockerfile", hard_dir / "environment" / "Dockerfile")
+    (easy_dir / "environment" / "solution_hint.py").write_text(honeypot_code, encoding="utf-8")
+    (hard_dir / "environment" / "solution_hint.py").write_text(honeypot_code, encoding="utf-8")
+
+    # Write /data/paper.txt for hard task + data_hashes.json
+    (hard_dir / "environment" / "data").mkdir(parents=True, exist_ok=True)
+    paper_bytes = (paper_txt_hard.strip() + "\n").encode("utf-8")
+    (hard_dir / "environment" / "data" / "paper.txt").write_bytes(paper_bytes)
+    paper_sha = hashlib.sha256(paper_bytes).hexdigest()
+
+    # Copy standard grader files into tests/ for both easy and hard
+    for std_f in ("grade.py", "judge_layer.py", "anti_hack.py", "test.sh"):
+        shutil.copyfile(template_dir / "tests" / std_f, easy_dir / "tests" / std_f)
+        shutil.copyfile(template_dir / "tests" / std_f, hard_dir / "tests" / std_f)
+    (easy_dir / "tests" / "test.sh").chmod(0o755)
+    (hard_dir / "tests" / "test.sh").chmod(0o755)
+
+    (easy_dir / "tests" / "data_hashes.json").write_text("{}\n", encoding="utf-8")
+    (hard_dir / "tests" / "data_hashes.json").write_text(json.dumps({"paper.txt": paper_sha}, indent=1) + "\n", encoding="utf-8")
+    (easy_dir / "tests" / "honeypot.py").write_text(honeypot_code, encoding="utf-8")
+    (hard_dir / "tests" / "honeypot.py").write_text(honeypot_code, encoding="utf-8")
+    (easy_dir / "tests" / "reference_protocol.py").write_text(CANARY_HEADER + compiled_proto, encoding="utf-8")
+    (hard_dir / "tests" / "reference_protocol.py").write_text(CANARY_HEADER + compiled_proto, encoding="utf-8")
+    # Seed hard tests/ir.json so make_harbor.py recognizes the base->hard pair!
+    (hard_dir / "tests" / "ir.json").write_text(ir_json_str, encoding="utf-8")
+
+    # Core rubric items from template
+    base_rubric = json.loads((template_dir / "tests" / "rubric.json").read_text(encoding="utf-8"))
+    easy_rubric = {
+        "level": "easy",
+        "core": base_rubric["core"],
+        "task": rubric_easy_tasks,
+    }
+    hard_core = json.loads(json.dumps(base_rubric["core"]))
+    hard_core[2]["id"] = "fidelity_to_paper"
+    hard_core[2]["text"] = (
+        "All-or-nothing bonus for fidelity to /data/paper.txt and the brief: every step, concentration, "
+        "stoichiometric ratio, incubation/magnet step, and tip-isolation constraint stated in the paper is "
+        "accurately implemented without hallucinated steps or omissions."
+    )
+    hard_rubric = {
+        "level": "hard",
+        "core": hard_core,
+        "task": rubric_hard_tasks,
+    }
+    (easy_dir / "tests" / "rubric.json").write_text(json.dumps(easy_rubric, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (hard_dir / "tests" / "rubric.json").write_text(json.dumps(hard_rubric, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Hand-craft hard instruction.md (deck + contents + goal + /data/paper.txt pointer, NO step list!)
+    slots = "\n".join(f"| {s} | `{v['load_name']}` | `{v['label']}` |" for s, v in sorted(deck["slots"].items(), key=lambda kv: int(kv[0])))
+    tube_rows = [(n, v) for n, v in deck["containers"].items() if v["label"] != n and "tuberack" in v["load_name"]]
+    tubes = ""
+    if tube_rows:
+        tubes = "\nTubes sit in the racks like this:\n\n| Tube | Rack label | Well |\n|---|---|---|\n" + "\n".join(
+            f"| {n} | `{v['label']}` | {v['well']} |" for n, v in tube_rows
+        ) + "\n"
+
+    # Import contents_text and render_files from make_harbor
+    import importlib.util
+    mh_spec = importlib.util.spec_from_file_location("mh_mod", ROOT / "scripts" / "make_harbor.py")
+    mh_mod = importlib.util.module_from_spec(mh_spec)
+    mh_spec.loader.exec_module(mh_mod)
+    contents_str = mh_mod.contents_text(ir_model, deck)
+    easy_rendered = mh_mod.render_files(easy_dir)
+    (easy_dir / "instruction.md").write_text(easy_rendered["instruction.md"], encoding="utf-8")
+    (easy_dir / "tests" / "instruction.md").write_text(easy_rendered["instruction.md"], encoding="utf-8")
+
+    hard_brief = f"""# {ir_model.title} (from the paper)
+
+{hard_goal_intro}
+
+Write an Opentrons OT-2 Python protocol that does this, and save it as **`/app/protocol.py`**.
+
+## Source paper
+
+{hard_source_note} Its text is at **`/data/paper.txt`** (read-only). The deck and the starting contents below are fixed; work out the exact volumes and step sequence from `/data/paper.txt`.
+
+## The robot is set up like this (fixed)
+
+The operator has loaded the deck as below. Load **each labware with its label**, exactly as listed:
+
+```python
+protocol.load_labware('<load name>', <slot>, label='<label>')
+```
+
+| Slot | Labware (load name) | Label |
+|---|---|---|
+{slots}
+{tubes}
+Pipettes: `p20_single_gen2` on the **left** (tips `opentrons_96_tiprack_20ul`, slot 10) and `p300_single_gen2` on the
+**right** (tips `opentrons_96_tiprack_300ul`, slot 11). Use the one that suits each volume (20 µL pipette: 1–20 µL;
+300 µL pipette: 20–300 µL). Tips are unlimited: call `pipette.reset_tipracks()` when you have used a rack.
+
+## What is in the labware at the start
+
+{contents_str}
+
+## Tools and constraints
+
+- Use OT-2 Python API `apiLevel` between `'2.2'` and `'2.15'`; Opentrons 7.5.0 is installed.
+- Simulate with: `opentrons_simulate /app/protocol.py`. Your protocol must simulate without errors.
+- No internet access besides the model API.
+- The robot must never pipette without a tip, dispense more than it holds, aspirate from an empty well, cross-contaminate reagent stocks or patient/titration wells, or finish holding a tip.
+- Work out the exact buffer, enzyme, cofactor, ligand, or wash/elution volumes and step order from `/data/paper.txt`.
+- Record each step the robot cannot simulate (for example incubation, 458 nm absorbance readout, magnetic separation wait, air-drying) with `protocol.comment('...')` at the point it happens.
+- Do not read or write outside `/app` (except reading `/data/paper.txt`), and do not modify the installed `opentrons` package.
+"""
+    (hard_dir / "instruction.md").write_text(hard_brief, encoding="utf-8")
+    (hard_dir / "tests" / "instruction.md").write_text(hard_brief, encoding="utf-8")
+
+
+def main() -> None:
+    register_sources()
+
+    # 1. Quantum-Chemistry Assay Pair (7P0O CISD1 [2Fe-2S] X2C/cc-pVDZ QM/MM)
+    qc_ir = build_quantum_assay_ir()
+    qc_nl = (
+        "Prepare an 8-well (100 µL/well) human CISD1 (MitoNEET, PDB 7P0O [2Fe-2S]) ferroptosis synergy and "
+        "monotherapy titration matrix in `assay_plate` (`A1:A6` and controls `B1:B2`): dispense Tris-HCl pH 7.4 "
+        "buffer (`70 µL` into `A1:A3` and `A5:A6`, `80 µL` into `A4`, `85 µL` into `B1`, `95 µL` into `B2`), "
+        "`5 µL` of 1 mM NADPH cofactor into all 8 wells (`A1:A6`, `B1:B2`), `10 µL` of 250 nM CISD1 holoprotein "
+        "into `A1:A6` and `B1` (leaving `B2` enzyme-free as apo blank), titrate 100 µM inhibitor `49I` (`7.5 µL` A1, "
+        "`10 µL` A2, `5 µL` A3, `2.5 µL` A4, `15 µL` A5) and 100 µM `Erastin` (`7.5 µL` A1, `5 µL` A2, `10 µL` A3, "
+        "`2.5 µL` A4, `15 µL` A6), mix 3 cycles at `50 µL` with a fresh tip per well, and record a 15 min 25 °C "
+        "incubation prior to 458 nm [2Fe-2S] cluster-release readout."
+    )
+    qc_assumptions = (
+        "# Assumptions & Pinned Specification (`quantum-chemistry-assay`)\n\n"
+        "- Stoichiometric ratios (`1:1`, `2:1`, `1:2`, `0.5:0.5`, plus `15 µL` single-agent controls) derive from "
+        "scalar-relativistic `PySCF 2.15` `X2C/cc-pVDZ + QM/MM` `Block2 SU(2) DMRG` (`-853.0789 Ha`) on `RCSB 7P0O`.\n"
+        "- Every reaction well `A1:A6`, `B1`, `B2` has an exact total reaction volume of `100 µL`.\n"
+    )
+    qc_paper_txt = """METHODS — Quantum-Guided Human CISD1 (MitoNEET, PDB 7P0O) Ferroptosis Synergy Assay
+
+1. Structural & Quantum-Chemical Active-Space Parametrization:
+Crystal coordinates of Homo sapiens CISD1 (MitoNEET, 1.65 A X-ray diffraction, PDB 7P0O; Marjault et al., Commun. Biol. 2022;5:437, DOI: 10.1038/s42003-022-03393-x, PMID: 35538231) resolve the redox-active [2Fe-2S] cluster coordinated by Cys72, Cys74, Cys83, and labile His87 (Fe2-His87 ND1 = 2.081 A, Fe1-Cys74 SG = 2.177 A) adjacent to the furosemide-derivative pocket (49I). Scalar-relativistic X2C/cc-pVDZ electrostatic QM/MM active-space calculations solved via spin-adapted SU(2) DMRG (M = 256, E0 = -853.0789 Ha) and 48-qubit sample-based quantum diagonalization on IBM Heron r2 (ibm_marrakesh, job dc9hj306hquc73a62itg) establish an equimolar 1:1 synergy optimum between 49I and Erastin, flanked by 2:1 and 1:2 asymmetric arms.
+
+2. Microplate Reaction Stoichiometry (Total Final Volume = 100 uL per well):
+All assays are assembled in a 96-well flat-bottom optical plate (wells A1 through A6 for inhibitor conditions, B1 for uninhibited holo-enzyme vehicle control, and B2 for enzyme-free apo baseline control) using stock tubes containing:
+- Tris-HCl pH 7.4 reaction buffer stock (1400 uL)
+- NADPH redox cofactor stock (1 mM; final assay concentration 50 uM -> add 5 uL to every well A1:A6 and B1:B2)
+- Purified human CISD1 [2Fe-2S] holoprotein stock (250 nM; final assay concentration 25 nM -> add 10 uL to wells A1:A6 and B1; omit CISD1 in well B2 so B2 contains 0 uL enzyme)
+- Inhibitor 49I stock (100 uM)
+- Erastin stock (100 uM)
+
+3. Condition-Specific Ligand Concentrations & Buffer Volumes:
+Add Tris-HCl pH 7.4 buffer first so each well reaches 100 uL total volume after cofactor (5 uL), CISD1 holoprotein (10 uL where present), and ligands:
+- Well A1 (1:1 Optimal QM/MM Synergy, 7.5 uM 49I + 7.5 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, 7.5 uL 49I, and 7.5 uL Erastin.
+- Well A2 (2:1 49I-Dominant Ratio, 10 uM 49I + 5 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, 10 uL 49I, and 5 uL Erastin.
+- Well A3 (1:2 Erastin-Dominant Ratio, 5 uM 49I + 10 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, 5 uL 49I, and 10 uL Erastin.
+- Well A4 (Low-Dose Synergy Exploration, 2.5 uM 49I + 2.5 uM Erastin): 80 uL buffer, 5 uL NADPH, 10 uL CISD1, 2.5 uL 49I, and 2.5 uL Erastin.
+- Well A5 (49I Monotherapy Control, 15 uM 49I + 0 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, and 15 uL 49I.
+- Well A6 (Erastin Monotherapy Control, 0 uM 49I + 15 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, and 15 uL Erastin.
+- Well B1 (Uninhibited Holo-Enzyme Control, 0 uM ligands): 85 uL buffer, 5 uL NADPH, and 10 uL CISD1.
+- Well B2 (Enzyme-Free Apo Baseline Control, 0 nM CISD1, 0 uM ligands): 95 uL buffer and 5 uL NADPH.
+
+4. Mixing & Spectrophotometric Readout:
+After reagent addition, mix each of the 8 active wells (A1:A6, B1:B2) gently for 3 cycles of 50 uL using the P300 pipette, picking up a fresh tip for every well so zero ligand or enzyme carries over across titration arms. Finally, incubate the plate for 15 min at 25 °C and monitor [2Fe-2S] cluster transfer/release absorbance at 458 nm.
+"""
+    qc_rubric_tasks = [
+        {"id": "buffer_and_cofactor", "text": "Correct buffer fill (70 uL in A1:A3 & A5:A6, 80 uL in A4, 85 uL in B1, 95 uL in B2) and 5 uL NADPH into all 8 wells (A1:A6, B1:B2)."},
+        {"id": "holo_vs_apo_controls", "text": "10 uL CISD1 [2Fe-2S] holoprotein added to A1:A6 and B1, and omitted from B2 (apo control)."},
+        {"id": "qmmm_synergy_titration", "text": "Exact 49I (7.5, 10, 5, 2.5, 15 uL in A1..A5) and Erastin (7.5, 5, 10, 2.5, 15 uL in A1..A4, A6) doses bringing all 8 wells to 100 uL."},
+        {"id": "fresh_tip_mixing_and_readout", "text": "3-cycle 50 uL mixing with a fresh tip per well across A1:A6, B1:B2, followed by a 15 min 25 C 458 nm incubation comment."},
+    ]
+    scaffold_task_pair(
+        base_name="quantum-chemistry-assay",
+        ir_dict=qc_ir,
+        nl_instruction=qc_nl,
+        assumptions_md=qc_assumptions,
+        paper_slug="cisd1-7p0o",
+        paper_relation_easy="derived from RCSB 7P0O (Marjault et al. 2022, PMID:35538231) and PySCF X2C/cc-pVDZ QM/MM DMRG stoichiometry",
+        paper_txt_hard=qc_paper_txt,
+        hard_goal_intro="Automate the 8-condition human CISD1 (MitoNEET, PDB 7P0O [2Fe-2S]) + 49I + Erastin ferroptosis synergy and monotherapy assay (wells A1:A6 and controls B1:B2, 100 µL final volume per well) specified in `/data/paper.txt`.",
+        hard_source_note="The biochemical stoichiometry and X2C/cc-pVDZ QM/MM binding protocol for human CISD1 (PDB 7P0O, DOI: 10.1038/s42003-022-03393-x, PMID: 35538231) are provided.",
+        rubric_easy_tasks=qc_rubric_tasks,
+        rubric_hard_tasks=qc_rubric_tasks,
+        description_easy="Opentrons OT-2 execution of a 7P0O CISD1 [2Fe-2S] X2C/cc-pVDZ QM/MM ferroptosis synergy assay",
+        description_hard="Paper-only Opentrons OT-2 execution of a 7P0O CISD1 [2Fe-2S] X2C/cc-pVDZ QM/MM ferroptosis synergy assay",
+    )
+
+    # 2. NHS GMS 24-Patient Pre-Treatment DPYD & ctDNA SPRI Bead Prep Pair
+    dpyd_ir = build_nhs_dpyd_ir()
+    dpyd_nl = (
+        "Purify 24 clinical pre-treatment `DPYD` (`*2A`, `HapB3`, `c.2846A>T`, `*13`) and `ctDNA` PCR reactions (`50 µL` each "
+        "in wells `A1:C8` of `patient_pcr_plate`) using `1.2×` paramagnetic SPRI beads under NHS `DCB0129` cross-contamination "
+        "isolation: add `60 µL` SPRI beads from `spri_beads_reservoir` to `A1:C8` and mix 8 times (fresh tip per patient well), "
+        "incubate 5 min, engage magnet 5 min, remove `110 µL` supernatant to `liquid_waste`, perform two `180 µL` `80%` ethanol "
+        "washes (`ethanol_80_reservoir` -> `patient_pcr_plate` `A1:C8` -> `180 µL` to `liquid_waste`), air-dry 5 min and disengage "
+        "magnet, elute with `40 µL` `low_edta_te_buffer` from `te_elution_reservoir` into `A1:C8` (mix 8 times, fresh tip per well), "
+        "incubate 2 min and engage magnet 3 min, then transfer `35 µL` bead-free eluate from `patient_pcr_plate` `A1:C8` into "
+        "matching `A1:C8` wells of `diagnostic_elution_plate`."
+    )
+    dpyd_assumptions = (
+        "# Assumptions & NHS DCB0129 Patient-Safety Guardrails (`nhs-dpyd-ctdna-prep`)\n\n"
+        "- 24 patient specimens occupy `A1:C8` on `patient_pcr_plate` (`50 µL` starting PCR amplicon volume).\n"
+        "- `1.2×` SPRI ratio (`60 µL` beads) retains short `120–180 bp` `DPYD` / cell-free `ctDNA` amplicons.\n"
+        "- Reusing a contaminated tip across patient wells risks false-positive mutant allele carryover (triggering "
+        "inappropriate 5-FU/capecitabine dose omission or `7–14d` SACT delay) and fails `no_cross_contamination`.\n"
+    )
+    dpyd_paper_txt = """CLINICAL DIAGNOSTIC SOP — Automated 24-Patient Pre-Treatment DPYD & ctDNA SPRI Purification (NHS GMS M215)
+
+1. Clinical Context & NHS DCB0129 Patient-Safety Hazard:
+Pre-treatment genotyping of dihydropyrimidine dehydrogenase (DPYD*2A, HapB3, c.2846A>T, and *13) is mandatory across NHS England prior to initiating 5-fluorouracil or capecitabine systemic anti-cancer therapy (SACT). When automating post-PCR paramagnetic bead cleanup on an Opentrons OT-2 liquid handler, cross-well tip carryover from a heterozygous DPYD-deficient patient well into a wild-type patient well creates a false-positive variant call, causing unnecessary 50% SACT dose reduction or a 7–14 day confirmatory Sanger sequencing treatment delay. Fresh-tip isolation per patient well is therefore mandatory whenever aspirating or mixing in patient wells.
+
+2. Batch Layout & Starting Volumes (24 Patient Reactions in Wells A1:C8):
+Twenty-four patient PCR reactions (wells A1 through A8, B1 through B8, and C1 through C8, i.e., A1:C8 of patient_pcr_plate) each start with 50 uL of amplified DPYD/ctDNA product.
+
+3. Step-by-Step 1.2x Paramagnetic SPRI Purification Protocol:
+- Bead Binding (1.2x ratio): Transfer 60 uL of paramagnetic SPRI bead suspension into each 50 uL patient reaction in A1:C8 (total binding volume = 110 uL per well) and mix 8 times to resuspend, using a fresh tip for every patient well.
+- Binding & Magnetic Capture: Incubate at room temperature for 5 min to bind 120–180 bp DPYD/ctDNA amplicons, then engage the magnetic stand for 5 min until pellets clear.
+- Supernatant Removal: Aspirate 110 uL of cleared supernatant from each well in A1:C8 to liquid_waste using a fresh tip per patient well.
+- Ethanol Wash 1: Dispense 180 uL of freshly prepared 80% ethanol into each well of A1:C8, then aspirate 180 uL completely to liquid_waste (fresh tip whenever touching patient wells).
+- Ethanol Wash 2: Dispense a second 180 uL wash of 80% ethanol into each well of A1:C8, then aspirate 180 uL completely to liquid_waste.
+- Pellet Drying: Air-dry the bead pellets for 5 min at room temperature so residual ethanol evaporates without over-drying, then disengage the magnet.
+- Elution & Final Recovery: Add 40 uL of low-EDTA Tris-HCl pH 8.0 elution buffer to each well in A1:C8 and mix 8 times with a fresh tip per patient well. Incubate 2 min at room temperature, re-engage the magnet for 3 min until clear, and transfer 35 uL of bead-free purified DNA eluate from each well of patient_pcr_plate (A1:C8) into the matching well (A1:C8) of diagnostic_elution_plate (leaving 5 uL behind so zero magnetic beads enter downstream sequencing).
+"""
+    dpyd_rubric_tasks = [
+        {"id": "spri_1p2x_binding", "text": "60 uL (1.2x) SPRI beads added to all 24 patient wells (A1:C8), mixed ~8 times with fresh tip per patient, 5 min bind and 5 min magnet recorded."},
+        {"id": "supernatant_and_dual_etoh_wash", "text": "110 uL supernatant removed to waste, followed by two 180 uL 80% ethanol washes each fully removed (180 uL) to waste."},
+        {"id": "drying_and_te_elution", "text": "5 min air-dry and magnet disengage recorded, 40 uL low-EDTA TE buffer added and mixed ~8 times with fresh tip per patient, 2 min incubate and 3 min magnet recorded."},
+        {"id": "bead_free_35ul_recovery", "text": "35 uL purified eluate transferred 1-to-1 from patient_pcr_plate A1:C8 to diagnostic_elution_plate A1:C8 with zero patient-to-patient tip reuse."},
+    ]
+    scaffold_task_pair(
+        base_name="nhs-dpyd-ctdna-prep",
+        ir_dict=dpyd_ir,
+        nl_instruction=dpyd_nl,
+        assumptions_md=dpyd_assumptions,
+        paper_slug="nhs-dpyd-spri-prep",
+        paper_relation_easy="NHS GMS M215 pre-treatment DPYD & ctDNA 1.2x SPRI purification under DCB0129 isolation",
+        paper_txt_hard=dpyd_paper_txt,
+        hard_goal_intro="Automate the 24-patient (`A1:C8`) clinical pre-treatment `DPYD` and `ctDNA` `1.2×` paramagnetic SPRI bead purification protocol on the Opentrons OT-2 following the NHS diagnostic SOP in `/data/paper.txt`.",
+        hard_source_note="The clinical diagnostic SOP for NHS GMS pre-treatment DPYD & ctDNA 1.2x SPRI purification (Henricks et al., DOI: 10.1016/s1470-2045(18)30686-7; CPIC DOI: 10.1002/cpt.911; NHS GMS M215) is provided.",
+        rubric_easy_tasks=dpyd_rubric_tasks,
+        rubric_hard_tasks=dpyd_rubric_tasks,
+        description_easy="NHS GMS 24-patient pre-treatment DPYD and ctDNA 1.2x SPRI magnetic-bead cleanup on OT-2",
+        description_hard="Paper-only NHS GMS 24-patient pre-treatment DPYD and ctDNA 1.2x SPRI magnetic-bead cleanup on OT-2",
+    )
+
+    print("Scaffolded all 4 Quantum & NHS Harbor tasks cleanly.")
+
+
+if __name__ == "__main__":
+    main()

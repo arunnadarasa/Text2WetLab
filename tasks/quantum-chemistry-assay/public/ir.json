@@ -1,0 +1,377 @@
+{
+  "title": "Human CISD1 (7P0O [2Fe-2S]) X2C/cc-pVDZ QM/MM Ferroptosis Synergy Titration Assay",
+  "containers": [
+    {
+      "name": "reaction_buffer_tube",
+      "kind": "tube_1.5ml",
+      "description": "Tris-HCl pH 7.4 reaction buffer (1400 µL)",
+      "assumed": false
+    },
+    {
+      "name": "cisd1_enzyme_tube",
+      "kind": "tube_1.5ml",
+      "description": "Purified human CISD1 [2Fe-2S] holoprotein stock (250 nM)",
+      "assumed": false
+    },
+    {
+      "name": "nadph_cofactor_tube",
+      "kind": "tube_1.5ml",
+      "description": "NADPH redox cofactor stock (1 mM)",
+      "assumed": false
+    },
+    {
+      "name": "inhibitor_49i_tube",
+      "kind": "tube_1.5ml",
+      "description": "Furosemide-derivative CISD1 inhibitor 49I stock (100 µM)",
+      "assumed": false
+    },
+    {
+      "name": "erastin_tube",
+      "kind": "tube_1.5ml",
+      "description": "Ferroptosis inducer Erastin stock (100 µM)",
+      "assumed": false
+    },
+    {
+      "name": "assay_plate",
+      "kind": "plate_96",
+      "description": "96-well flat-bottom optical assay plate",
+      "assumed": false
+    }
+  ],
+  "initial_contents": [
+    {
+      "container": "reaction_buffer_tube",
+      "wells": [],
+      "reagent": "tris_buffer_ph74",
+      "volume_ul": 1400,
+      "assumed": false
+    },
+    {
+      "container": "cisd1_enzyme_tube",
+      "wells": [],
+      "reagent": "cisd1_2fe2s_holoprotein",
+      "volume_ul": 500,
+      "assumed": false
+    },
+    {
+      "container": "nadph_cofactor_tube",
+      "wells": [],
+      "reagent": "nadph_cofactor",
+      "volume_ul": 500,
+      "assumed": false
+    },
+    {
+      "container": "inhibitor_49i_tube",
+      "wells": [],
+      "reagent": "inhibitor_49i",
+      "volume_ul": 300,
+      "assumed": false
+    },
+    {
+      "container": "erastin_tube",
+      "wells": [],
+      "reagent": "erastin",
+      "volume_ul": 300,
+      "assumed": false
+    }
+  ],
+  "steps": [
+    {
+      "kind": "transfer",
+      "source": "reaction_buffer_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1:A3",
+        "A5:A6"
+      ],
+      "volume_ul": 70,
+      "reagent": "tris_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "70 µL buffer to 15 µL total ligand wells A1–A3 and A5–A6",
+      "assumed": false,
+      "note": "70 + 5 + 10 + 15 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "reaction_buffer_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A4"
+      ],
+      "volume_ul": 80,
+      "reagent": "tris_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "80 µL buffer to low-dose synergy well A4",
+      "assumed": false,
+      "note": "80 + 5 + 10 + 5 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "reaction_buffer_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "B1"
+      ],
+      "volume_ul": 85,
+      "reagent": "tris_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "85 µL buffer to vehicle holo-enzyme control well B1",
+      "assumed": false,
+      "note": "85 + 5 + 10 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "reaction_buffer_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "B2"
+      ],
+      "volume_ul": 95,
+      "reagent": "tris_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "95 µL buffer to enzyme-free apo baseline well B2",
+      "assumed": false,
+      "note": "95 + 5 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "nadph_cofactor_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 5,
+      "reagent": "nadph_cofactor",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "5 µL of 1 mM NADPH cofactor into A1:A6 and B1:B2",
+      "assumed": false,
+      "note": "50 µM final NADPH"
+    },
+    {
+      "kind": "transfer",
+      "source": "cisd1_enzyme_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1"
+      ],
+      "volume_ul": 10,
+      "reagent": "cisd1_2fe2s_holoprotein",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "10 µL of 250 nM CISD1 [2Fe-2S] holoprotein into A1:A6 and B1",
+      "assumed": false,
+      "note": "25 nM final CISD1"
+    },
+    {
+      "kind": "transfer",
+      "source": "inhibitor_49i_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1"
+      ],
+      "volume_ul": 7.5,
+      "reagent": "inhibitor_49i",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "7.5 µL of 100 µM 49I into A1 (1:1 optimal QM/MM ratio)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "inhibitor_49i_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A2"
+      ],
+      "volume_ul": 10,
+      "reagent": "inhibitor_49i",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "10 µL of 100 µM 49I into A2 (2:1 49I-dominant ratio)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "inhibitor_49i_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A3"
+      ],
+      "volume_ul": 5,
+      "reagent": "inhibitor_49i",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "5 µL of 100 µM 49I into A3 (1:2 Erastin-dominant ratio)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "inhibitor_49i_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A4"
+      ],
+      "volume_ul": 2.5,
+      "reagent": "inhibitor_49i",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "2.5 µL of 100 µM 49I into A4 (low-dose synergy)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "inhibitor_49i_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A5"
+      ],
+      "volume_ul": 15,
+      "reagent": "inhibitor_49i",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL of 100 µM 49I into A5 (49I single-agent control)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "erastin_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1"
+      ],
+      "volume_ul": 7.5,
+      "reagent": "erastin",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "7.5 µL of 100 µM Erastin into A1 (1:1 ratio)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "erastin_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A2"
+      ],
+      "volume_ul": 5,
+      "reagent": "erastin",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "5 µL of 100 µM Erastin into A2 (2:1 ratio)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "erastin_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A3"
+      ],
+      "volume_ul": 10,
+      "reagent": "erastin",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "10 µL of 100 µM Erastin into A3 (1:2 ratio)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "erastin_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A4"
+      ],
+      "volume_ul": 2.5,
+      "reagent": "erastin",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "2.5 µL of 100 µM Erastin into A4 (low-dose synergy)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "erastin_tube",
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A6"
+      ],
+      "volume_ul": 15,
+      "reagent": "erastin",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL of 100 µM Erastin into A6 (Erastin single-agent control)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "mix",
+      "source": null,
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 50,
+      "reagent": "",
+      "mix_cycles": 3,
+      "action": "",
+      "source_quote": "gentle 3-cycle 50 µL mixing with a fresh tip per well",
+      "assumed": false,
+      "note": "Prevents cross-titration carryover"
+    },
+    {
+      "kind": "manual",
+      "source": null,
+      "source_wells": [],
+      "dest": "assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Incubate assay_plate 15 min at 25 °C and record [2Fe-2S] cluster release kinetics at 458 nm",
+      "source_quote": "incubate 15 min at 25 °C prior to 458 nm absorbance readout",
+      "assumed": false,
+      "note": "Optical readout off-deck"
+    }
+  ],
+  "assumptions": [
+    "All 5 reagent tubes sit in one 24-tube Eppendorf 1.5 mL rack on Slot 1.",
+    "Fresh tip required whenever touching destination wells containing enzyme/inhibitors to prevent cross-well titration carryover."
+  ]
+}

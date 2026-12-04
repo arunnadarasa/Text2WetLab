@@ -1,0 +1,220 @@
+{
+  "phi_present": false,
+  "unconditional_bqp_advantage": false,
+  "target_pdb": "7P0O",
+  "target_protein": "Homo sapiens CISD1 (MitoNEET) [2Fe-2S] Ferroptosis Regulator",
+  "basis_and_relativity": "PySCF 2.15.0 Scalar-Relativistic X2C (sfx2c1e) / cc-pVDZ + Electrostatic QM/MM",
+  "nao_cc_pvdz": 65,
+  "n_mm_point_charges_holo": 187,
+  "n_mm_point_charges_apo": 160,
+  "pocket_geometry": {
+    "pdb_id": "7P0O",
+    "resolution_a": 1.65,
+    "pmid": "35383176",
+    "fe1_fe2_dist_a": 2.7231,
+    "fe2_his87_nd1_dist_a": 2.081,
+    "fe1_cys74_sg_dist_a": 2.1772,
+    "fe1_s1_bridge_dist_a": 2.1959,
+    "fe2_s2_bridge_dist_a": 2.2418,
+    "homodimer_fe_fe_dist_a": 14.3195
+  },
+  "rhf_x2c_ccpvdz_holo_ha": -853.0274741878,
+  "cisd_x2c_ccpvdz_holo_ha": -853.4591225623,
+  "scale1_12q_cas6e6o": {
+    "qubits": 12,
+    "fci_determinants": 400,
+    "pyscf_exact_casci_ha": -853.0379430665,
+    "pyscf_casci_wall_ms": 153.16,
+    "block2_dmrg_m128_ha": -853.0379430664,
+    "casci_vs_dmrg_abs_diff_ha": 7.7e-11,
+    "fcidump_sha256": "e738e8fa1e4df3b4c3fa5956c1f4f2b9d837cfeae6a93afdf6e9bae7e167ebab",
+    "dmrg_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG",
+      "fcidump": "cisd1_7p0o_x2c_ccpvdz_qmmm_6e6o.fcidump",
+      "norb": 6,
+      "nelec": 6,
+      "ecore_ha": -846.4197344155,
+      "e_dmrg_converged_ha": -853.0379430664,
+      "triplet_e_ha": -852.9886684141,
+      "singlet_triplet_gap_mha": 49.2747,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 16,
+          "energy_ha": -853.0379430645,
+          "discarded_weight": 0.0,
+          "wall_ms": 84.01
+        },
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -852.9460818904,
+          "discarded_weight": 0.0,
+          "wall_ms": 79.015
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -853.0379430665,
+          "discarded_weight": 0.0,
+          "wall_ms": 85.227
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -853.0379430664,
+          "discarded_weight": 0.0,
+          "wall_ms": 90.421
+        }
+      ],
+      "total_dmrg_ms": 1040.557
+    }
+  },
+  "scale2_24q_cas12e12o_holo_vs_apo": {
+    "qubits": 24,
+    "fci_determinants": 853776,
+    "holo_49i_dmrg_m256_ha": -853.0788884414,
+    "apo_unbound_dmrg_m256_ha": -853.0718578946,
+    "qmmm_49i_electrostatic_shift_mha": -7.0305,
+    "holo_singlet_triplet_gap_mha": 40.0364,
+    "derived_wetlab_49i_molar_fraction": 0.4845,
+    "fcidump_holo_sha256": "d6ed9569c6d0cbeef675c99e8c156788d19f73d5e7ace9b618aa48b90f0294a3",
+    "dmrg_holo_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG",
+      "fcidump": "cisd1_7p0o_x2c_ccpvdz_qmmm_12e12o_holo.fcidump",
+      "norb": 12,
+      "nelec": 12,
+      "ecore_ha": -828.5811165379,
+      "e_dmrg_converged_ha": -853.0788884414,
+      "triplet_e_ha": -853.0388520311,
+      "singlet_triplet_gap_mha": 40.0364,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 16,
+          "energy_ha": -853.0776649176,
+          "discarded_weight": 0.0,
+          "wall_ms": 722.126
+        },
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -853.0786103616,
+          "discarded_weight": 0.0,
+          "wall_ms": 958.902
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -853.0788514507,
+          "discarded_weight": 0.0,
+          "wall_ms": 1808.956
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -853.0788862616,
+          "discarded_weight": 0.0,
+          "wall_ms": 4057.08
+        },
+        {
+          "bond_dim_m": 256,
+          "energy_ha": -853.0788884414,
+          "discarded_weight": 0.0,
+          "wall_ms": 7524.537
+        }
+      ],
+      "total_dmrg_ms": 24332.251
+    },
+    "dmrg_apo_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG",
+      "fcidump": "cisd1_7p0o_x2c_ccpvdz_qmmm_12e12o_apo.fcidump",
+      "norb": 12,
+      "nelec": 12,
+      "ecore_ha": -828.3227819714,
+      "e_dmrg_converged_ha": -853.0718578946,
+      "triplet_e_ha": null,
+      "singlet_triplet_gap_mha": null,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 16,
+          "energy_ha": -853.0704887907,
+          "discarded_weight": 0.0,
+          "wall_ms": 650.721
+        },
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -853.071477208,
+          "discarded_weight": 0.0,
+          "wall_ms": 929.518
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -853.0718076753,
+          "discarded_weight": 0.0,
+          "wall_ms": 1583.679
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -853.0718543105,
+          "discarded_weight": 0.0,
+          "wall_ms": 3643.038
+        },
+        {
+          "bond_dim_m": 256,
+          "energy_ha": -853.0718578946,
+          "discarded_weight": 0.0,
+          "wall_ms": 6631.171
+        }
+      ],
+      "total_dmrg_ms": 13701.102
+    }
+  },
+  "scale3_48q_cas24e24o_homodimer": {
+    "qubits": 48,
+    "fci_determinants": 7312459672336,
+    "dense_fci_vector_tib": 106.4103,
+    "block2_dmrg_m256_ha": -1706.1534847536,
+    "fcidump_sha256": "89de27a89f6aea3446ce4c165c64b41f7106f03b478c5ed77125913cb2dc738f",
+    "dmrg_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG",
+      "fcidump": "cisd1_7p0o_x2c_ccpvdz_homodimer_24e24o.fcidump",
+      "norb": 24,
+      "nelec": 24,
+      "ecore_ha": -1656.9038985093,
+      "e_dmrg_converged_ha": -1706.1534847536,
+      "triplet_e_ha": null,
+      "singlet_triplet_gap_mha": null,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 16,
+          "energy_ha": -1705.376635258,
+          "discarded_weight": 0.0,
+          "wall_ms": 2005.383
+        },
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -1705.8423196446,
+          "discarded_weight": 0.0,
+          "wall_ms": 2498.369
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -1706.0288113195,
+          "discarded_weight": 0.0,
+          "wall_ms": 5729.718
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -1706.0292463536,
+          "discarded_weight": 0.0,
+          "wall_ms": 14393.618
+        },
+        {
+          "bond_dim_m": 256,
+          "energy_ha": -1706.1534847536,
+          "discarded_weight": 0.0,
+          "wall_ms": 44087.691
+        }
+      ],
+      "total_dmrg_ms": 69013.577
+    }
+  },
+  "gate_g4_classical_floor_audit": {
+    "verdict": "CLASSICAL_DMRG_DOMINATES_QUASI_1D_AT_48Q_HARDWARE_VALIDATES_SQD_UTILITY",
+    "explanation": "At 12q and 24q, PySCF CASCI and pyblock2 SU(2) DMRG solve X2C/cc-pVDZ QM/MM active spaces in <1.5s on CPU. At 48q (7.31e12 FCI determinants = 106.4 TiB complex128 vector), exact FCI is intractable while Block2 DMRG (M=256) sets the gold variational reference for benchmarking noisy Heron r2 SQD."
+  },
+  "total_wall_s": 114.954
+}

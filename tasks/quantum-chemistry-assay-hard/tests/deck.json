@@ -1,0 +1,71 @@
+{
+ "slots": {
+  "1": {
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "label": "tubes_1_5ml_1",
+   "kind": "tube_1.5ml"
+  },
+  "2": {
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "label": "assay_plate",
+   "kind": "plate_96"
+  }
+ },
+ "containers": {
+  "reaction_buffer_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "A1"
+  },
+  "cisd1_enzyme_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "B1"
+  },
+  "nadph_cofactor_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "C1"
+  },
+  "inhibitor_49i_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "D1"
+  },
+  "erastin_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "A2"
+  },
+  "assay_plate": {
+   "label": "assay_plate",
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "slot": 2
+  }
+ },
+ "tips": {
+  "300": {
+   "load_name": "opentrons_96_tiprack_300ul",
+   "slot": 11
+  },
+  "20": {
+   "load_name": "opentrons_96_tiprack_20ul",
+   "slot": 10
+  }
+ },
+ "pipettes": {
+  "p20_single_gen2": {
+   "mount": "left",
+   "tips": "20"
+  },
+  "p300_single_gen2": {
+   "mount": "right",
+   "tips": "300"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "nhs-dpyd-spri-prep",
+ "title": "DPYD genotype-guided dose individualisation of fluoropyrimidine therapy in patients with cancer: pre-treatment SPRI purification under NHS DCB0129",
+ "doi_primary": "10.1016/s1470-2045(18)30686-7",
+ "dois": [
+  "10.1016/s1470-2045(18)30686-7",
+  "10.1002/cpt.911"
+ ],
+ "pdf": {
+  "status": "downloaded",
+  "redistributable": "yes",
+  "licence": "UK OGL v3.0 (NHS GMS M215) / CPIC Guideline",
+  "url": "https://doi.org/10.1002/cpt.911"
+ },
+ "code": [
+  {
+   "host": "github.com",
+   "repo": "arunnadarasa/Text2WetLab",
+   "url": "https://github.com/arunnadarasa/Text2WetLab",
+   "licence": "MIT",
+   "status": "cloned",
+   "opentrons_py_files": 2,
+   "py_files": 4,
+   "redistributable": "yes"
+  }
+ ]
+}

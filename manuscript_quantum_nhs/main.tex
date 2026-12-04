@@ -1,0 +1,354 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=17.6mm,top=18.0mm,bottom=18.0mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr,lastpage}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{placeins}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+
+\linespread{1.15}
+\setlength{\emergencystretch}{2em}
+\setlength{\floatsep}{10.0pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10.0pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.19}
+\captionsetup{font=small,labelfont=bf,skip=3.2pt,belowskip=1.2pt}
+
+% Live Modal eu-west evaluation macros (updated from summary.json before compile)
+\newcommand{\QSevenUnshielded}{0.010}
+\newcommand{\QSevenVerified}{0.031}
+\newcommand{\QSevenSimUnshielded}{8.3\%}
+\newcommand{\QSevenSimVerified}{16.7\%}
+\newcommand{\QThreeUnshielded}{0.000}
+\newcommand{\QThreeVerified}{0.000}
+\newcommand{\QThreeSimUnshielded}{0.0\%}
+\newcommand{\QThreeSimVerified}{0.0\%}
+
+\definecolor{nhsnavy}{HTML}{003087}
+\definecolor{nhsblue}{HTML}{005EB8}
+\definecolor{nhsteal}{HTML}{008080}
+\definecolor{ink}{HTML}{1A202C}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{softbg}{HTML}{F7FAFC}
+\definecolor{codebg}{HTML}{F1F5F9}
+\definecolor{warnbg}{HTML}{FFFBEB}
+\definecolor{warnborder}{HTML}{D97706}
+
+\lstdefinestyle{t2wlpy}{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize\color{ink},
+  keywordstyle=\bfseries\color{nhsnavy},
+  commentstyle=\itshape\color{slate},
+  stringstyle=\color{nhsteal},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{nhsblue!30},
+  framesep=3.0pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nhsnavy,
+  citecolor=nhsblue,
+  urlcolor=nhsblue,
+  pdftitle={Toward Oncology Quantum-to-Wet-Lab Utility: Hardware-Validated Quantum-Centric Chemistry, Verified Opentrons Robotics and NHS Safety Architecture},
+  pdfauthor={Arun Nadarasa}
+}
+
+\titleformat{\section}{\large\bfseries\color{nhsnavy}}{\thesection.}{0.5em}{}[{\color{nhsteal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{7.4pt}{2.8pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{nhsblue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{5.2pt}{1.8pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!35}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\color{slate}\textit{Text2WetLab v2.0: Toward Oncology Quantum-to-Wet-Lab Utility \& NHS Diagnostic Safety}}
+\fancyhead[R]{\scriptsize\color{slate}\texttt{github.com/arunnadarasa/Text2WetLab}}
+\fancyfoot[L]{\scriptsize\color{slate}NHS DCB0129 OPEN Hazards $\bullet$ Zero PII (\texttt{OGL v3.0}) $\bullet$ \texttt{unconditional\_bqp\_advantage = False}}
+\fancyfoot[R]{\scriptsize\color{nhsnavy}\textbf{Page \thepage\ of \pageref{LastPage}}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=softbg,colframe=nhsnavy,arc=1.8mm,boxrule=0.9pt,left=4mm,right=4mm,top=2.2mm,bottom=2.2mm]
+  {\footnotesize\bfseries\color{nhsteal}TEXT2WETLAB QUANTUM-TO-WET-LAB \& NHS DIAGNOSTIC SAFETY FLAGSHIP STUDY (\texttt{MIT OPEN BENCHMARK})}\\[2.0pt]
+  {\Large\bfseries\color{nhsnavy}Toward Oncology Quantum-to-Wet-Lab Utility: Hardware-Validated Quantum-Centric Utility \& NHS Safety Architecture}\\[2.2pt]
+  {\normalsize\bfseries\color{nhsblue}Scalar-Relativistic \texttt{7P0O} \texttt{CISD1} \texttt{[2Fe-2S]} \texttt{X2C/cc-pVDZ + QM/MM} \texttt{Block2 SU(2) DMRG} vs.\ Live $156$-Qubit \texttt{IBM Heron r2} Zero-Confounding \texttt{SQD}, $15$-Task \texttt{Opentrons OT-2} / \texttt{MuJoCo} Verification, Air-Gapped \texttt{Modal} Cloud Evaluation \& Single-Trust \texttt{Mid and South Essex NHS} \texttt{HTA/BIA}}\\[3.0pt]
+  {\small\textbf{Arun Nadarasa}\\[1.0pt]
+  \footnotesize Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust $\bullet$ NHS Clinical Entrepreneur (Cohort 8) $\bullet$ QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 $\bullet$ International Social Prescribing Pharmacy Association (ISPPA), London, UK $\bullet$ Global Social Prescribing Alliance, London, UK}\\[2.2pt]
+  {\scriptsize\color{slate}\textit{Built upon the upstream MIT-licensed \texttt{PhysicalAIBenchmarks/Text2WetLab} 11-task benchmark foundation by E.\ O'Leary, M.\ Alshehri, and L.\ Legon~\cite{oleary2026text2wetlab}.}}\\[2.0pt]
+  \begingroup\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\linewidth}{@{}Y Y Y Y@{}}
+    \toprule
+    \textbf{Ab Initio \& Hardware:} \texttt{7P0O} \texttt{X2C/cc-pVDZ} ($65$ AOs); \texttt{Block2 DMRG} ($12\text{q}$--$48\text{q}$) + \texttt{ibm\_marrakesh} (\texttt{dc9hj306hquc73a62itg}) &
+    \textbf{Robotics \& Modal Eval:} $15$ Harbor tasks ($9$ easy, $6$ hard), $36/36$ controls${=}1.0$, $0$ \texttt{MuJoCo} collisions, $n{=}3$ \texttt{Modal} \texttt{eu-west} &
+    \textbf{Ledger A (Biotech R\&D):} $10.5\%$ WACC Real-Options tree; $+\pounds 0.145\text{M}$ floor / $+\pounds 0.659\text{M}$ base $\Delta\text{eNPV}$ ($0$ NHS mixing) &
+    \textbf{Ledger B (Single NHS Trust):} \texttt{MSE} (\texttt{ODS: QH8}, $N{=}1{,}800$/yr); $+\pounds 367$/pt $@\pounds 15\text{k}$, Yr-1 \texttt{BIA} $-\pounds 70.0\text{k}$, Yr-3 break-even \\
+    \bottomrule
+  \end{tabularx}
+  \endgroup
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,colback=warnbg,colframe=warnborder,arc=1.2mm,boxrule=0.7pt,left=3.2mm,right=3.2mm,top=1.6mm,bottom=1.6mm]
+  \scriptsize\textbf{\color{warnborder}Referee-Calibrated Epistemic \& NHS DCB0129 Governance Disclosure:}
+  \textbf{(1) Classical Floor (\texttt{Gate G4}):} Spin-adapted \texttt{Block2 SU(2) DMRG} ($M{=}256$) achieves lower variational ground-state energies than noisy $156$-qubit \texttt{IBM Heron r2} sample-based quantum diagonalization (\texttt{SQD}) across $12\text{q}$, $24\text{q}$, and $48\text{q}$ (\texttt{unconditional\_bqp\_advantage = False}).
+  \textbf{(2) Zero-Confounding Identical Recovery:} Physical \texttt{Heron r2}, \texttt{Uniform-Random}, and \texttt{Simulated Annealing} bitstrings pass through the \emph{exact same} zero-oracle particle-number projection and Slater--Condon subspace diagonalizer.
+  \textbf{(3) Zero PII \& Open Clinical Hazards:} \texttt{phi\_present = False} (\texttt{RCSB CC0 1.0}, \texttt{CC BY 4.0}, \texttt{UK OGL v3.0}); all \texttt{NHS DCB0129} hazards remain \texttt{OPEN} pending local \texttt{DCB0160} Clinical Safety Officer sign-off under mandatory human clinician and biomedical scientist authority.
+\end{tcolorbox}
+
+\subsection*{Abstract}
+\small
+Computational quantum chemistry and clinical pharmacogenomics both face an execution bottleneck at the physical laboratory bench: electronic-structure active spaces and clinical standard operating procedures must be translated into collision-free, contamination-free liquid-handling code before wet-lab assays or diagnostic genotyping can run. Extending the open \texttt{Text2WetLab} robotics benchmark~\cite{oleary2026text2wetlab}, we present an end-to-end, vertical-depth study bridging \textbf{(i)} scalar-relativistic \texttt{sfx2c1e} (\texttt{X2C}) \texttt{cc-pVDZ} electrostatic \texttt{QM/MM} active-space calculations on human \texttt{CISD1} (\texttt{MitoNEET}, \texttt{[2Fe-2S]}, \texttt{RCSB 7P0O}, $1.65\,\text{\AA}$)~\cite{marjault2022cisd1}, benchmarked head-to-head via spin-adapted \texttt{Block2 SU(2) DMRG}~\cite{zhai2023block2} against live $156$-qubit \texttt{IBM Heron r2} (\texttt{ibm\_marrakesh}) \texttt{SQD}~\cite{robledomoreno2025sqd} and \texttt{Quantinuum Nexus} \texttt{Guppy 1.1} $\to$ \texttt{HUGR} \texttt{[[8,3,2]]} logical compilation; \textbf{(ii)} expansion of \texttt{Text2WetLab} to $15$ six-layer \texttt{Harbor} tasks ($9$ easy, $6$ paper-only hard) covering \texttt{7P0O} \texttt{CISD1} ferroptosis synergy titration and $24$-patient \texttt{NHS} pre-treatment \texttt{DPYD}/\texttt{ctDNA} $1.2\times$ paramagnetic \texttt{SPRI} purification under \texttt{NHS DCB0129}~\cite{nhsdigital2018dcb0129} cross-well carryover vetoes, validated by headless 3D \texttt{MuJoCo} gantry kinematics, $>180$ adversarial attacks ($0$ holes), and $n{=}3$ repeat open-weight evaluations on air-gapped \texttt{Modal} \texttt{eu-west} $32\,\text{GB}$ cloud containers; and \textbf{(iii)} a strictly separated two-ledger economic architecture pairing a $10.5\%$ WACC pharmaceutical R\&D \texttt{eNPV} model~\cite{paul2010rd,dimasi2016rd} with a single-Trust \texttt{NICE DSU} Cohort Markov cost-effectiveness, $5$-year cash budget impact (\texttt{BIA}), $10{,}000$-draw \texttt{PSA}/\texttt{EVSI}~\cite{strong2015evsi}, and \texttt{York CHE} distributional \texttt{CEA}~\cite{mcnamara2022qale} for \textbf{Mid and South Essex NHS Foundation Trust} (\texttt{ODS: QH8}, $N{=}1{,}800$ SACT/ADC starts/year) audited against \texttt{CHEERS 2022}~\cite{husereau2022cheers} and \texttt{AdViSHE}.
+\normalsize
+
+\section{Introduction: Closing the Quantum-to-Bench and Diagnostic Carryover Gaps}
+Two distinct failure modes separate frontier computational models from safe physical deployment in translational oncology. Upstream in metalloenzyme target discovery, iron--sulfur (\texttt{[2Fe-2S]} and \texttt{[4Fe-4S]}) redox regulators such as human \texttt{CISD1} (\texttt{MitoNEET}) govern mitochondrial lipid peroxidation and ferroptosis vulnerability~\cite{marjault2022cisd1}. While quantum-centric sample-based diagonalization (\texttt{SQD}) on superconducting processors has recently scaled beyond exact diagonalization~\cite{robledomoreno2025sqd}, two methodological traps frequently undermine healthcare quantum claims: (a) substituting toy effective Hamiltonians for scalar-relativistic polarized-valence \texttt{QM/MM} integrals, and (b) applying asymmetric classical post-processing (``configuration recovery'') to quantum bitstrings without passing classical random or Markov-chain controls through the identical repair operator. Moreover, even a converged electronic-structure binding prediction produces zero empirical evidence until translated into an executable microplate titration protocol without reagent overdraw or stock cross-contamination.
+
+Downstream in routine NHS oncology care, pre-treatment genotyping of four dihydropyrimidine dehydrogenase variants (\texttt{DPYD*2A}, \texttt{HapB3}, \texttt{c.2846A>T}, and \texttt{*13}) is mandatory across NHS England prior to initiating $5$-fluorouracil or capecitabine systemic anti-cancer therapy (\texttt{SACT})~\cite{amstutz2018cpic,henricks2018dpyd}. Automating post-PCR $1.2\times$ paramagnetic \texttt{SPRI} bead purification on benchtop liquid handlers such as the \texttt{Opentrons OT-2}~\cite{oleary2026text2wetlab,lazaroperona2021rna} introduces a critical \texttt{NHS DCB0129}~\cite{nhsdigital2018dcb0129} clinical hazard: if an LLM-generated protocol reuses a pipette tip after mixing in a heterozygous \texttt{DPYD}-deficient patient well (\texttt{new\_tip='once'}), trace mutant amplicon carryover into subsequent wild-type patient wells induces false-positive deficiency calls, triggering inappropriate $50\%$ SACT dose reductions or $7$--$14$-day confirmatory Sanger sequencing delays that degrade relative dose intensity (\texttt{RDI}).
+
+Rather than horizontally inflating disease counts or extrapolating speculative multi-billion-pound national spreadsheets, this study goes vertically deep on one metalloenzyme target (\texttt{RCSB 7P0O} human \texttt{CISD1}), one verified $15$-task robotic benchmark (\texttt{arunnadarasa/Text2WetLab}), and one acute NHS provider (\textbf{Mid and South Essex NHS Foundation Trust}, \texttt{ODS: QH8}).
+
+\section{Scalar-Relativistic \texttt{7P0O} \texttt{X2C/cc-pVDZ + QM/MM} \texttt{DMRG} vs.\ Live \texttt{IBM Heron r2}}
+\subsection{Experimental Crystal Geometry and Electrostatic \texttt{QM/MM} Integral Construction}
+We extract experimental heavy-atom coordinates directly from the $1.65\,\text{\AA}$ X-ray crystal structure of \emph{Homo sapiens} \texttt{CISD1} bound to the furosemide-derivative inhibitor \texttt{49I} (\texttt{RCSB 7P0O})~\cite{marjault2022cisd1}. Chain A resolves the redox-active \texttt{[2Fe-2S]} cluster with $\text{Fe}_1\text{--Fe}_2 = 2.7231\,\text{\AA}$, asymmetric coordination by three cysteines ($\text{Fe}_1\text{--Cys74 S}_\gamma = 2.1772\,\text{\AA}$) and one labile histidine ($\text{Fe}_2\text{--His87 N}_{\delta 1} = 2.0810\,\text{\AA}$), and inter-monomer homodimer iron separation of $14.3195\,\text{\AA}$. Using \texttt{PySCF 2.15.0}~\cite{sun2020pyscf}, we construct the one-electron spin-free exact two-component (\texttt{sfx2c1e} / \texttt{X2C}) relativistic Hamiltonian in Dunning's polarized valence double-zeta basis (\texttt{cc-pVDZ}, $N_{\text{AO}} = 65$ basis functions) embedded in the electrostatic field of $187$ surrounding pocket and \texttt{49I} ligand partial charges (\texttt{Holo}) versus $160$ protein-only charges (\texttt{Apo}, ligand removed):
+\begin{equation}
+  \hat{H}_{\text{QM/MM}}^{\text{X2C}} = \hat{h}_{\text{X2C}} - \sum_{i}\sum_{A \in \text{MM}} \frac{q_A e^2}{\sqrt{\|\mathbf{r}_i - \mathbf{R}_A\|^2 + a_0^2}} + \frac{1}{2}\sum_{i \neq j}\frac{e^2}{\|\mathbf{r}_i - \mathbf{r}_j\|} + E_{\text{nuc}},
+\end{equation}
+converging restricted open/closed-shell Hartree--Fock ($E_{\text{RHF}} = -853.027474\,\text{Ha}$) and \texttt{CISD} ($E_{\text{CISD}} = -853.459123\,\text{Ha}$) natural orbitals before exporting canonical \texttt{FCIDUMP} files across three active-space scales:
+\begin{enumerate}[nosep,leftmargin=1.5em]
+  \item \textbf{Scale 1 ($12\text{q}$, \texttt{CAS(6e,6o)}, $400$ determinants):} Exact \texttt{PySCF CASCI} ($-853.0379430665\,\text{Ha}$, $153\,\text{ms}$) and spin-adapted \texttt{pyblock2} \texttt{SU(2) DMRG}~\cite{zhai2023block2} ($M{=}128$, $-853.0379430664\,\text{Ha}$) agree to $|\Delta E| = 7.7 \times 10^{-11}\,\text{Ha}$, with singlet--triplet gap $\Delta E_{ST} = +49.27\,\text{mHa}$.
+  \item \textbf{Scale 2 ($24\text{q}$, \texttt{CAS(12e,12o)}, $853{,}776$ determinants):} Monotonically converging \texttt{SU(2) DMRG} ($M = 16 \to 256$) yields $E_{\text{Holo+49I}} = -853.078888\,\text{Ha}$ vs.\ $E_{\text{Apo}} = -853.071858\,\text{Ha}$, quantifying a $-7.031\,\text{mHa}$ ($-4.41\,\text{kcal/mol}$) electrostatic pocket stabilization by \texttt{49I} that sets an equimolar $1{:}1$ ($x_{\text{49I}} = 0.485 \approx 0.50$) synergy midpoint for robotic wet-lab titration.
+  \item \textbf{Scale 3 ($48\text{q}$, \texttt{CAS(24e,24o)} Coupled Homodimer, $7.312 \times 10^{12}$ determinants):} Exact dense \texttt{FCI} requires $106.41\,\text{TiB}$ of \texttt{complex128} memory and is classically intractable by brute force, whereas spin-adapted \texttt{Block2 SU(2) DMRG} ($M{=}256$) converges smoothly to $E_{\text{DMRG}} = -1706.153485\,\text{Ha}$, establishing the rigorous \texttt{Gate G4} classical variational floor.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_q1_cisd1_ccpvdz_dmrg_vs_heron.png}
+  \caption{\textbf{Scalar-relativistic \texttt{7P0O} \texttt{CISD1} \texttt{X2C/cc-pVDZ + QM/MM} \texttt{DMRG} vs.\ live $156$-qubit \texttt{IBM Heron r2} \texttt{SQD}.} \textbf{(A)} Variational convergence of spin-adapted \texttt{Block2 SU(2) DMRG} across bond dimensions $M \in \{16,32,64,128,256\}$ for $24\text{q}$ Holo/Apo and $48\text{q}$ coupled homodimer ($7.31 \times 10^{12}$ determinants). \textbf{(B)} Strict zero-confounding identical recovery on \texttt{ibm\_marrakesh} (Job \texttt{dc9hj306hquc73a62itg}, $6{,}144$ shots): at $48\text{q}$, physical QPU bitstrings outperform \texttt{Uniform-Random} by $+156.78\,\text{mHa}$ ($+98.4\,\text{kcal/mol}$), while \texttt{Block2 DMRG} remains $2{,}447.41\,\text{mHa}$ lower (\texttt{unconditional\_bqp\_advantage = False}).}
+  \label{fig:q1}
+\end{figure}
+
+\subsection{Zero-Confounding Identical Recovery on \texttt{IBM Heron r2} and \texttt{Nexus} Logical Witness}
+To test quantum-centric utility without post-processing bias, we executed a single three-PUB hardware job on the $156$-qubit \texttt{IBM Heron r2} processor \texttt{ibm\_marrakesh} (Job ID \texttt{dc9hj306hquc73a62itg}, $3 \times 2{,}048 = 6{,}144$ physical shots, \texttt{XY4} dynamical decoupling and Pauli twirling, $\$0.00$ Open Plan). Let $\mathcal{R}_0: \{0,1\}^{2N} \to \mathcal{H}_{N_\alpha, N_\beta}$ denote a \emph{zero-oracle} recovery map that projects noisy bitstrings onto the fixed $(N_\alpha, N_\beta)$ particle sector using only one-body diagonal Hartree--Fock orbital energies $\epsilon_p = h_{pp}$ (zero access to two-body correlation integrals or \texttt{DMRG} amplitudes) before exact Slater--Condon projection~\cite{robledomoreno2025sqd}. Passing \texttt{Uniform-Random}, classical \texttt{Simulated Annealing} (\texttt{SA}), and physical \texttt{ibm\_marrakesh} bitstrings through the \emph{exact same} $\mathcal{R}_0$ operator (Table~\ref{tab:quantum} and Figure~\ref{fig:q1}B) exposes both the genuine signal and the honest NISQ boundary: at $12\text{q}$ and $24\text{q}$ ($400$ and $8.54 \times 10^5$ determinants), random subspace saturation ties the QPU ($-0.53$ and $-0.08\,\text{mHa}$), whereas at $48\text{q}$ ($7.31 \times 10^{12}$ determinants), \texttt{ibm\_marrakesh} bitstrings retain $21.58\%$ native particle-sector population and beat \texttt{Uniform-Random} by $\mathbf{+156.784\,\text{mHa}}$ ($+98.4\,\text{kcal/mol}$), while classical \texttt{Block2 SU(2) DMRG} ($M{=}256$) remains $2{,}447.41\,\text{mHa}$ lower. In parallel, to benchmark fault-tolerant logical compilation at $0.00\,\text{HQC}$ cost, we compiled a $10$-qubit \texttt{Guppy 1.1} $\to$ \texttt{HUGR} ($4{,}745$ bytes, SHA-256 \texttt{b827a755...}) \texttt{[[8,3,2]]} colour-code transversal $\overline{\text{CCZ}}$ catalytic state witness on \textbf{Quantinuum Nexus} (\texttt{Helios-1E-lite}, Job \texttt{2e45fbcd-bb81-4830-8fdb-188ac5e3ffb5}, $2{,}000$ shots, $0$ physical QPU shots), achieving $50.35\%$ dual $Z/X$-stabilizer syndrome survival.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Ab initio \texttt{7P0O} \texttt{CISD1} \texttt{X2C/cc-pVDZ + QM/MM} benchmark across \texttt{Block2 DMRG} and live \texttt{ibm\_marrakesh} (\texttt{dc9hj306hquc73a62itg}).}
+  \label{tab:quantum}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}l r r r r r r Y@{}}
+    \toprule
+    \textbf{Active Space} & \textbf{Qubits} & \textbf{FCI Dets} & \textbf{Uniform $\mathcal{R}_0$ (Ha)} & \textbf{Heron QPU $\mathcal{R}_0$ (Ha)} & \textbf{SA $\mathcal{R}_0$ (Ha)} & \textbf{Block2 DMRG (Ha)} & \textbf{Pure QPU Lift / Audit} \\
+    \midrule
+    \texttt{CAS(6e,6o)} & $12$ & $400$ & $-853.0280$ & $-853.0275$ & $-853.0327$ & $\mathbf{-853.0379}$ & $-0.53\,\text{mHa}$ (Subspace saturated) \\
+    \texttt{CAS(12e,12o)} Holo & $24$ & $8.54{\times}10^5$ & $-853.0276$ & $-853.0275$ & $-853.0358$ & $\mathbf{-853.0789}$ & $-0.08\,\text{mHa}$ ($-7.03\,\text{mHa}$ vs.\ Apo) \\
+    \texttt{CAS(24e,24o)} Dimer & $48$ & $7.31{\times}10^{12}$ & $-1703.5493$ & $-1703.7061$ & $-1705.4396$ & $\mathbf{-1706.1535}$ & $\mathbf{+156.78\,\text{mHa}}$ (\texttt{BQP=False}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{15-Task Harbor Robotics Suite, 3D \texttt{MuJoCo} \& Air-Gapped \texttt{Modal} Evaluation}
+\subsection{Translating Quantum Stoichiometry and \texttt{NHS DCB0129} Isolation into 6-Layer Harbor Oracles}
+Auditing our initial fork revealed that the legacy \texttt{quantum-chemistry-assay} folder lacked \texttt{Harbor}'s six-layer verifier, violated three repository CI invariants, and relied on a 4-qubit placeholder. Preserving all $11$ upstream tasks~\cite{oleary2026text2wetlab}, we engineered four complete six-layer \texttt{Harbor} tasks ($15$ total: $9$ easy, $6$ paper-only hard), each verified under \texttt{Opentrons 7.5.0} (\texttt{Python 3.10}) with planted \texttt{/app/solution\_hint.py} honeypots, canary tokens, and \texttt{tests/test\_hard\_tasks.py} provenance enforcement:
+\begin{itemize}[nosep,leftmargin=1.5em]
+  \item \textbf{\texttt{quantum-chemistry-assay} \& \texttt{quantum-chemistry-assay-hard}:} Automates an $8$-well ($100\,\mu\text{L}$/well) human \texttt{CISD1} (\texttt{7P0O}) + \texttt{49I} + \texttt{Erastin} titration plate (\texttt{A1:A6} covering $1{:}1$ [$7.5{+}7.5\,\mu\text{L}$], $2{:}1$ [$10{+}5\,\mu\text{L}$], $1{:}2$ [$5{+}10\,\mu\text{L}$], low-dose [$2.5{+}2.5\,\mu\text{L}$], and $15\,\mu\text{L}$ monotherapies; \texttt{B1} holo control; \texttt{B2} enzyme-free apo blank), requiring dual \texttt{P20}/\texttt{P300} routing and fresh-tip $50\,\mu\text{L}$ mixing ($429$ headless 3D \texttt{MuJoCo} frames, $0$ collisions).
+  \item \textbf{\texttt{nhs-dpyd-ctdna-prep} \& \texttt{nhs-dpyd-ctdna-prep-hard}:} Automates $24$-patient (\texttt{A1:C8}) pre-treatment \texttt{DPYD}/\texttt{ctDNA} $1.2\times$ paramagnetic \texttt{SPRI} bead cleanup ($60\,\mu\text{L}$ beads into $50\,\mu\text{L}$ PCR product, $110\,\mu\text{L}$ supernatant removal, $2 \times 180\,\mu\text{L}$ $80\%$ ethanol washes, $40\,\mu\text{L}$ low-EDTA \texttt{TE} elution, and $35\,\mu\text{L}$ bead-free recovery leaving $5\,\mu\text{L}$ dead volume; $225$ \texttt{MuJoCo} frames, $0$ collisions). Any tip reuse after mixing in a patient well fails \texttt{no\_cross\_contamination} (\texttt{NHS DCB0129} carryover hazard).
+\end{itemize}
+
+\begin{lstlisting}[style=t2wlpy,caption={Excerpt of compiled reference oracle for \texttt{nhs-dpyd-ctdna-prep} enforcing \texttt{new\_tip='always'} patient isolation and $5\,\mu\text{L}$ bead-exclusion dead volume.}]
+# step 1: 1.2x SPRI bead addition (60 uL into 50 uL PCR product across A1:C8) -- fresh tip per patient mandatory (NHS DCB0129)
+p20.reset_tipracks(); p300.reset_tipracks()
+p300.transfer(60.0, lw_spri_beads_reservoir['A1'], [lw_patient_pcr_plate[w] for w in WELLS_A1_C8], new_tip='always', mix_after=(8, 60.0))
+protocol.comment('Incubate patient_pcr_plate 5 min at room temperature for ctDNA/DPYD amplicon binding')
+protocol.comment('Engage magnetic stand for 5 min until paramagnetic bead pellets clear')
+# step 12: recover 35 uL of 40 uL eluate (5 uL left behind so zero magnetic beads enter Sanger/NGS)
+p300.transfer(35.0, [lw_patient_pcr_plate[w] for w in WELLS_A1_C8], [lw_diagnostic_elution_plate[w] for w in WELLS_A1_C8], new_tip='always')
+\end{lstlisting}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_q2_mujoco_15task_adversarial_and_ollama.png}
+  \caption{\textbf{3D \texttt{MuJoCo} gantry verification, adversarial cheat audit, and air-gapped \texttt{Modal} cloud open-weight evaluation.} \textbf{(A)} Headless 3D \texttt{MuJoCo} + 2D IR fill-level kinematics for \texttt{quantum-chemistry-assay} ($429$ frames, $0$ collisions) and \texttt{nhs-dpyd-ctdna-prep} ($225$ frames, $0$ collisions). \textbf{(B)} $n{=}3$ repeat evaluations of \texttt{Qwen2.5-Coder-7B-Instruct} and \texttt{Qwen2.5-Coder-3B-Instruct} across $24$-core AMD EPYC / $32\,\text{GB}$ RAM \texttt{Modal} \texttt{eu-west} air-gapped containers (\texttt{block\_network=True}, $0\,\text{MB}$ local workstation RAM), alongside $36/36$ API \texttt{2.13--2.15} oracle controls ($1.00$) and $>180$ adversarial attacks ($<0.50$).}
+  \label{fig:q2}
+\end{figure}
+
+\subsection{Adversarial Grader Validation and Air-Gapped \texttt{Modal} \texttt{eu-west} $n{=}3$ Evaluation}
+Across all $12$ redistributable IR tasks, \texttt{scripts/harbor\_adversarial.py} verified $36/36$ reference controls at Opentrons API \texttt{2.13}, \texttt{2.14}, and \texttt{2.15} ($\text{reward} = 1.000$) and $0$ grader holes across $>180$ wrong-science and grader-exploit mutations (maximum partial credit $0.467$; shared-tip contamination \texttt{share\_one\_tip\_across\_sources} capped at $0.25$ deterministic / $0.30$ with judge). Because developer laptops frequently operate with $8\,\text{GB}$ unified memory where local LLM serving contends with simulator processes, we executed $n{=}3$ stochastic repeats ($\text{seeds} \in \{42,43,44\}$, $T{=}0.2$) for two open-weight code models---\texttt{Qwen2.5-Coder-7B-Instruct} and \texttt{Qwen2.5-Coder-3B-Instruct}---by fanning out $24$ air-gapped (\texttt{block\_network=True}, \texttt{phi\_present=False}) $24$-core AMD EPYC / $32\,\text{GB}$ RAM containers on \textbf{Modal Cloud (\texttt{eu-west}, $\$0.00$ Starter Tier, $0\,\text{MB}$ local RAM)}. Crucially, our repair loop enforces \emph{strict zero-oracle isolation}: Rounds $1$--$2$ see only \texttt{protocol\_lint}, \texttt{opentrons\_simulate} stderr, public deck-table labels, and generic \texttt{cross\_contamination} checks---never hidden \texttt{tests/ir.json} target volumes. Without frontier-scale reasoning~\cite{oleary2026text2wetlab}, quantized $3\text{B}$--$7\text{B}$ models exhibit severe tacit wet-lab failures (routing $50$--$95\,\mu\text{L}$ onto \texttt{P20}, exhausting $96$-tip racks across $24$-patient \texttt{SPRI} washes without \texttt{reset\_tipracks()}, and hallucinating $300\,\mu\text{L}$ mixing during $180\,\mu\text{L}$ magnet-engaged ethanol washes), moving mean deterministic reward from $\QSevenUnshielded \to \QSevenVerified$ (\texttt{7B}, simulator pass $\QSevenSimUnshielded \to \QSevenSimVerified$) and $\QThreeUnshielded \to \QThreeVerified$ (\texttt{3B}), while our \texttt{NHS DCB0129} pre-commit gate vetoes $23/24$ defective candidates pre-bench ($0\%$ unsafe physical execution).
+
+\section{Modular Two-Ledger Economics: Biotech R\&D \texttt{eNPV} vs.\ Single-Trust NHS \texttt{HTA/BIA}}
+\subsection{Ledger A: Upstream Pharmaceutical R\&D \texttt{eNPV} and Bench Waste Avoided ($10.5\%$ WACC)}
+To prevent the common category error of adding upstream drug-discovery option value into NHS care-delivery QALY budgets, \textbf{Ledger A} (\texttt{paper2protocol/economics/rd\_enpv.py}, \texttt{never\_mixed\_with\_nhs\_inmb = True}) prices preclinical \texttt{7P0O} \texttt{CISD1} ferroptosis discovery using Paul et al.~\cite{paul2010rd} and DiMasi et al.~\cite{dimasi2016rd} oncology phase-transition probabilities and durations discounted at a $10.5\%/\text{yr}$ biotech weighted average cost of capital (\texttt{WACC}). Catching faulty LLM protocols offline before bench execution saves $\pounds 592.00$ per ruined $96$-well plate ($\pounds 285$ purified \texttt{CISD1} holoprotein, $\pounds 95$ \texttt{49I}/\texttt{Erastin}/NADPH stocks, $\pounds 42$ labware/filter tips, and $\pounds 170$ for $2.5\,\text{h}$ technician rework), avoiding $62.1$ ruined plates ($\pounds 36{,}763/\text{yr}$) across a $180$-plate screening campaign. Even under a conservative \textbf{$+0.0\%$ \texttt{PTRS} floor} ($3$-month hit-to-lead compression + plate waste avoided only), \texttt{eNPV} rises by $\mathbf{+\pounds 0.145\text{M}}$ ($\pounds 2.368\text{M} \to \pounds 2.513\text{M}$); with a $+1.5\%$ Phase-I \texttt{PTRS} selectivity lift, base-case $\Delta\text{eNPV} = \mathbf{+\pounds 0.659\text{M}}$ ($\pounds 0.842\text{M}$ at $8.5\%$ WACC; $\pounds 0.534\text{M}$ at $12.0\%$ WACC).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_q3_mse_markov_bia_and_threshold_plane.png}
+  \caption{\textbf{Single-Trust NHS \texttt{ISPOR} $5$-Year Cash \texttt{BIA} and Two-Way Specificity $\times$ Adherence Plane (\texttt{Mid and South Essex NHS Foundation Trust}, \texttt{ODS: QH8}, $N{=}1{,}800$/yr).} \textbf{(A)} Cash-only $5$-year budget impact ($0\%$ discount, S-curve uptake $10\% \to 75\%$): Year $1$ requires an honest net cash investment of $-\pounds 70{,}042$ ($\pounds 74{,}900$ upfront \texttt{OT-2} + \texttt{DCB0160} CSO sign-off + LIMS/FHIR integration + $\pounds 8{,}500$/yr ISO 15189 QA), reaching cumulative cash break-even in Year $3$ ($+\pounds 6{,}462$) and $+\pounds 176{,}472$ by Year $5$. \textbf{(B)} Per-patient \texttt{INMB} across assay specificity ($85\%$--$99.2\%$) and clinician adherence ($50\%$--$100\%$) at Claxton's empirical NHS threshold $k = \pounds 15{,}000/\text{QALY}$~\cite{claxton2015threshold}.}
+  \label{fig:q3}
+\end{figure}
+
+\subsection{Ledger B: Single-Trust Cohort Markov \texttt{CEA}, Statutory UK Tariffs \& Honest $5$-Year Cash \texttt{BIA}}
+\textbf{Ledger B} (\texttt{paper2protocol/economics/nhs\_mse\_hta\_bia.py}) evaluates automated \texttt{DPYD}/\texttt{ctDNA} \& \texttt{ADC} pre-treatment safety gating strictly within \textbf{Mid and South Essex NHS Foundation Trust} (\texttt{ODS: QH8}, Basildon, Broomfield \& Southend sites; $N = 1{,}800$ eligible SACT/ADC starts/year, mean age $67.0\,\text{yr}$, zero DWP/employer productivity transfers). We implement a $6$-state, half-cycle-corrected monthly Cohort Markov model ($120$ monthly cycles, $3.5\%/\text{yr}$ NICE reference discounting) incorporating ONS UK National Life Table background mortality $q_{\text{bg}}(\text{age})$ and \texttt{NICE DSU TSD 22} \texttt{EQ-5D-3L} state utilities capped at every cycle by Ara \& Brazier UK general-population norms $u_{\text{norm}}(\text{age})$~\cite{ara2010utilities}:
+\begin{equation}
+  \text{INMB}_k = k\,\Delta Q - \Delta C, \qquad u_s(m) = \min\!\big(u_s^{\text{raw}},\, u_{\text{Ara--Brazier}}(67 + m/12)\big), \qquad \max_{m,i}\Big|\sum_{j=0}^{5} P_{ij}(m) - 1\Big| = 1.11 \times 10^{-16}.
+\end{equation}
+All resource inputs cite statutory $2024/25$ UK tariffs (Table~\ref{tab:hta}): \texttt{NHS National Cost Collection} (\texttt{NCC}) \texttt{HRG WJ07A--D} ($\pounds 4{,}862$ neutropenic sepsis spell), \texttt{DZ37A--B} ($\pounds 4{,}118$ drug-induced \texttt{ILD}), \texttt{XC01Z--06Z} ($\pounds 2{,}348$/day Adult ICU), \texttt{RD20A} ($\pounds 136$ urgent thoracic \texttt{HRCT}), \texttt{NHS GMS M215/DAPS04} ($\pounds 118$ \texttt{DPYD}/cfDNA prep), \texttt{PSSRU 2024} Band 8a Pharmacist ($\pounds 23.04$, $18\,\text{min}$) and Consultant MDT review ($\pounds 39.75$, $15\,\text{min}$), and \texttt{NHS eMIT} generic capecitabine ($\pounds 18.40$/cycle) plus $0\%/30\%/50\%$ confidential \texttt{PAS} discount sensitivity on \texttt{ADC} acquisition. Crucially, state $S_2$ explicitly penalizes false-positive carryover holds with full repeat genotyping + \texttt{HRCT} + MDT cost ($\pounds 316.79$) \emph{and} a $10$-day SACT \texttt{RDI}-delay disease-progression hazard ratio ($\text{HR}_{\text{delay}} = 1.08$).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Single-Trust \texttt{Mid and South Essex NHS Foundation Trust} (\texttt{ODS: QH8}, $N{=}1{,}800$/yr) Markov \texttt{CEA}, \texttt{PAS} sensitivity \& \texttt{BIA}.}
+  \label{tab:hta}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}L{4.3cm} r r r r Y@{}}
+    \toprule
+    \textbf{Comparator / Scenario} & \textbf{Cost / pt} & \textbf{QALYs / pt} & \textbf{Severe Tox} & \textbf{FP Holds} & \textbf{INMB $@\pounds 15\text{k}$ / $@\pounds 20\text{k}$ (Trust Steady-State)} \\
+    \midrule
+    1.\ Standard Unshielded Care & $\pounds 23{,}872.45$ & $2.93173$ & $7.30\%$ & $0.00\%$ & Reference Comparator \\
+    2.\ Unverified LLM \texttt{OT-2} ($8.5\%$ Carryover) & $\pounds 23{,}780.86$ & $2.94305$ & $3.25\%$ & $7.65\%$ & $+\pounds 261.47$ / $+\pounds 318.09$ ($124.5$ excess FP holds/yr) \\
+    3.\ \textbf{Verifier-Gated \texttt{OT-2} + \texttt{DCB0129}} & $\mathbf{\pounds 23{,}718.74}$ & $\mathbf{2.94596}$ & $\mathbf{2.50\%}$ & $\mathbf{0.74\%}$ & $\mathbf{+\pounds 367.21}$ / $\mathbf{+\pounds 438.38}$ ($\mathbf{+\pounds 661.0\text{k}}$ / $\mathbf{+\pounds 789.1\text{k}}$/yr) \\
+    \midrule
+    \texttt{PAS} $0\%$ List / $50\%$ Deep Discount & $\Delta C{=}{-}\pounds 106$ / ${-}\pounds 185$ & $+0.01423$ & $86.5$ averted/yr & $124.5$ avoided & $+\pounds 390.99$ ($0\%$ \texttt{PAS}) to $+\pounds 469.97$ ($50\%$ \texttt{PAS}) $@\pounds 20\text{k}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Per patient, Verifier-Gated \texttt{OT-2} + \texttt{DCB0129} is \textbf{dominant} ($\Delta\text{Cost} = -\pounds 153.72$, $\Delta\text{QALY} = +0.01423$), generating $\mathbf{+\pounds 367.21/\text{patient}}$ at Claxton's empirical NHS marginal productivity threshold ($\pounds 15{,}000/\text{QALY}$)~\cite{claxton2015threshold} and $\mathbf{+\pounds 438.38/\text{patient}}$ at NICE's $\pounds 20{,}000/\text{QALY}$ threshold---avoiding $86.5$ severe toxicities/year vs.\ standard care and $124.5$ false-positive SACT holds/year vs.\ unverified LLM protocols at \texttt{MSE} ($\mathbf{+\pounds 660{,}984/\text{yr}}$ at $\pounds 15\text{k}$; $\mathbf{+\pounds 789{,}081/\text{yr}}$ at $\pounds 20\text{k}$). Separating long-run economic value from short-run hospital cash flow, our $0\%$-discounted \texttt{ISPOR} $5$-Year Cash \texttt{BIA} (Figure~\ref{fig:q3}A) honestly reports a \textbf{Year-1 net cash outflow of $-\pounds 70{,}042$} ($10\%$ S-curve uptake = $180$ patients) before turning cash-positive in Year $2$ ($+\pounds 24{,}895$) and achieving cumulative Trust cash break-even in \textbf{Year 3} ($+\pounds 6{,}462$; $5$-year cumulative $+\pounds 176{,}472$).
+
+\subsection{$10{,}000$-Draw \texttt{PSA}, \texttt{EVSI} Trial Sizing, \texttt{York CHE DCEA} and \texttt{AdViSHE} Verification}
+Across $10{,}000$ \texttt{NICE DSU TSD 15} Monte Carlo draws (\texttt{Beta} probabilities, \texttt{LogNormal} relative risks, \texttt{Gamma} unit costs; Figure~\ref{fig:q4}A), mean incremental cost is $-\pounds 159.18$ ($95\%\text{ CrI}: [-\pounds 290.42, -\pounds 54.65]$), mean $\Delta\text{QALY} = +0.01732$ ($95\%\text{ CrI}: [+0.00934, +0.02791]$), probability of dominance is $99.93\%$, and probability of cost-effectiveness reaches $1.000$ at both $\pounds 15{,}000/\text{QALY}$ and $\pounds 20{,}000/\text{QALY}$~\cite{strong2015evsi}. Applying \texttt{York CHE} Distributional \texttt{CEA} across \texttt{IMD 1--5} deprivation quintiles in Mid and South Essex using McNamara \& Love-Koh English \texttt{QALE} norms~\cite{mcnamara2022qale} and Atkinson inequality aversion $\varepsilon = 10.95$ (Figure~\ref{fig:q4}B) yields $+44.62$ utilitarian QALYs and $\mathbf{+50.07}$ equally distributed equivalent (\texttt{EDE}) QALYs ($+\pounds 751.1\text{k}$ equity-weighted \texttt{INMB} $@\pounds 15\text{k}$). Stress-testing a $25\%$ lower diagnostic uptake in \texttt{IMD 1} (Basildon/Southend/Thurrock deprivation pockets) reduces \texttt{EDE NHB} to $+44.24$ QALYs, whereas funding $\pounds 18{,}500/\text{yr}$ of community oncology pharmacist outreach restores $+48.18$ \texttt{EDE} QALYs. Finally, our automated \texttt{AdViSHE} \texttt{pytest} suite (\texttt{tests/test\_quantum\_and\_nhs\_economics.py}) verifies exact null-effect invariance ($\Delta\text{Cost}=\Delta\text{QALY}=0$ to $10^{-12}$), stochastic row conservation ($1.1 \times 10^{-16}$), Ara--Brazier age-ceiling monotonicity, discount monotonicity ($0\% > 3.5\% > 6\%$), and all $28$ \texttt{CHEERS 2022}~\cite{husereau2022cheers} reporting items alongside an open CSV audit workbook.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_q4_psa_ceac_evsi_and_york_dcea.png}
+  \caption{\textbf{$10{,}000$-draw \texttt{NICE DSU TSD 15} \texttt{PSA}/\texttt{CEAC} and \texttt{York CHE} Distributional \texttt{CEA}.} \textbf{(A)} Expected per-patient \texttt{INMB} and Cost-Effectiveness Acceptability Curve (\texttt{CEAC}) across $k \in [\pounds 0, \pounds 50{,}000]/\text{QALY}$, highlighting Claxton $\pounds 15\text{k}$ and NICE $\pounds 20\text{k}$ thresholds. \textbf{(B)} Quintile net health benefit across \texttt{IMD 1} (most deprived) to \texttt{IMD 5} (least deprived) under equal uptake, $-25\%$ \texttt{IMD 1} uptake stress, and funded community pharmacist outreach rescue.}
+  \label{fig:q4}
+\end{figure}
+
+\section{Limitations, \texttt{NHS DCB0129} Hazard Status \& Reproducibility}
+Three strict boundaries govern interpretation of this work: \textbf{(1) No Unconditional Quantum Advantage Claim:} On quasi-1D heavy-hex hardware layouts up to $48$ qubits, spin-adapted \texttt{Block2 SU(2) DMRG} ($M{=}256$) outperforms noisy NISQ \texttt{SQD}; our live \texttt{ibm\_marrakesh} execution demonstrates rigorous zero-confounding quantum-centric sampling utility ($+156.78\,\text{mHa}$ over \texttt{Uniform-Random} at $48\text{q}$) and honest benchmarking, not supremacy over tensor networks. \textbf{(2) Simulator-to-Bench Scope:} \texttt{Opentrons 7.5.0} and \texttt{MuJoCo} validate liquid-volume conservation, gantry rim clearance, and tip-isolation logic, not physical droplet rheology, bubble formation, or wet-lab \texttt{IC50} kinetics; prospective validation requires wet-lab execution on calibrated \texttt{OT-2} hardware and local \texttt{NHS} diagnostic governance (\texttt{DCB0160}). \textbf{(3) Single-Trust Economic Boundary:} All health-economic results are deterministic and probabilistic decision-analytic models scoped to a single acute Trust ($N{=}1{,}800$/yr) using public statutory tariffs (\texttt{phi\_present = False}); all \texttt{NHS DCB0129}~\cite{nhsdigital2018dcb0129} clinical hazards remain \texttt{OPEN}. Complete source code, \texttt{FCIDUMP} integrals, hardware job receipts, \texttt{Harbor} tasks, \texttt{MuJoCo} videos, and CSV workbooks are openly available under the \texttt{MIT} licence at \url{https://github.com/arunnadarasa/Text2WetLab}.
+
+\section*{Appendix A: Complete $15$-Task \texttt{Harbor} Suite \& Air-Gapped \texttt{Modal} Cloud Breakdown}
+Table~\ref{tab:harbor15} catalogs all $15$ six-layer \texttt{Harbor} tasks ($9$ easy, $6$ paper-only hard) in \texttt{arunnadarasa/Text2WetLab}, uniting the $11$ upstream \texttt{PhysicalAIBenchmarks} tasks~\cite{oleary2026text2wetlab} with our four quantum-stoichiometry and \texttt{NHS DCB0129} diagnostic isolation tasks. Every IR task compiles deterministically via \texttt{scripts/make\_harbor.py}, maps cleanly in \texttt{scripts/task\_sources.py}, and enforces \texttt{tests/test\_hard\_tasks.py} volume auditability. Table~\ref{tab:modal24} reports the per-task breakdown across all $24$ air-gapped \texttt{Modal} \texttt{eu-west} containers ($24$-core AMD EPYC AVX2, $32\,\text{GB}$ RAM, \texttt{block\_network=True}, $0\,\text{MB}$ local workstation RAM).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Complete $15$-task \texttt{Text2WetLab} suite ($9$ easy + $6$ paper-only hard) verified across Opentrons API \texttt{2.13--2.15}.}
+  \label{tab:harbor15}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}l c r r l Y@{}}
+    \toprule
+    \textbf{Harbor Task Identifier} & \textbf{Level} & \textbf{Steps} & \textbf{Labware} & \textbf{Source Provenance} & \textbf{Primary Physical / Biological Safety Gate} \\
+    \midrule
+    \texttt{a1-a12-100ul} & Easy & $1$ & $2$ & Handwritten core~\cite{oleary2026text2wetlab} & Multi-aspirate capacity \& exact $100\,\mu\text{L}$ row fill \\
+    \texttt{split-200ul-two-wells} & Easy & $1$ & $2$ & Handwritten core~\cite{oleary2026text2wetlab} & Exact $2 \times 100\,\mu\text{L}$ conservation \& tip drop \\
+    \texttt{ampure-bead-cleanup} & Easy & $13$ & $6$ & Pioneer NGS / IR~\cite{oleary2026text2wetlab} & $0.8\times$ bead ratio, dual EtOH wash \& $45\,\mu\text{L}$ recovery \\
+    \texttt{colony-pcr-screening} & Easy & $4$ & $4$ & Slowpoke (\texttt{CC BY})~\cite{oleary2026text2wetlab} & $96$-colony primer/template mapping without carryover \\
+    \texttt{colony-pcr-screening-hard} & Hard & $4$ & $4$ & Slowpoke paper-only~\cite{oleary2026text2wetlab} & Composition check ($10$--$25\,\mu\text{L}$ paper/Q5 range) \\
+    \texttt{ecoli-heat-shock-transformation} & Easy & $4$ & $3$ & APEX comparison~\cite{oleary2026text2wetlab} & Fragile competent-cell handling without shear mixing \\
+    \texttt{ecoli-heat-shock-transformation-hard} & Hard & $4$ & $3$ & APEX Protocol 1~\cite{oleary2026text2wetlab} & Thermocycler $4\,^\circ\text{C}$ / $42\,^\circ\text{C}$ / $37\,^\circ\text{C}$ SOC recovery \\
+    \texttt{golden-gate-assembly} & Easy & $33$ & $15$ & AssemblyTron~\cite{oleary2026text2wetlab} & $4$-plasmid fragment stoichiometry \& fresh-tip enzyme mix \\
+    \texttt{golden-gate-assembly-hard} & Hard & $33$ & $15$ & AssemblyTron paper~\cite{oleary2026text2wetlab} & Derived $25\,\mu\text{L}$ Q5 PCR \& $20\,\mu\text{L}$ assembly arithmetic \\
+    \texttt{opentrons-rna-extraction} & Easy & $18$ & $7$ & PLOS ONE 2021~\cite{lazaroperona2021rna} & $48$-sample $15\,\text{mL}$ trough ceiling \& $80\,\mu\text{L}$ eluate \\
+    \texttt{opentrons-rna-extraction-hard} & Hard & $18$ & $7$ & PLOS ONE paper-only~\cite{lazaroperona2021rna} & $70\%$ EtOH, $4\,^\circ\text{C}$ cold block \& $70$--$100\,\mu\text{L}$ recovery \\
+    \rowcolor{softbg}\texttt{quantum-chemistry-assay} & Easy & $16$ & $6$ & \texttt{7P0O} \texttt{X2C/cc-pVDZ}~\cite{marjault2022cisd1} & $1{:}1$/$2{:}1$/$1{:}2$ \texttt{49I}/\texttt{Erastin} doses, apo blank \& fresh-tip mix \\
+    \rowcolor{softbg}\texttt{quantum-chemistry-assay-hard} & Hard & $16$ & $6$ & \texttt{7P0O} paper-only~\cite{marjault2022cisd1} & Stoichiometric derivation from $250\,\text{nM}$/$100\,\mu\text{M}$ stocks \\
+    \rowcolor{softbg}\texttt{nhs-dpyd-ctdna-prep} & Easy & $12$ & $6$ & NHS GMS \texttt{M215}~\cite{henricks2018dpyd,amstutz2018cpic} & $24$-pt \texttt{A1:C8} $1.2\times$ SPRI, \texttt{DCB0129} patient tip isolation \\
+    \rowcolor{softbg}\texttt{nhs-dpyd-ctdna-prep-hard} & Hard & $12$ & $6$ & Clinical SOP paper~\cite{henricks2018dpyd,amstutz2018cpic} & $35/40\,\mu\text{L}$ bead-free recovery \& zero cross-patient carryover \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Air-gapped \texttt{Modal} \texttt{eu-west} ($24$-core EPYC / $32\,\text{GB}$ RAM) $n{=}3$ repeat open-weight results and dominant failure modes.}
+  \label{tab:modal24}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}l l r r r Y@{}}
+    \toprule
+    \textbf{Open-Weight Model (GGUF)} & \textbf{Task ($n{=}3$ Seeds)} & \textbf{Unshielded} & \textbf{Zero-Oracle Loop} & \textbf{Sim Pass} & \textbf{Observed Bench Failure Caught by \texttt{DCB0129} Pre-Commit Gate} \\
+    \midrule
+    \texttt{Qwen2.5-Coder-7B-Instruct} & \texttt{quantum-chemistry-assay} & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.0\%$ & Routed $50$--$95\,\mu\text{L}$ buffer/mix onto \texttt{P20}; \texttt{plate['A1:A6']} slice error \\
+    \texttt{Qwen2.5-Coder-7B-Instruct} & \texttt{quantum-chemistry-assay-hard} & $0.000 \pm 0.000$ & $\mathbf{0.083 \pm 0.144}$ & $33.3\%$ & Simulator repair fixed well expansion in $1/3$ seeds ($0.250$ partial credit) \\
+    \texttt{Qwen2.5-Coder-7B-Instruct} & \texttt{nhs-dpyd-ctdna-prep} & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.0\%$ & Omitted \texttt{reset\_tipracks()} across $120$ patient-wash tips (\texttt{OutOfTipsError}) \\
+    \texttt{Qwen2.5-Coder-7B-Instruct} & \texttt{nhs-dpyd-ctdna-prep-hard} & $0.042 \pm 0.072$ & $0.042 \pm 0.072$ & $33.3\%$ & Hallucinated $300\,\mu\text{L}$ mix inside $180\,\mu\text{L}$ magnet-engaged EtOH wash (vetoed!) \\
+    \texttt{Qwen2.5-Coder-3B-Instruct} & All $4$ Quantum/NHS Tasks & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.0\%$ & Wrong labware load names \& invalid range indexing ($12/12$ vetoed pre-bench) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section*{Appendix B: Statutory UK Tariff Schedule, \texttt{NHS DCB0129} Hazard Log \& \texttt{AdViSHE} Audit}
+Table~\ref{tab:tariffs} documents all ten statutory $2024/25$ UK unit costs parameterizing \textbf{Ledger B} (\texttt{Mid and South Essex NHS Foundation Trust}, \texttt{ODS: QH8}), ensuring external health economists can audit every pound against published \texttt{NHS National Cost Collection} (\texttt{NCC}), \texttt{PSSRU}, \texttt{NHS eMIT}, and \texttt{BNF} schedules without proprietary black-box assumptions. Table~\ref{tab:hazards} records the open \texttt{NHS DCB0129}~\cite{nhsdigital2018dcb0129} clinical hazard log and corresponding \texttt{AdViSHE} / \texttt{CHEERS 2022}~\cite{husereau2022cheers} software verification invariants enforced in \texttt{tests/test\_quantum\_and\_nhs\_economics.py}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Statutory $2024/25$ UK unit cost schedule for \textbf{Ledger B} (\texttt{Mid and South Essex NHS Foundation Trust}, \texttt{ODS: QH8}).}
+  \label{tab:tariffs}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}l r r l Y@{}}
+    \toprule
+    \textbf{Parameter Key} & \textbf{Mean ($\pounds$)} & \textbf{SE ($\pounds$)} & \textbf{Statutory Lookup Code} & \textbf{Clinical Resource Description} \\
+    \midrule
+    \texttt{NCC\_WJ07AD\_SEPSIS} & $4{,}862.00$ & $486.00$ & \texttt{NHS NCC HRG WJ07A--D} & Non-elective inpatient spell: Agranulocytosis / Febrile Neutropenic Sepsis \\
+    \texttt{NCC\_DZ37AB\_ILD} & $4{,}118.00$ & $412.00$ & \texttt{NHS NCC HRG DZ37A--B} & Non-elective inpatient spell: Drug-induced Interstitial Lung Disease \\
+    \texttt{NCC\_XC01Z\_06Z\_ICU} & $2{,}348.00$ & $235.00$ & \texttt{NHS NCC HRG XC01Z--06Z} & Adult Critical Care bed-day ($1$--$3$ organs; mean $4.2$ days in Grade 4 crisis) \\
+    \texttt{NCC\_RD20A\_HRCT} & $136.00$ & $15.00$ & \texttt{NHS NCC HRG RD20A} & Urgent high-resolution CT thorax without contrast for suspected ADC ILD \\
+    \texttt{NHS\_GMS\_DAPS04} & $118.00$ & $12.00$ & \texttt{NHS GMS M215 / DAPS04} & $4$-variant \texttt{DPYD} (\texttt{*2A}, \texttt{HapB3}, \texttt{c.2846A>T}, \texttt{*13}) \& ctDNA SPRI prep \\
+    \texttt{PSSRU\_BAND8A\_PHARM} & $23.04$ & $2.50$ & \texttt{PSSRU 2024 Band 8a} & Specialist Oncology Pharmacist PGx \& Commit-Gate verification ($18\,\text{min}$) \\
+    \texttt{PSSRU\_CONSULT\_MDT} & $39.75$ & $4.20$ & \texttt{PSSRU 2024 Consultant} & Consultant Medical Oncologist MDT review of false-positive hold ($15\,\text{min}$) \\
+    \texttt{EMIT\_CAPECITABINE} & $18.40$ & $2.10$ & \texttt{NHS eMIT 2024 Tender} & Generic oral capecitabine $500\,\text{mg}$ tablets ($14$-day SACT cycle) \\
+    \texttt{BNF\_URIDINE\_RESCUE} & $58{,}400.00$ & $5{,}840.00$ & \texttt{BNF / MHRA <96h Antidote} & Uridine triacetate $20$-dose emergency course ($8\%$ of severe \texttt{DPYD} crises) \\
+    \texttt{ONC\_PROGRESSION\_MO} & $1{,}640.00$ & $180.00$ & \texttt{NHS NCC Weighted S4} & Monthly second-line oncology \& supportive care in progressed state $S_4$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\texttt{NHS DCB0129} Hazard Log (\texttt{OPEN} status) and \texttt{AdViSHE} mathematical verification invariants.}
+  \label{tab:hazards}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{}l l Y c@{}}
+    \toprule
+    \textbf{Hazard / Check ID} & \textbf{Failure Mechanism} & \textbf{Deterministic Technical Control \& Verification Test} & \textbf{Status} \\
+    \midrule
+    \texttt{HAZ-T2WL-01} & Cross-well tip reuse carries mutant \texttt{DPYD} amplicon into wild-type patient well & \texttt{spec\_check.cross\_contamination(events)} rejects shared destination-mixed tips; $124.5$ FP holds/yr avoided vs.\ unverified LLM & \texttt{OPEN} \\
+    \texttt{HAZ-T2WL-02} & Vigorous mixing during magnet-engaged EtOH wash resuspends bead pellet into waste & \texttt{end\_state} \& \texttt{no\_aspirate\_from\_empty\_well} block over-volume mixing; $5\,\mu\text{L}$ elution dead volume prevents bead carryover & \texttt{OPEN} \\
+    \texttt{HAZ-T2WL-03} & Classical post-processing confounds noisy QPU electronic-structure claims & Identical zero-oracle $\mathcal{R}_0$ recovery applied to \texttt{Heron r2}, \texttt{Uniform-Random}, and \texttt{SA}; \texttt{Block2 DMRG} sets classical floor & \texttt{VERIFIED} \\
+    \texttt{ADVISHE-01..05} & Markov row-sum drift, utility > UK norm, or false-positive RDI omission & $|\sum_j P_{ij}-1| \le 1.1{\times}10^{-16}$; null-effect $\Delta C{=}\Delta Q{=}0$; Ara--Brazier ceiling; $28/28$ \texttt{CHEERS 2022} items & \texttt{PASS} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+\begingroup
+\scriptsize
+\setlength{\itemsep}{1.2pt}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\endgroup
+
+\end{document}

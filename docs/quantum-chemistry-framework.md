@@ -1,161 +1,48 @@
-# 🧬⚛️ Quantum Chemistry to Robotic Wet-Lab Automation Framework
-### A Developer & Scientist Guide for Bridging Quantum Electronic Structure with Opentrons OT-2 Liquid Handling
+# Quantum-to-Wet-Lab & NHS Diagnostic Safety Architecture (`Text2WetLab` v2.0)
+
+**Extension Author:** Arun Nadarasa (*Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) & Global Social Prescribing Alliance, London, UK*)  
+**Upstream Benchmark Foundation (`MIT`):** E. O'Leary, M. Alshehri & L. Legon (`PhysicalAIBenchmarks/Text2WetLab` 11-task core)
 
 ---
 
-## 1. Executive Summary
+## 1. Referee-Calibrated Scope & Epistemic Guardrails
 
-In contemporary computational drug discovery, quantum computing algorithms (Variational Quantum Eigensolvers [VQE], quantum phase estimation, and dynamic circuits) are increasingly applied to active-space electronic structure problems—such as mapping multi-target catalytic enzyme mechanisms, transition-state barrier heights, and non-covalent synergistic inhibitor binding.
+`Text2WetLab` connects **scalar-relativistic *ab initio* quantum chemistry** and **quantum-centric sample-based diagonalization (`SQD`)** directly to **verified physical Opentrons OT-2 liquid-handling protocols** and **single-Trust NHS clinical diagnostic safety (`NHS DCB0129`)**:
 
-However, a severe **translational gap** separates in silico quantum chemistry predictions from empirical wet-lab validation. A computed ground-state energy or optimal stoichiometric ratio is clinically and biochemically useless until translated into a physical assay: buffer conditioning, enzyme dilution, ligand titration, and spectrophotometric or fluorescent readout.
-
-**Text2WetLab** provides the missing bridge: an open, layered robotics verification benchmark that evaluates whether LLM agents and computational chemistry pipelines can generate syntactically valid, collision-free, and biologically sound **Opentrons OT-2 Python (API v2.14+)** automation protocols from quantum chemistry outputs.
-
----
-
-## 2. End-to-End Pipeline Architecture
-
-```
-[ PDB / AlphaFold Biomolecular Complex ]
-                   │
-                   ▼
-[ Active Space Selection: CASSCF via PySCF / OpenFermion ]
-                   │
-                   ▼
-[ Second-Quantized Hamiltonian: Jordan-Wigner / Bravyi-Kitaev ]
-                   │
-                   ▼
-[ Quantum Compilation & Routing: pytket 2.18+ / Guppy 1.0 ]
-       ├── Rebase to Trapped-Ion Native Gates: {PhasedX, Rz, ZZPhase}
-       └── Mid-Circuit Measurement & Reset (MCMR) Active Parity Filtering (ASPS)
-                   │
-                   ▼
-[ Cloud Execution / Emulation ]
-       ├── Quantinuum Nexus (`Helios-1E-lite` / `H2-Emulator`)
-       ├── Aqora Platform (`nexus:H2-Emulator`)
-       └── Classical Supremacy Flooring (NumPy exact solve: 3.04 µs CPU floor)
-                   │
-                   ▼
-[ Biochemical Assay Parameter Serialization (JSON) ]
-       ├── Optimal Stoichiometric Ratios (e.g. 1:1, 2:1 titration matrix)
-       ├── Reagent Stock Concentrations & Target Microplate Layout
-       └── Volume Bounds (P20: 1–20 µL, P300: 20–300 µL)
-                   │
-                   ▼
-[ Opentrons OT-2 Protocol Synthesis (`/app/protocol.py`) ]
-                   │
-                   ▼
-[ Text2WetLab 6-Point Layered Robotic Verification ]
-       ├── Criterion 1: AST Syntax Parsing
-       ├── Criterion 2: API Metadata Structure (`apiLevel: '2.14'`)
-       ├── Criterion 3: Deck Slot Bounds & Collision Avoidance (Slots 1–11)
-       ├── Criterion 4: Pipette Mount Instrumentation (P20 Left, P300 Right)
-       ├── Criterion 5: Tip Lifecycle Discipline (`pick_up_tip` == `drop_tip`)
-       └── Criterion 6: Liquid Class Capacity & Volume Boundary Guards
-```
+1. **Full *Ab Initio* `X2C/cc-pVDZ + QM/MM` Active Spaces vs. Spin-Adapted `DMRG`:**
+   - Rather than toy 4-qubit JSON stubs, [`paper2protocol/quantum/cisd1_qmmm_dmrg.py`](../paper2protocol/quantum/cisd1_qmmm_dmrg.py) computes scalar-relativistic `sfx2c1e` (`X2C`) `cc-pVDZ` (`65` AOs) electrostatic `QM/MM` integrals (`FCIDUMP`) on the `1.65 Å` human `CISD1` (`MitoNEET`, `[2Fe-2S]`) crystal structure [`sources/cisd1-7p0o/7p0o_chainA.pdb`](../sources/cisd1-7p0o/7p0o_chainA.pdb) (`RCSB 7P0O`, Marjault et al., *Commun. Biol.* 2022, `DOI: 10.1038/s42003-022-03393-x`).
+   - Exact `PySCF 2.15` `CASCI` (`12q` `CAS(6e,6o)` diff vs. `pyblock2` `SU(2) DMRG` = `7.7 × 10^{-11} Ha`) and spin-adapted `Block2 SU(2) DMRG` (`M = 16..256`) solve `24q` `CAS(12e,12o)` Holo (`-853.078888 Ha`) vs. Apo (`-853.071858 Ha`, `-7.03 mHa` pocket shift) and the `48q` `CAS(24e,24o)` coupled homodimer (`7.31 × 10^{12}` FCI determinants = `106.4 TiB`, `E_DMRG = -1706.153485 Ha`).
+2. **Zero-Confounding Identical Recovery on Live `156-Qubit` `IBM Heron r2` & `Quantinuum Nexus`:**
+   - Sealed in [`results/quantum/quantum_hardware_receipt.json`](../results/quantum/quantum_hardware_receipt.json), live hardware job **`dc9hj306hquc73a62itg`** (`ibm_marrakesh`, `6,144` shots, `XY4` dynamical decoupling + Pauli twirling, `\$0.00` Open Plan) passes physical QPU bitstrings, `Uniform-Random`, and `Simulated Annealing` bitstrings through the **exact same** zero-oracle particle-number projection & Slater–Condon subspace solver.
+   - At `48q`, `ibm_marrakesh` achieves **`+156.78 mHa` (`+98.4 kcal/mol`) pure QPU lift over `Uniform-Random`**, while `Block2 SU(2) DMRG (M = 256)` remains `2,447.41 mHa` lower (`unconditional_bqp_advantage = False`).
+   - Logical fault-tolerant compilation is verified on **Quantinuum Nexus (`Helios-1E-lite`, `0.00 HQC`)** via `Guppy 1.1 -> HUGR` `[[8,3,2]]` transversal `CCZ_L` postselection (`job 2e45fbcd-bb81-4830-8fdb-188ac5e3ffb5`, `4,745` HUGR bytes, `50.35%` dual-syndrome survival).
+3. **15 Full 6-Layer Harbor Tasks (`9` Easy + `6` Paper-Only Hard) & 3D `MuJoCo` Verification:**
+   - [`tasks/quantum-chemistry-assay`](../tasks/quantum-chemistry-assay) & [`tasks/quantum-chemistry-assay-hard`](../tasks/quantum-chemistry-assay-hard): 8-condition (`100 µL/well`) `CISD1` `[2Fe-2S]` + `49I` + `Erastin` synergy and monotherapy titration matrix (`429` `MuJoCo` frames, `0` collisions).
+   - [`tasks/nhs-dpyd-ctdna-prep`](../tasks/nhs-dpyd-ctdna-prep) & [`tasks/nhs-dpyd-ctdna-prep-hard`](../tasks/nhs-dpyd-ctdna-prep-hard): 24-patient (`A1:C8`) NHS Genomic Medicine Service (`M215`) pre-treatment `DPYD` & `ctDNA` `1.2×` paramagnetic SPRI cleanup (`225` `MuJoCo` frames, `0` collisions) with **`NHS DCB0129` cross-patient tip-carryover vetoes**.
+4. **Strict Two-Ledger Health Economics (`paper2protocol/economics/`):**
+   - **Ledger A ([`paper2protocol/economics/rd_enpv.py`](../paper2protocol/economics/rd_enpv.py)):** Upstream biotech R&D `eNPV` (`10.5%` WACC, `ΔeNPV = +£0.145M` zero-PTRS floor / `+£0.659M` base case, `£36,763/yr` `OT-2` plate waste avoided; `never_mixed_with_nhs_inmb = True`).
+   - **Ledger B ([`paper2protocol/economics/nhs_mse_hta_bia.py`](../paper2protocol/economics/nhs_mse_hta_bia.py)):** Single-Trust **Mid and South Essex NHS Foundation Trust (`ODS: QH8`, `N = 1,800` SACT/ADC starts/yr)** `NICE DSU TSD 14/18/22` half-cycle-corrected Cohort Markov model (`ΔCost = -£153.72`, `ΔQALY = +0.01423`, `DOMINANT`, `+£438.38/patient` `@ £20k/QALY`, `+£367.21/patient` `@ £15k/QALY` Claxton), `ISPOR` 5-Year Cash `BIA` (honest **Year-1 `-£70,042` net cash investment**, **Year-3 break-even**, **Year-5 `+£176,472`**), `10,000`-draw `PSA`/`CEAC`/`EVPPI`/`EVSI`, and York CHE `DCEA` (`Atkinson ε = 10.95` `EDE NHB = +50.07 QALYs`).
 
 ---
 
-## 3. Recommended Software Stack & Repositories
+## 2. Reproducing All Quantum, Robotics, Modal GPU & HTA Artifacts
 
-Life science developers and computational teams should assemble the following vetted open-source software stack:
-
-### 3.1 Quantum Chemistry & Circuit Compilation
-* **`pytket` & Plugins** ([`github.com/CQCL/tket`](https://github.com/CQCL/tket)):
-  - *Purpose:* High-performance quantum circuit compiler developed by Cambridge Quantum / Quantinuum.
-  - *Key Feature:* Hardware-agnostic synthesis, peephole optimization, and automated rebasing into trapped-ion native two-qubit $ZZ(\theta)$ phase gates.
-  - *Plugins:* `pytket-qiskit`, `pytket-quantinuum`.
-* **`openfermion` & `pyscf`** ([`github.com/quantumlib/OpenFermion`](https://github.com/quantumlib/OpenFermion) & [`github.com/pyscf/pyscf`](https://github.com/pyscf/pyscf)):
-  - *Purpose:* Electronic structure calculations, molecular orbital integrals, Complete Active Space Self-Consistent Field (CASSCF) selection, and fermion-to-qubit mappings.
-* **`guppy-lang` & `hugr`** ([`github.com/CQCL/guppy`](https://github.com/CQCL/guppy) & [`github.com/CQCL/hugr`](https://github.com/CQCL/hugr)):
-  - *Purpose:* Quantinuum's statically typed quantum programming language and graph intermediate representation, enabling mid-circuit dynamic measurements and branching logic.
-* **`praqtice` & `QUOPS`** ([`github.com/sandialabs/praqtice`](https://github.com/sandialabs/praqtice)):
-  - *Purpose:* Sandia National Laboratories' Quantum Universal Operations Performance System (arXiv:2609.12146) for measuring volumetric capability ($Q = 2 \times w \times d$) and execution speed ($\Omega$, ops/sec).
-
-### 3.2 Robotic Lab Automation & Benchmarking
-* **`opentrons` Python API** ([`github.com/Opentrons/opentrons`](https://github.com/Opentrons/opentrons)):
-  - *Purpose:* Official library for defining and simulating liquid handling on the Opentrons OT-2 and Flex robots.
-  - *CLI Simulator:* `opentrons_simulate protocol.py`.
-* **`Text2WetLab`** ([`github.com/arunnadarasa/Text2WetLab`](https://github.com/arunnadarasa/Text2WetLab)):
-  - *Purpose:* Rigorous physical AI benchmark for verifying generated liquid handling code against real wet-lab failure modes (tip balance, volume overdraw, cross-contamination).
-
----
-
-## 4. Applying for Quantum Hardware & Cloud Access
-
-To execute or emulate quantum chemistry circuits, life science teams should leverage the following cloud platforms:
-
-### 4.1 Quantinuum Nexus (`nexus.quantinuum.com`)
-* **What It Offers:** Cloud interface to Quantinuum's commercial H-Series trapped-ion processors (including H1-1, H2-1) and managed emulator tiers (`Helios-1E-lite`, `H2-Emulator`).
-* **Application Pathway:**
-  1. Register for an account on the [Quantinuum Nexus Portal](https://nexus.quantinuum.com).
-  2. Academic groups and research institutes can apply via Quantinuum's Academic Access Program for research compute grants.
-  3. Commercial and biotech developers can request enterprise trials through the Quantinuum Partner Network.
-* **SDK Configuration:**
-  ```bash
-  export QUANTINUUM_API_KEY="your-nexus-api-token"
-  ```
-
-### 4.2 Aqora Quantum Platform (`aqora.io`)
-* **What It Offers:** Competitive benchmarking platform with pre-allocated credits for Quantinuum trapped-ion emulators and superconducting backends.
-* **Application Pathway:**
-  1. Join active challenge tracks (e.g. the Quantinuum Singapore Grand Challenge or Open Innovation Tracks).
-  2. Access managed provider jobs (`nexus:H2-Emulator`, `nexus:Helios-1E-lite`) directly via the Aqora CLI (`aqora`) or GraphQL API.
-
-### 4.3 Cloud Hyperscalers (AWS Braket & Azure Quantum)
-* **AWS Braket:** Offers Quantinuum and IonQ trapped-ion QPUs. Research groups can apply for the **AWS Cloud Credit for Research** grant ($10,000–$50,000 compute credits).
-* **Azure Quantum:** Offers access to Quantinuum trapped-ion backends with Azure Quantum Credits programs for computational chemistry projects.
-
----
-
-## 5. Scientific Rigor & Classical Flooring Discipline
-
-When publishing or deploying quantum chemistry workflows, scientists and developers must uphold strict epistemic standards:
-
-1. **The Classical Supremacy Floor ($3.04\,\mu\text{s}$ CPU Baseline):**
-   - For small active spaces ($N \le 16$ qubits), exact classical state vector contraction (using NumPy, SciPy, or PyTorch on modern x86/ARM CPUs) executes in microseconds ($\approx 3.04\,\mu\text{s}$), achieving $>10^8\text{ ops/sec}$.
-   - Never claim premature "quantum supremacy" for problems where classical matrix mechanics strictly dominates. Clearly explain that quantum emulation serves to validate state fidelity, multi-qubit phase interference, and error mitigation algorithms (e.g. ASPS parity filtering).
-2. **Transparent Hardware Tier Demarcation:**
-   - Clearly delineate physical QPU execution from cloud emulator execution.
-   - If 0 physical hardware shots were run, state: *"100% of execution was conducted on trapped-ion cloud emulators; 0 physical QPU hardware shots claimed."*
-3. **The Fault-Tolerant Scientific Utility Gap:**
-   - As established by Sandia National Laboratories (arXiv:2609.12146), practical scientific utility for full molecular dynamics requires circuit volumes $Q_{\text{utility}} \ge 2.0 \times 10^6$ (100 qubits at depth $10^4$).
-   - Report the quantitative gap between your current NISQ/emulator capability boundary and fault-tolerant scale ($3,900\times$ to $100,000\times$) to maintain credibility with peer reviewers and clinicians.
-
----
-
-## 6. Hands-On Tutorial: Building and Verifying a Quantum-WetLab Assay
-
-### Step 1: Serialize Quantum Eigensolver Output
-Create an assay definition JSON (`data/quantum_catalytic_parameters.json`) storing the computed active-space ground state, target inhibitor stoichiometry, stock concentrations, and well volumes.
-
-### Step 2: Implement the Opentrons OT-2 Protocol
-Write `/app/protocol.py` adhering to OT-2 Python API v2.14+:
-* Load `opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap` on Slot 1 (`tuberack`).
-* Load `corning_96_wellplate_360ul_flat` on Slot 2 (`plate`).
-* Load tipracks on Slots 10 (P20) and 11 (P300).
-* Dispense buffer, cofactors, enzymes, and titrated inhibitor volumes according to the quantum prediction.
-* Enforce **Tip Lifecycle Discipline**: Always drop tips after transferring reactive reagents to prevent stock tube contamination.
-
-### Step 3: Run the Text2WetLab 6-Point Verifier
-Run the automated verification suite:
 ```bash
-python scripts/verify_quantum_chemistry_assay.py tasks/quantum-chemistry-assay/solution/protocol.py
-```
+# 1. Provision Opentrons 7.5.0 Python 3.10 simulator environment
+uv venv --python 3.10 .venv-ot
+uv pip install --python .venv-ot/bin/python opentrons==7.5.0 opentrons-shared-data==7.5.0 pydantic==1.10.27
 
-Expected output:
-```json
-{
-  "score": 1.0,
-  "pass": true,
-  "passed_criteria": "6/6",
-  "criteria": {
-    "criterion_1_ast_syntax": {"pass": true, "details": "Valid Python 3 syntax"},
-    "criterion_2_protocol_api_structure": {"pass": true, "details": "metadata=True, apiLevel='2.14', run=True"},
-    "criterion_3_deck_layout_validity": {"pass": true, "details": "Slots 1, 2, 10, 11 within bounds"},
-    "criterion_4_pipette_management": {"pass": true, "details": "P20 left, P300 right"},
-    "criterion_5_tip_lifecycle_discipline": {"pass": true, "details": "pick_ups == drop_tips, balanced"},
-    "criterion_6_volume_boundary_guards": {"pass": true, "details": "Quantum doses verified: [2.5, 5.0, 7.5, 10.0, 70.0, 80.0, 85.0, 95.0] uL"}
-  }
-}
+# 2. Rebuild Harbor tasks, sources table, master CSV & verify 6-point quantum robotics check
+uv run python scripts/build_quantum_and_nhs_harbor_tasks.py
+uv run python scripts/make_harbor.py --check
+uv run python scripts/task_sources.py --check
+uv run python scripts/verify_quantum_chemistry_assay.py
+
+# 3. Render headless 3D MuJoCo animations & run adversarial + AdViSHE/quantum test suites
+uv run --group eval python eval/ir_mujoco.py tasks/quantum-chemistry-assay/public/ir.json -o assets/examples3d/quantum-chemistry-assay.mp4
+uv run --group eval python eval/ir_mujoco.py tasks/nhs-dpyd-ctdna-prep/public/ir.json -o assets/examples3d/nhs-dpyd-ctdna-prep.mp4
+OT_VENV="$PWD/.venv-ot" uv run --group dev --group eval pytest -q
+
+# 4. Run n=3 repeat open-weight evaluations on serverless Modal NVIDIA L4 GPUs (0 MB local RAM)
+OT_VENV="$PWD/.venv-ot" uv run --no-project --python 3.11 --with modal --with certifi --with pydantic python scripts/run_modal_quantum_nhs_eval.py
 ```

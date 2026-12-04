@@ -1,0 +1,142 @@
+[
+  {
+    "item": 1,
+    "domain": "Title identifies economic evaluation & comparators",
+    "fulfilled": true
+  },
+  {
+    "item": 2,
+    "domain": "Structured abstract with per-patient CEA & 5-Yr BIA",
+    "fulfilled": true
+  },
+  {
+    "item": 3,
+    "domain": "Background & NHS Mid and South Essex decision context",
+    "fulfilled": true
+  },
+  {
+    "item": 4,
+    "domain": "Health economic analysis plan & split R&D vs HTA ledgers",
+    "fulfilled": true
+  },
+  {
+    "item": 5,
+    "domain": "Study population (N=1,800 SACT/ADC starts/yr, age 67, IMD 1-5)",
+    "fulfilled": true
+  },
+  {
+    "item": 6,
+    "domain": "Setting and location (NHS England Acute Trust ODS: QH8)",
+    "fulfilled": true
+  },
+  {
+    "item": 7,
+    "domain": "Comparators (Standard Care, Unverified LLM OT-2, Verifier-Gated OT-2 + DCB0129)",
+    "fulfilled": true
+  },
+  {
+    "item": 8,
+    "domain": "Perspective (NICE PMG36 NHS & PSS; zero DWP/employer transfers)",
+    "fulfilled": true
+  },
+  {
+    "item": 9,
+    "domain": "Time horizon (10-yr monthly Markov CEA; 5-yr cash BIA)",
+    "fulfilled": true
+  },
+  {
+    "item": 10,
+    "domain": "Discount rate (3.5%/yr CEA costs & QALYs; 0% BIA)",
+    "fulfilled": true
+  },
+  {
+    "item": 11,
+    "domain": "Selection of health outcomes (QALYs, severe tox averted, FP holds)",
+    "fulfilled": true
+  },
+  {
+    "item": 12,
+    "domain": "Measurement of effectiveness (DPYD/Enhertu clinical RR + FP RDI delay HR)",
+    "fulfilled": true
+  },
+  {
+    "item": 13,
+    "domain": "Valuation of outcomes (NICE DSU TSD 22 EQ-5D-3L capped by Ara & Brazier norms)",
+    "fulfilled": true
+  },
+  {
+    "item": 14,
+    "domain": "Measurement and valuation of resources & statutory NCC/PSSRU/eMIT codes",
+    "fulfilled": true
+  },
+  {
+    "item": 15,
+    "domain": "Currency, price date, and conversion (2024/25 GBP, NHSCII)",
+    "fulfilled": true
+  },
+  {
+    "item": 16,
+    "domain": "Rationale and description of Markov model (TSD 14 half-cycle + ONS mortality)",
+    "fulfilled": true
+  },
+  {
+    "item": 17,
+    "domain": "Analytics and assumptions (2-way specificity x adherence plane, PAS 0/30/50%)",
+    "fulfilled": true
+  },
+  {
+    "item": 18,
+    "domain": "Characterizing heterogeneity (subgroup & PAS sensitivity)",
+    "fulfilled": true
+  },
+  {
+    "item": 19,
+    "domain": "Characterizing distributional effects (York CHE DCEA + Love-Koh + Atkinson eps=10.95)",
+    "fulfilled": true
+  },
+  {
+    "item": 20,
+    "domain": "Characterizing uncertainty (10,000-draw TSD 15 PSA, CEAC, CEAF, EVPPI, EVSI)",
+    "fulfilled": true
+  },
+  {
+    "item": 21,
+    "domain": "Approach to engagement with clinicians & CSO (NHS DCB0129/DCB0160 OPEN hazards)",
+    "fulfilled": true
+  },
+  {
+    "item": 22,
+    "domain": "Study parameters table with exact HRG/PSSRU/eMIT lookup codes",
+    "fulfilled": true
+  },
+  {
+    "item": 23,
+    "domain": "Summary of main results (per-patient & single-Trust MSE scale)",
+    "fulfilled": true
+  },
+  {
+    "item": 24,
+    "domain": "Effect of uncertainty (PSA 95% CrI, CEAC @ \u00a315k & \u00a320k, EVSI N=400)",
+    "fulfilled": true
+  },
+  {
+    "item": 25,
+    "domain": "Effect of engagement & Year-1 BIA implementation cash outflow",
+    "fulfilled": true
+  },
+  {
+    "item": 26,
+    "domain": "Discussion of findings, limitations, and non-extrapolation beyond single Trust",
+    "fulfilled": true
+  },
+  {
+    "item": 27,
+    "domain": "Source of funding & non-commercial public-good disclosure",
+    "fulfilled": true
+  },
+  {
+    "item": 28,
+    "domain": "Conflicts of interest & open code/CSV workbook verification (AdViSHE)",
+    "fulfilled": true
+  }
+]

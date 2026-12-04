@@ -71,6 +71,22 @@
    "url": "https://doi.org/10.1093/synbio/ysac032"
   }
  ],
+ "nhs-dpyd-ctdna-prep": [
+  {
+   "source": "nhs-dpyd-spri-prep",
+   "title": "DPYD genotype-guided dose individualisation of fluoropyrimidine therapy in patients with cancer: pre-treatment SPRI purification under NHS DCB0129",
+   "doi": "10.1016/s1470-2045(18)30686-7",
+   "url": "https://doi.org/10.1016/s1470-2045(18)30686-7"
+  }
+ ],
+ "nhs-dpyd-ctdna-prep-hard": [
+  {
+   "source": "nhs-dpyd-spri-prep",
+   "title": "DPYD genotype-guided dose individualisation of fluoropyrimidine therapy in patients with cancer: pre-treatment SPRI purification under NHS DCB0129",
+   "doi": "10.1016/s1470-2045(18)30686-7",
+   "url": "https://doi.org/10.1016/s1470-2045(18)30686-7"
+  }
+ ],
  "opentrons-rna-extraction": [
   {
    "source": "hulp-rna-extraction",
@@ -85,6 +101,22 @@
    "title": "Automated low-cost SARS-CoV-2 RNA extraction protocols",
    "doi": "10.1371/journal.pone.0246302",
    "url": "https://doi.org/10.1371/journal.pone.0246302"
+  }
+ ],
+ "quantum-chemistry-assay": [
+  {
+   "source": "cisd1-7p0o",
+   "title": "An anti-diabetic drug targets NEET (CISD) proteins through destabilization of their [2Fe-2S] clusters",
+   "doi": "10.1038/s42003-022-03393-x",
+   "url": "https://doi.org/10.1038/s42003-022-03393-x"
+  }
+ ],
+ "quantum-chemistry-assay-hard": [
+  {
+   "source": "cisd1-7p0o",
+   "title": "An anti-diabetic drug targets NEET (CISD) proteins through destabilization of their [2Fe-2S] clusters",
+   "doi": "10.1038/s42003-022-03393-x",
+   "url": "https://doi.org/10.1038/s42003-022-03393-x"
   }
  ],
  "split-200ul-two-wells": [

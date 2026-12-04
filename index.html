@@ -249,7 +249,11 @@ footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
 @media (max-width: 540px) {
-  .grid, .grid.wide { grid-template-columns: 1fr; }
+  html, body { overflow-x: hidden; }
+  main, header { padding-left: 14px; padding-right: 14px; }
+  .grid, .grid.wide { grid-template-columns: minmax(0, 1fr); }
+  .card { min-width: 0; }
+  .badge { margin-left: 0 !important; margin-right: 6px; min-height: 44px; white-space: normal; line-height: 1.3; }
   .stats-row { gap: 16px; }
 }
 </style>
@@ -259,38 +263,78 @@ footer a:hover { text-decoration: underline; }
 <header>
   <div class="header-inner">
     <a class="badge" href="https://github.com/PhysicalAIBenchmarks/Text2WetLab">
-      PhysicalAIBenchmarks / Text2WetLab
+      PhysicalAIBenchmarks / Text2WetLab (Upstream MIT)
     </a>
-    <a class="badge" href="leaderboard.html" style="margin-left:12px; color:var(--amber); --accent:var(--amber);">
-      Leaderboard — 4 models · 11 tasks
+    <a class="badge" href="quantum-wetlab-studio.html" style="margin-left:8px; color:#00e676; border-color:rgba(0,230,118,.4);">
+      Quantum-to-WetLab &amp; NHS Safety Studio — 7P0O DMRG · Heron r2 · Modal L4 · MSE HTA
     </a>
-    <a class="badge" href="docs/preprint/preprint.html" style="margin-left:12px;">
-      Preprint
+    <a class="badge" href="https://github.com/arunnadarasa/Text2WetLab" style="margin-left:8px; color:var(--amber);">
+      arunnadarasa/Text2WetLab — 15 Harbor Tasks
     </a>
-    <a class="badge" href="plr_coverage_table.html" style="margin-left:12px; color:var(--green); --accent:var(--green);">
-      PLR Machine Coverage — 52 machines · 52% paper+code
-    </a>
-    <a class="badge" href="plr_embodiment_pairs.html" style="margin-left:12px; color:var(--accent2); --accent:var(--accent2);">
-      PLR Paper–Code Pairs — 15 confirmed · side-by-side
-    </a>
-    <h1>Text2WetLab<br/><span>Visualisation Gallery</span></h1>
+    <h1>Text2WetLab<br/><span>Visualisation Gallery &amp; Quantum-NHS Extension</span></h1>
     <p class="subtitle">
-      3D MuJoCo simulations of OT-2 robot protocols extracted from natural language and scientific papers.
-      Each animation shows gantry motion, liquid transfer, and physics tracking in real time.
+      3D MuJoCo simulations of OT-2 robot protocols extracted from natural language, published papers, scalar-relativistic 7P0O CISD1 [2Fe-2S] X2C/cc-pVDZ QM/MM active spaces, and NHS DCB0129 diagnostic SPRI workflows.
+      Upstream 11-task foundation by E. O'Leary, M. Alshehri &amp; L. Legon; Quantum-to-WetLab &amp; NHS Diagnostic Safety extension by Arun Nadarasa (Innovation Fellow Cohort 5 MSE · NHS Clinical Entrepreneur Cohort 8 · QuESP Cohort 1 · ISPPA &amp; Global Social Prescribing Alliance).
     </p>
     <div class="stats-row">
-      <div class="stat"><span class="stat-val">11</span><span class="stat-label">Renders</span></div>
+      <div class="stat"><span class="stat-val">15</span><span class="stat-label">Harbor Tasks</span></div>
       <div class="sep"></div>
-      <div class="stat"><span class="stat-val">3</span><span class="stat-label">Sources</span></div>
+      <div class="stat"><span class="stat-val">13</span><span class="stat-label">3D MuJoCo Renders</span></div>
       <div class="sep"></div>
-      <div class="stat"><span class="stat-val">91</span><span class="stat-label">Max steps</span></div>
+      <div class="stat"><span class="stat-val">48q</span><span class="stat-label">CISD1 DMRG / Heron r2</span></div>
       <div class="sep"></div>
-      <div class="stat"><span class="stat-val">44</span><span class="stat-label">Max labware</span></div>
+      <div class="stat"><span class="stat-val">0</span><span class="stat-label">Oracle Cheat Holes</span></div>
     </div>
   </div>
 </header>
 
 <main>
+
+<!-- ── Quantum & NHS Safety Flagship ── -->
+<div class="section-label"><h2>Quantum-to-WetLab &amp; NHS Diagnostic Safety Tasks (New)</h2></div>
+<div class="grid wide">
+
+  <div class="card paper">
+    <div class="card-accent"></div>
+    <div class="video-wrap">
+      <video preload="none" loop muted playsinline poster="assets/examples3d/quantum-chemistry-assay_frames.png">
+        <source data-src="assets/examples3d/quantum-chemistry-assay.mp4" type="video/mp4"/>
+      </video>
+      <div class="play-btn"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><polygon points="19,14 37,24 19,34" fill="white"/></svg></div>
+    </div>
+    <div class="card-body">
+      <div class="card-id">quantum-chemistry-assay (+ -hard) · RCSB 7P0O X2C/cc-pVDZ QM/MM</div>
+      <div class="card-title">Human CISD1 [2Fe-2S] + 49I + Erastin ferroptosis synergy titration (8-well 100 µL matrix)</div>
+      <div class="chip-row">
+        <span class="chip">16 steps</span>
+        <span class="chip">6 containers</span>
+        <span class="chip green">✓ 0 collisions</span>
+        <span class="chip amber">Block2 DMRG + Heron r2</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card paper">
+    <div class="card-accent"></div>
+    <div class="video-wrap">
+      <video preload="none" loop muted playsinline poster="assets/examples3d/nhs-dpyd-ctdna-prep_frames.png">
+        <source data-src="assets/examples3d/nhs-dpyd-ctdna-prep.mp4" type="video/mp4"/>
+      </video>
+      <div class="play-btn"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><polygon points="19,14 37,24 19,34" fill="white"/></svg></div>
+    </div>
+    <div class="card-body">
+      <div class="card-id">nhs-dpyd-ctdna-prep (+ -hard) · NHS GMS M215 / DCB0129</div>
+      <div class="card-title">24-patient (A1:C8) pre-treatment DPYD &amp; ctDNA 1.2× SPRI magnetic-bead cleanup</div>
+      <div class="chip-row">
+        <span class="chip">12 steps</span>
+        <span class="chip">6 containers</span>
+        <span class="chip green">✓ 0 collisions</span>
+        <span class="chip amber">DCB0129 Tip Isolation</span>
+      </div>
+    </div>
+  </div>
+
+</div>
 
 <!-- ── L1 ── -->
 <div class="section-label"><h2>L1 — Level 1 Tasks</h2></div>

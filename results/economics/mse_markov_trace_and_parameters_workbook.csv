@@ -1,0 +1,27 @@
+section,key,year_or_code,value_1,value_2,value_3,notes
+STATUTORY_COST,NCC_WJ07AD_NEUTROPENIC_SEPSIS_SPELL,NHS NCC 2024/25 HRG WJ07A–WJ07D,4862.0,486.0,,Non-elective inpatient spell: Agranulocytosis / Febrile Neutropenic Sepsis
+STATUTORY_COST,NCC_DZ37AB_DRUG_INDUCED_ILD_SPELL,NHS NCC 2024/25 HRG DZ37A–DZ37B,4118.0,412.0,,Non-elective inpatient spell: Drug-induced Interstitial Lung Disease / Pneumonitis
+STATUTORY_COST,NCC_XC01Z_06Z_ADULT_ICU_DAY,NHS NCC 2024/25 HRG XC01Z–XC06Z,2348.0,235.0,,Adult Critical Care bed-day (1–3 organs supported; mean 4.2 days in Grade 4 crisis)
+STATUTORY_COST,NCC_RD20A_THORACIC_HRCT,NHS NCC 2024/25 HRG RD20A,136.0,15.0,,"Urgent high-resolution CT thorax (1 area, without contrast) for suspected ADC ILD"
+STATUTORY_COST,NHS_GMS_DAPS04_DPYD_GENOTYPING,NHS GMS National Genomic Test Directory M215 / DAPS04,118.0,12.0,,"4-variant DPYD (*2A, HapB3, c.2846A>T, *13) & cfDNA magnetic-bead extraction + assay"
+STATUTORY_COST,PSSRU_BAND8A_PHARMACIST_REVIEW,PSSRU 2024 Band 8a (£1.28/min × 18 min),23.04,2.5,,Specialist Oncology Pharmacist SACT PGx & Commit-Gate verification
+STATUTORY_COST,PSSRU_CONSULTANT_MDT_FP_REVIEW,PSSRU 2024 Consultant (£2.65/min × 15 min),39.75,4.2,,Consultant Medical Oncologist / Radiologist MDT review of false-positive safety hold
+STATUTORY_COST,EMIT_CAPECITABINE_CYCLE,NHS eMIT 2024 Generic Hospital Tender,18.4,2.1,,Oral capecitabine 500 mg tablets (14-day SACT cycle)
+STATUTORY_COST,BNF_VISTOGARD_URIDINE_RESCUE,BNF / MHRA Emergency Antidote (<96h),58400.0,5840.0,,Uridine triacetate 20-dose rescue course (administered in 8% of severe Grade 4 DPYD crises)
+STATUTORY_COST,ONCOLOGY_PROGRESSION_MONTHLY_CARE,NHS NCC SACT/Palliative Weighted Second-Line Monthly Care,1640.0,180.0,,Monthly second-line oncology & supportive care in progressed disease state (S4)
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,0,1.0,0.0,0.0,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,1,0.74961,0.16017,0.09022,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,2,0.58303,0.18407,0.2329,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,3,0.45239,0.17108,0.37654,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,4,0.35011,0.14578,0.50412,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,5,0.27018,0.11881,0.61101,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,6,0.20784,0.09437,0.69778,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,7,0.15934,0.07374,0.76692,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,8,0.12169,0.05697,0.82134,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,9,0.09255,0.04363,0.86382,Half-cycle corrected
+MARKOV_TRACE_SHIELDED,Mid_and_South_Essex_QH8,10,0.07006,0.03317,0.89677,Half-cycle corrected
+BIA_5YR_CASH,Year_1,10.0%,83400.0,-70042.2,-70042.2,0% discount cash-only
+BIA_5YR_CASH,Year_2,25.0%,8500.0,24894.5,-45147.7,0% discount cash-only
+BIA_5YR_CASH,Year_3,45.0%,8500.0,51610.1,6462.4,0% discount cash-only
+BIA_5YR_CASH,Year_4,65.0%,8500.0,78325.7,84788.1,0% discount cash-only
+BIA_5YR_CASH,Year_5,75.0%,8500.0,91683.5,176471.6,0% discount cash-only

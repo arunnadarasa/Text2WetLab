@@ -1,0 +1,37 @@
+{
+  "engine": "pyblock2 SU(2) Spin-Adapted DMRG",
+  "fcidump": "cisd1_7p0o_x2c_ccpvdz_qmmm_6e6o.fcidump",
+  "norb": 6,
+  "nelec": 6,
+  "ecore_ha": -846.4197344155,
+  "e_dmrg_converged_ha": -853.0379430664,
+  "triplet_e_ha": -852.9886684141,
+  "singlet_triplet_gap_mha": 49.2747,
+  "bond_dim_convergence": [
+    {
+      "bond_dim_m": 16,
+      "energy_ha": -853.0379430645,
+      "discarded_weight": 0.0,
+      "wall_ms": 84.01
+    },
+    {
+      "bond_dim_m": 32,
+      "energy_ha": -852.9460818904,
+      "discarded_weight": 0.0,
+      "wall_ms": 79.015
+    },
+    {
+      "bond_dim_m": 64,
+      "energy_ha": -853.0379430665,
+      "discarded_weight": 0.0,
+      "wall_ms": 85.227
+    },
+    {
+      "bond_dim_m": 128,
+      "energy_ha": -853.0379430664,
+      "discarded_weight": 0.0,
+      "wall_ms": 90.421
+    }
+  ],
+  "total_dmrg_ms": 1040.557
+}

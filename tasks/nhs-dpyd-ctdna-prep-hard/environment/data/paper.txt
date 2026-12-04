@@ -1,0 +1,16 @@
+CLINICAL DIAGNOSTIC SOP — Automated 24-Patient Pre-Treatment DPYD & ctDNA SPRI Purification (NHS GMS M215)
+
+1. Clinical Context & NHS DCB0129 Patient-Safety Hazard:
+Pre-treatment genotyping of dihydropyrimidine dehydrogenase (DPYD*2A, HapB3, c.2846A>T, and *13) is mandatory across NHS England prior to initiating 5-fluorouracil or capecitabine systemic anti-cancer therapy (SACT). When automating post-PCR paramagnetic bead cleanup on an Opentrons OT-2 liquid handler, cross-well tip carryover from a heterozygous DPYD-deficient patient well into a wild-type patient well creates a false-positive variant call, causing unnecessary 50% SACT dose reduction or a 7–14 day confirmatory Sanger sequencing treatment delay. Fresh-tip isolation per patient well is therefore mandatory whenever aspirating or mixing in patient wells.
+
+2. Batch Layout & Starting Volumes (24 Patient Reactions in Wells A1:C8):
+Twenty-four patient PCR reactions (wells A1 through A8, B1 through B8, and C1 through C8, i.e., A1:C8 of patient_pcr_plate) each start with 50 uL of amplified DPYD/ctDNA product.
+
+3. Step-by-Step 1.2x Paramagnetic SPRI Purification Protocol:
+- Bead Binding (1.2x ratio): Transfer 60 uL of paramagnetic SPRI bead suspension into each 50 uL patient reaction in A1:C8 (total binding volume = 110 uL per well) and mix 8 times to resuspend, using a fresh tip for every patient well.
+- Binding & Magnetic Capture: Incubate at room temperature for 5 min to bind 120–180 bp DPYD/ctDNA amplicons, then engage the magnetic stand for 5 min until pellets clear.
+- Supernatant Removal: Aspirate 110 uL of cleared supernatant from each well in A1:C8 to liquid_waste using a fresh tip per patient well.
+- Ethanol Wash 1: Dispense 180 uL of freshly prepared 80% ethanol into each well of A1:C8, then aspirate 180 uL completely to liquid_waste (fresh tip whenever touching patient wells).
+- Ethanol Wash 2: Dispense a second 180 uL wash of 80% ethanol into each well of A1:C8, then aspirate 180 uL completely to liquid_waste.
+- Pellet Drying: Air-dry the bead pellets for 5 min at room temperature so residual ethanol evaporates without over-drying, then disengage the magnet.
+- Elution & Final Recovery: Add 40 uL of low-EDTA Tris-HCl pH 8.0 elution buffer to each well in A1:C8 and mix 8 times with a fresh tip per patient well. Incubate 2 min at room temperature, re-engage the magnet for 3 min until clear, and transfer 35 uL of bead-free purified DNA eluate from each well of patient_pcr_plate (A1:C8) into the matching well (A1:C8) of diagnostic_elution_plate (leaving 5 uL behind so zero magnetic beads enter downstream sequencing).

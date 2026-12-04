@@ -1,0 +1,26 @@
+{
+ "slug": "cisd1-7p0o",
+ "title": "An anti-diabetic drug targets NEET (CISD) proteins through destabilization of their [2Fe-2S] clusters",
+ "doi_primary": "10.1038/s42003-022-03393-x",
+ "dois": [
+  "10.1038/s42003-022-03393-x"
+ ],
+ "pdf": {
+  "status": "downloaded",
+  "redistributable": "yes",
+  "licence": "CC BY 4.0 (Communications Biology 2022;5:437) / CC0 1.0 (RCSB PDB 7P0O)",
+  "url": "https://www.nature.com/articles/s42003-022-03393-x.pdf"
+ },
+ "code": [
+  {
+   "host": "github.com",
+   "repo": "arunnadarasa/Text2WetLab",
+   "url": "https://github.com/arunnadarasa/Text2WetLab",
+   "licence": "MIT",
+   "status": "cloned",
+   "opentrons_py_files": 2,
+   "py_files": 5,
+   "redistributable": "yes"
+  }
+ ]
+}

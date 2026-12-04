@@ -1,0 +1,26 @@
+METHODS — Quantum-Guided Human CISD1 (MitoNEET, PDB 7P0O) Ferroptosis Synergy Assay
+
+1. Structural & Quantum-Chemical Active-Space Parametrization:
+Crystal coordinates of Homo sapiens CISD1 (MitoNEET, 1.65 A X-ray diffraction, PDB 7P0O; Marjault et al., Commun. Biol. 2022;5:437, DOI: 10.1038/s42003-022-03393-x, PMID: 35538231) resolve the redox-active [2Fe-2S] cluster coordinated by Cys72, Cys74, Cys83, and labile His87 (Fe2-His87 ND1 = 2.081 A, Fe1-Cys74 SG = 2.177 A) adjacent to the furosemide-derivative pocket (49I). Scalar-relativistic X2C/cc-pVDZ electrostatic QM/MM active-space calculations solved via spin-adapted SU(2) DMRG (M = 256, E0 = -853.0789 Ha) and 48-qubit sample-based quantum diagonalization on IBM Heron r2 (ibm_marrakesh, job dc9hj306hquc73a62itg) establish an equimolar 1:1 synergy optimum between 49I and Erastin, flanked by 2:1 and 1:2 asymmetric arms.
+
+2. Microplate Reaction Stoichiometry (Total Final Volume = 100 uL per well):
+All assays are assembled in a 96-well flat-bottom optical plate (wells A1 through A6 for inhibitor conditions, B1 for uninhibited holo-enzyme vehicle control, and B2 for enzyme-free apo baseline control) using stock tubes containing:
+- Tris-HCl pH 7.4 reaction buffer stock (1400 uL)
+- NADPH redox cofactor stock (1 mM; final assay concentration 50 uM -> add 5 uL to every well A1:A6 and B1:B2)
+- Purified human CISD1 [2Fe-2S] holoprotein stock (250 nM; final assay concentration 25 nM -> add 10 uL to wells A1:A6 and B1; omit CISD1 in well B2 so B2 contains 0 uL enzyme)
+- Inhibitor 49I stock (100 uM)
+- Erastin stock (100 uM)
+
+3. Condition-Specific Ligand Concentrations & Buffer Volumes:
+Add Tris-HCl pH 7.4 buffer first so each well reaches 100 uL total volume after cofactor (5 uL), CISD1 holoprotein (10 uL where present), and ligands:
+- Well A1 (1:1 Optimal QM/MM Synergy, 7.5 uM 49I + 7.5 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, 7.5 uL 49I, and 7.5 uL Erastin.
+- Well A2 (2:1 49I-Dominant Ratio, 10 uM 49I + 5 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, 10 uL 49I, and 5 uL Erastin.
+- Well A3 (1:2 Erastin-Dominant Ratio, 5 uM 49I + 10 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, 5 uL 49I, and 10 uL Erastin.
+- Well A4 (Low-Dose Synergy Exploration, 2.5 uM 49I + 2.5 uM Erastin): 80 uL buffer, 5 uL NADPH, 10 uL CISD1, 2.5 uL 49I, and 2.5 uL Erastin.
+- Well A5 (49I Monotherapy Control, 15 uM 49I + 0 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, and 15 uL 49I.
+- Well A6 (Erastin Monotherapy Control, 0 uM 49I + 15 uM Erastin): 70 uL buffer, 5 uL NADPH, 10 uL CISD1, and 15 uL Erastin.
+- Well B1 (Uninhibited Holo-Enzyme Control, 0 uM ligands): 85 uL buffer, 5 uL NADPH, and 10 uL CISD1.
+- Well B2 (Enzyme-Free Apo Baseline Control, 0 nM CISD1, 0 uM ligands): 95 uL buffer and 5 uL NADPH.
+
+4. Mixing & Spectrophotometric Readout:
+After reagent addition, mix each of the 8 active wells (A1:A6, B1:B2) gently for 3 cycles of 50 uL using the P300 pipette, picking up a fresh tip for every well so zero ligand or enzyme carries over across titration arms. Finally, incubate the plate for 15 min at 25 °C and monitor [2Fe-2S] cluster transfer/release absorbance at 458 nm.

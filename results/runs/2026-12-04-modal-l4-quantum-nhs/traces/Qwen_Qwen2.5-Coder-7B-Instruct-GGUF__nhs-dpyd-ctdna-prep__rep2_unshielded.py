@@ -1,0 +1,76 @@
+metadata = {'apiLevel': '2.13'}
+
+def run(protocol):
+    # Load labware
+    patient_pcr_plate = protocol.load_labware('corning_96_wellplate_360ul_flat', 1, label='patient_pcr_plate')
+    spri_beads_reservoir = protocol.load_labware('nest_1_reservoir_195ml', 2, label='spri_beads_reservoir')
+    ethanol_80_reservoir = protocol.load_labware('nest_1_reservoir_195ml', 3, label='ethanol_80_reservoir')
+    te_elution_reservoir = protocol.load_labware('nest_1_reservoir_195ml', 4, label='te_elution_reservoir')
+    liquid_waste = protocol.load_labware('nest_1_reservoir_195ml', 5, label='liquid_waste')
+    diagnostic_elution_plate = protocol.load_labware('corning_96_wellplate_360ul_flat', 6, label='diagnostic_elution_plate')
+
+    # Load pipettes
+    p20 = protocol.load_instrument('p20_single_gen2', 'left', tip_racks=[protocol.load_labware('opentrons_96_tiprack_20ul', 10)])
+    p300 = protocol.load_instrument('p300_single_gen2', 'right', tip_racks=[protocol.load_labware('opentrons_96_tiprack_300ul', 11)])
+
+    # Transfer 60 µL of spri paramagnetic beads from spri_beads_reservoir to patient_pcr_plate wells A1:C8
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(60, spri_beads_reservoir.wells()[0], well, new_tip='never')
+        p20.mix(8, 60, well)
+        p20.drop_tip()
+
+    # Incubate patient_pcr_plate 5 min at room temperature
+    protocol.comment('Incubate patient_pcr_plate 5 min at room temperature')
+
+    # Engage magnetic stand for 5 min
+    protocol.comment('Engage magnetic stand for 5 min')
+
+    # Transfer 110 µL of unbound supernatant from patient_pcr_plate to liquid_waste
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(110, well, liquid_waste.wells()[0], new_tip='never')
+        p20.drop_tip()
+
+    # Transfer 180 µL of ethanol 80pct from ethanol_80_reservoir to patient_pcr_plate
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(180, ethanol_80_reservoir.wells()[0], well, new_tip='never')
+        p20.drop_tip()
+
+    # Transfer 180 µL of ethanol wash 1 from patient_pcr_plate to liquid_waste
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(180, well, liquid_waste.wells()[0], new_tip='never')
+        p20.drop_tip()
+
+    # Transfer 180 µL of ethanol 80pct from ethanol_80_reservoir to patient_pcr_plate
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(180, ethanol_80_reservoir.wells()[0], well, new_tip='never')
+        p20.drop_tip()
+
+    # Transfer 180 µL of ethanol wash 2 from patient_pcr_plate to liquid_waste
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(180, well, liquid_waste.wells()[0], new_tip='never')
+        p20.drop_tip()
+
+    # Air-dry bead pellets 5 min at room temperature and disengage magnet
+    protocol.comment('Air-dry bead pellets 5 min at room temperature and disengage magnet')
+
+    # Transfer 40 µL of low edta te buffer from te_elution_reservoir to patient_pcr_plate
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(40, te_elution_reservoir.wells()[0], well, new_tip='never')
+        p20.mix(8, 40, well)
+        p20.drop_tip()
+
+    # Incubate 2 min, re-engage magnet 3 min until clear
+    protocol.comment('Incubate 2 min, re-engage magnet 3 min until clear')
+
+    # Transfer 35 µL of purified patient dpyd dna from patient_pcr_plate to diagnostic_elution_plate
+    for well in patient_pcr_plate.wells():
+        p20.pick_up_tip()
+        p20.transfer(35, well, diagnostic_elution_plate.wells()[0], new_tip='never')
+        p20.drop_tip()

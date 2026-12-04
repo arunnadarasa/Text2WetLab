@@ -1,0 +1,632 @@
+{
+  "ledger": "LEDGER_B_SINGLE_TRUST_NHS_MSE_HTA_AND_5YR_BIA",
+  "trust_ods_code": "QH8",
+  "trust_name": "Mid and South Essex NHS Foundation Trust",
+  "annual_sact_adc_starts_n": 1800,
+  "dwp_or_productivity_included": false,
+  "arms": {
+    "standard_care": {
+      "arm_name": "1_Standard_Unshielded_Care",
+      "per_patient_discounted_cost_gbp": 23872.4532,
+      "per_patient_discounted_qalys": 2.931728,
+      "severe_tox_incidence_pct": 7.3045,
+      "false_positive_hold_pct": 0.0,
+      "yr10_survival_pct": 10.2757,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.74618,
+          "progressed": 0.15935,
+          "dead": 0.09446
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.58036,
+          "progressed": 0.18319,
+          "dead": 0.23645
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.45032,
+          "progressed": 0.17027,
+          "dead": 0.37941
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.34851,
+          "progressed": 0.1451,
+          "dead": 0.50639
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.26894,
+          "progressed": 0.11826,
+          "dead": 0.61279
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20689,
+          "progressed": 0.09394,
+          "dead": 0.69917
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.15861,
+          "progressed": 0.0734,
+          "dead": 0.76799
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12113,
+          "progressed": 0.05671,
+          "dead": 0.82216
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.09212,
+          "progressed": 0.04343,
+          "dead": 0.86445
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.06974,
+          "progressed": 0.03302,
+          "dead": 0.89724
+        }
+      ]
+    },
+    "unverified_llm_ot2": {
+      "arm_name": "2_Unverified_LLM_OT2_Carryover_Prone",
+      "per_patient_discounted_cost_gbp": 23780.8581,
+      "per_patient_discounted_qalys": 2.943053,
+      "severe_tox_incidence_pct": 3.2485,
+      "false_positive_hold_pct": 7.65,
+      "yr10_survival_pct": 10.3141,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.74897,
+          "progressed": 0.16009,
+          "dead": 0.09093
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.58253,
+          "progressed": 0.18394,
+          "dead": 0.23353
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.452,
+          "progressed": 0.17094,
+          "dead": 0.37706
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.34981,
+          "progressed": 0.14566,
+          "dead": 0.50453
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.26995,
+          "progressed": 0.11871,
+          "dead": 0.61134
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20767,
+          "progressed": 0.09429,
+          "dead": 0.69804
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.1592,
+          "progressed": 0.07368,
+          "dead": 0.76712
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12159,
+          "progressed": 0.05692,
+          "dead": 0.82149
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.09247,
+          "progressed": 0.04359,
+          "dead": 0.86394
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.07,
+          "progressed": 0.03314,
+          "dead": 0.89686
+        }
+      ]
+    },
+    "verifier_gated_ot2_dcb0129": {
+      "arm_name": "3_Text2WetLab_Verifier_Gated_OT2_and_DCB0129",
+      "per_patient_discounted_cost_gbp": 23718.735,
+      "per_patient_discounted_qalys": 2.945961,
+      "severe_tox_incidence_pct": 2.5003,
+      "false_positive_hold_pct": 0.736,
+      "yr10_survival_pct": 10.323,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.74961,
+          "progressed": 0.16017,
+          "dead": 0.09022
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.58303,
+          "progressed": 0.18407,
+          "dead": 0.2329
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.45239,
+          "progressed": 0.17108,
+          "dead": 0.37654
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.35011,
+          "progressed": 0.14578,
+          "dead": 0.50412
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.27018,
+          "progressed": 0.11881,
+          "dead": 0.61101
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20784,
+          "progressed": 0.09437,
+          "dead": 0.69778
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.15934,
+          "progressed": 0.07374,
+          "dead": 0.76692
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12169,
+          "progressed": 0.05697,
+          "dead": 0.82134
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.09255,
+          "progressed": 0.04363,
+          "dead": 0.86382
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.07006,
+          "progressed": 0.03317,
+          "dead": 0.89677
+        }
+      ]
+    }
+  },
+  "per_patient_base_case": {
+    "delta_cost_gbp": -153.72,
+    "delta_qalys": 0.01423,
+    "icer_gbp_per_qaly": "DOMINANT (Cost-Saving & QALY-Gaining)",
+    "inmb_at_20k_gbp": 438.38,
+    "inmb_at_15k_claxton_gbp": 367.21
+  },
+  "single_trust_mse_annual_steady_state": {
+    "cohort_n": 1800,
+    "severe_toxicities_averted_yr": 86.48,
+    "false_positive_holds_avoided_vs_unverified_llm_yr": 124.45,
+    "annual_inmb_at_20k_gbp": 789080.76,
+    "annual_inmb_at_15k_claxton_gbp": 660983.76
+  },
+  "pas_discount_sensitivity": {
+    "pas_0pct": {
+      "per_patient_dcost_gbp": -106.33,
+      "per_patient_inmb_20k_gbp": 390.99
+    },
+    "pas_30pct": {
+      "per_patient_dcost_gbp": -153.72,
+      "per_patient_inmb_20k_gbp": 438.38
+    },
+    "pas_50pct": {
+      "per_patient_dcost_gbp": -185.31,
+      "per_patient_inmb_20k_gbp": 469.97
+    }
+  },
+  "two_way_specificity_adherence_plane": [
+    {
+      "specificity": 0.85,
+      "clinician_adherence": 0.5,
+      "per_patient_inmb_15k_gbp": 109.2,
+      "per_patient_inmb_20k_gbp": 144.52
+    },
+    {
+      "specificity": 0.85,
+      "clinician_adherence": 0.7,
+      "per_patient_inmb_15k_gbp": 209.8,
+      "per_patient_inmb_20k_gbp": 259.3
+    },
+    {
+      "specificity": 0.85,
+      "clinician_adherence": 0.85,
+      "per_patient_inmb_15k_gbp": 285.43,
+      "per_patient_inmb_20k_gbp": 345.59
+    },
+    {
+      "specificity": 0.85,
+      "clinician_adherence": 0.92,
+      "per_patient_inmb_15k_gbp": 320.77,
+      "per_patient_inmb_20k_gbp": 385.91
+    },
+    {
+      "specificity": 0.85,
+      "clinician_adherence": 1.0,
+      "per_patient_inmb_15k_gbp": 361.22,
+      "per_patient_inmb_20k_gbp": 432.06
+    },
+    {
+      "specificity": 0.9,
+      "clinician_adherence": 0.5,
+      "per_patient_inmb_15k_gbp": 117.64,
+      "per_patient_inmb_20k_gbp": 154.04
+    },
+    {
+      "specificity": 0.9,
+      "clinician_adherence": 0.7,
+      "per_patient_inmb_15k_gbp": 221.9,
+      "per_patient_inmb_20k_gbp": 272.96
+    },
+    {
+      "specificity": 0.9,
+      "clinician_adherence": 0.85,
+      "per_patient_inmb_15k_gbp": 300.4,
+      "per_patient_inmb_20k_gbp": 362.5
+    },
+    {
+      "specificity": 0.9,
+      "clinician_adherence": 0.92,
+      "per_patient_inmb_15k_gbp": 337.13,
+      "per_patient_inmb_20k_gbp": 404.4
+    },
+    {
+      "specificity": 0.9,
+      "clinician_adherence": 1.0,
+      "per_patient_inmb_15k_gbp": 379.17,
+      "per_patient_inmb_20k_gbp": 452.34
+    },
+    {
+      "specificity": 0.95,
+      "clinician_adherence": 0.5,
+      "per_patient_inmb_15k_gbp": 126.07,
+      "per_patient_inmb_20k_gbp": 163.57
+    },
+    {
+      "specificity": 0.95,
+      "clinician_adherence": 0.7,
+      "per_patient_inmb_15k_gbp": 234.01,
+      "per_patient_inmb_20k_gbp": 286.65
+    },
+    {
+      "specificity": 0.95,
+      "clinician_adherence": 0.85,
+      "per_patient_inmb_15k_gbp": 315.39,
+      "per_patient_inmb_20k_gbp": 379.43
+    },
+    {
+      "specificity": 0.95,
+      "clinician_adherence": 0.92,
+      "per_patient_inmb_15k_gbp": 353.48,
+      "per_patient_inmb_20k_gbp": 422.87
+    },
+    {
+      "specificity": 0.95,
+      "clinician_adherence": 1.0,
+      "per_patient_inmb_15k_gbp": 397.11,
+      "per_patient_inmb_20k_gbp": 472.61
+    },
+    {
+      "specificity": 0.98,
+      "clinician_adherence": 0.5,
+      "per_patient_inmb_15k_gbp": 131.12,
+      "per_patient_inmb_20k_gbp": 169.27
+    },
+    {
+      "specificity": 0.98,
+      "clinician_adherence": 0.7,
+      "per_patient_inmb_15k_gbp": 241.28,
+      "per_patient_inmb_20k_gbp": 294.85
+    },
+    {
+      "specificity": 0.98,
+      "clinician_adherence": 0.85,
+      "per_patient_inmb_15k_gbp": 324.38,
+      "per_patient_inmb_20k_gbp": 389.59
+    },
+    {
+      "specificity": 0.98,
+      "clinician_adherence": 0.92,
+      "per_patient_inmb_15k_gbp": 363.29,
+      "per_patient_inmb_20k_gbp": 433.94
+    },
+    {
+      "specificity": 0.98,
+      "clinician_adherence": 1.0,
+      "per_patient_inmb_15k_gbp": 407.89,
+      "per_patient_inmb_20k_gbp": 484.79
+    },
+    {
+      "specificity": 0.992,
+      "clinician_adherence": 0.5,
+      "per_patient_inmb_15k_gbp": 133.16,
+      "per_patient_inmb_20k_gbp": 171.57
+    },
+    {
+      "specificity": 0.992,
+      "clinician_adherence": 0.7,
+      "per_patient_inmb_15k_gbp": 244.18,
+      "per_patient_inmb_20k_gbp": 298.13
+    },
+    {
+      "specificity": 0.992,
+      "clinician_adherence": 0.85,
+      "per_patient_inmb_15k_gbp": 327.97,
+      "per_patient_inmb_20k_gbp": 393.64
+    },
+    {
+      "specificity": 0.992,
+      "clinician_adherence": 0.92,
+      "per_patient_inmb_15k_gbp": 367.21,
+      "per_patient_inmb_20k_gbp": 438.38
+    },
+    {
+      "specificity": 0.992,
+      "clinician_adherence": 1.0,
+      "per_patient_inmb_15k_gbp": 412.18,
+      "per_patient_inmb_20k_gbp": 489.64
+    }
+  ],
+  "five_year_cash_bia": {
+    "standard": "ISPOR Task Force & NICE Budget Impact Analysis (0% Discounting, Cash-Only)",
+    "trust_name": "Mid and South Essex NHS Foundation Trust (ODS: QH8)",
+    "eligible_sact_adc_cohort_per_yr": 1800,
+    "year1_requires_net_cash_investment": true,
+    "year1_net_cash_position_gbp": -70042.2,
+    "cumulative_breakeven_year": 3,
+    "five_year_cumulative_net_cash_position_gbp": 176471.6,
+    "yearly_cash_flow": [
+      {
+        "year": 1,
+        "s_curve_uptake_pct": 10.0,
+        "mse_patients_screened_n": 180,
+        "fixed_capex_and_dcb0160_gbp": 83400.0,
+        "variable_assay_and_pharmacist_gbp": 25972.2,
+        "gross_acute_spell_savings_gbp": 39330.0,
+        "annual_net_cash_position_gbp": -70042.2,
+        "cumulative_net_cash_position_gbp": -70042.2
+      },
+      {
+        "year": 2,
+        "s_curve_uptake_pct": 25.0,
+        "mse_patients_screened_n": 450,
+        "fixed_capex_and_dcb0160_gbp": 8500.0,
+        "variable_assay_and_pharmacist_gbp": 64930.5,
+        "gross_acute_spell_savings_gbp": 98325.0,
+        "annual_net_cash_position_gbp": 24894.5,
+        "cumulative_net_cash_position_gbp": -45147.7
+      },
+      {
+        "year": 3,
+        "s_curve_uptake_pct": 45.0,
+        "mse_patients_screened_n": 810,
+        "fixed_capex_and_dcb0160_gbp": 8500.0,
+        "variable_assay_and_pharmacist_gbp": 116874.9,
+        "gross_acute_spell_savings_gbp": 176985.0,
+        "annual_net_cash_position_gbp": 51610.1,
+        "cumulative_net_cash_position_gbp": 6462.4
+      },
+      {
+        "year": 4,
+        "s_curve_uptake_pct": 65.0,
+        "mse_patients_screened_n": 1170,
+        "fixed_capex_and_dcb0160_gbp": 8500.0,
+        "variable_assay_and_pharmacist_gbp": 168819.3,
+        "gross_acute_spell_savings_gbp": 255645.0,
+        "annual_net_cash_position_gbp": 78325.7,
+        "cumulative_net_cash_position_gbp": 84788.1
+      },
+      {
+        "year": 5,
+        "s_curve_uptake_pct": 75.0,
+        "mse_patients_screened_n": 1350,
+        "fixed_capex_and_dcb0160_gbp": 8500.0,
+        "variable_assay_and_pharmacist_gbp": 194791.5,
+        "gross_acute_spell_savings_gbp": 294975.0,
+        "annual_net_cash_position_gbp": 91683.5,
+        "cumulative_net_cash_position_gbp": 176471.6
+      }
+    ]
+  },
+  "psa_10000_evppi_evsi": {
+    "n_monte_carlo_draws": 10000,
+    "mean_delta_cost_per_patient_gbp": -159.18,
+    "ci95_delta_cost_per_patient_gbp": [
+      -290.42,
+      -54.65
+    ],
+    "mean_delta_qaly_per_patient": 0.01732,
+    "ci95_delta_qaly_per_patient": [
+      0.00934,
+      0.02791
+    ],
+    "prob_cost_effective_at_15k": 1.0,
+    "prob_cost_effective_at_20k": 1.0,
+    "prob_dominant_cost_saving": 0.9993,
+    "evpi_5yr_mse_at_20k_gbp": 0.0,
+    "evpi_5yr_mse_at_15k_gbp": 0.0,
+    "evppi_by_parameter_group_gbp": {
+      "specificity_and_fp_delay_hr": 0.0,
+      "clinician_override_adherence": 0.0,
+      "dpyd_adc_toxicity_relative_risk": 0.0,
+      "ncc_hospital_and_icu_spell_costs": 0.0
+    },
+    "evsi_stepped_wedge_trial_sizing": [
+      {
+        "trial_sample_size_n": 100,
+        "evsi_5yr_mse_gbp": 0.02,
+        "trial_cost_gbp": 103000.0,
+        "enbs_net_benefit_of_sampling_gbp": -102999.98
+      },
+      {
+        "trial_sample_size_n": 200,
+        "evsi_5yr_mse_gbp": 0.41,
+        "trial_cost_gbp": 141000.0,
+        "enbs_net_benefit_of_sampling_gbp": -140999.59
+      },
+      {
+        "trial_sample_size_n": 400,
+        "evsi_5yr_mse_gbp": 2.19,
+        "trial_cost_gbp": 217000.0,
+        "enbs_net_benefit_of_sampling_gbp": -216997.81
+      },
+      {
+        "trial_sample_size_n": 800,
+        "evsi_5yr_mse_gbp": 5.15,
+        "trial_cost_gbp": 369000.0,
+        "enbs_net_benefit_of_sampling_gbp": -368994.85
+      }
+    ],
+    "ceac_curve": [
+      {
+        "wtp_gbp_per_qaly": 0,
+        "prob_cost_effective": 0.9993,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 159.18
+      },
+      {
+        "wtp_gbp_per_qaly": 5000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 245.76
+      },
+      {
+        "wtp_gbp_per_qaly": 10000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 332.35
+      },
+      {
+        "wtp_gbp_per_qaly": 15000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 418.94
+      },
+      {
+        "wtp_gbp_per_qaly": 20000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 505.52
+      },
+      {
+        "wtp_gbp_per_qaly": 25000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 592.11
+      },
+      {
+        "wtp_gbp_per_qaly": 30000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 678.7
+      },
+      {
+        "wtp_gbp_per_qaly": 40000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 851.87
+      },
+      {
+        "wtp_gbp_per_qaly": 50000,
+        "prob_cost_effective": 1.0,
+        "ceaf_optimal_strategy": "Verifier-Gated OT-2 + DCB0129",
+        "mean_per_patient_inmb_gbp": 1025.04
+      }
+    ]
+  },
+  "york_che_dcea": {
+    "framework": "York CHE Distributional CEA (Cookson, Asaria & Love-Koh; Claxton k = \u00a315,000/QALY)",
+    "atkinson_inequality_aversion_epsilon": 10.95,
+    "equal_uptake_base_case": {
+      "utilitarian_nhb_at_15k_qalys": 44.619,
+      "atkinson_ede_nhb_eps10p95_qalys": 50.07,
+      "equity_impact_ede_minus_utilitarian_qalys": 5.451,
+      "equity_weighted_inmb_at_15k_gbp": 751053.53,
+      "quintile_net_health_benefit_qalys": {
+        "IMD1_Most_Deprived": 10.827,
+        "IMD2": 10.05,
+        "IMD3": 9.233,
+        "IMD4": 7.868,
+        "IMD5_Least_Deprived": 6.641
+      }
+    },
+    "stress_test_25pct_lower_imd1_uptake": {
+      "utilitarian_nhb_at_15k_qalys": 41.034,
+      "atkinson_ede_nhb_eps10p95_qalys": 44.244,
+      "equity_impact_ede_minus_utilitarian_qalys": 3.21,
+      "equity_weighted_inmb_at_15k_gbp": 663663.19,
+      "quintile_net_health_benefit_qalys": {
+        "IMD1_Most_Deprived": 8.982,
+        "IMD2": 9.006,
+        "IMD3": 8.968,
+        "IMD4": 7.636,
+        "IMD5_Least_Deprived": 6.443
+      }
+    },
+    "funded_community_pharmacist_outreach_rescue": {
+      "utilitarian_nhb_at_15k_qalys": 43.099,
+      "atkinson_ede_nhb_eps10p95_qalys": 48.176,
+      "equity_impact_ede_minus_utilitarian_qalys": 5.077,
+      "equity_weighted_inmb_at_15k_gbp": 722643.72,
+      "quintile_net_health_benefit_qalys": {
+        "IMD1_Most_Deprived": 10.352,
+        "IMD2": 9.69,
+        "IMD3": 8.972,
+        "IMD4": 7.639,
+        "IMD5_Least_Deprived": 6.446
+      }
+    }
+  },
+  "cheers_2022_items_fulfilled": 28,
+  "csv_workbook_path": "results/economics/mse_markov_trace_and_parameters_workbook.csv"
+}

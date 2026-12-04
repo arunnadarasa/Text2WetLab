@@ -6,9 +6,11 @@
 
 E. O'Leary · M. Alshehri · L. Legon
 
-**PhysicalAIBenchmarks** · 2026
+**PhysicalAIBenchmarks** · 2026 (Upstream 11-Task Core: E. O'Leary · M. Alshehri · L. Legon)
 
-[**Preprint**](https://physicalaibenchmarks.github.io/Text2WetLab/docs/preprint/preprint.html) · [**Leaderboard**](https://physicalaibenchmarks.github.io/Text2WetLab/leaderboard.html) · [Results report](results/runs/2026-10-07-openrouter/REPORT.md) · [Trailer](results/trailer.mp4) · [Runbook](docs/harbor-runbook.md) · [PLR coverage](https://physicalaibenchmarks.github.io/Text2WetLab/plr_coverage_table.html) · [All links](docs/urls.md)
+**Quantum-to-WetLab & NHS Diagnostic Safety Extension:** **Arun Nadarasa** (*Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) & Global Social Prescribing Alliance, London, UK*)
+
+[**Interactive Quantum & NHS Studio**](quantum-wetlab-studio.html) · [**Quantum & NHS Framework**](docs/quantum-chemistry-framework.md) · [**Preprint**](https://physicalaibenchmarks.github.io/Text2WetLab/docs/preprint/preprint.html) · [**Leaderboard**](https://physicalaibenchmarks.github.io/Text2WetLab/leaderboard.html) · [Results report](results/runs/2026-10-07-openrouter/REPORT.md) · [Trailer](results/trailer.mp4) · [Runbook](docs/harbor-runbook.md) · [All links](docs/urls.md)
 
 <a href="results/trailer.mp4"><img src="assets/trailer_preview.gif" width="760" alt="Text2WetLab trailer preview"></a>
 
@@ -72,7 +74,7 @@ flowchart LR
 
 <div align="center">
 
-**Table 1.** The 12 tasks: 8 easy and 4 hard. Eight protocols have an easy task, which gives the deck, the starting contents and every step with its quantity. Four of them, the ones with a source paper, also have a paper-only ("hard") task, which gives the deck, the starting contents, a one-paragraph goal and the paper at `/data/paper.txt`.
+**Table 1.** The 15 Harbor tasks: 9 easy and 6 paper-only ("hard"). Nine protocols have an easy task, which gives the deck, the starting contents and every step with its quantity. Six of them, paired with a source paper or clinical diagnostic SOP, also have a paper-only ("hard") task, which gives the deck, the starting contents, a one-paragraph goal and `/data/paper.txt`.
 
 | Protocol | What the agent must automate | Source | Easy task | Hard task |
 |---|---|---|---|---|
@@ -83,8 +85,9 @@ flowchart LR
 | Heat-shock transformation | E. coli heat-shock transformation with recovery | APEX Protocol 1, bioRxiv | `ecoli-heat-shock-transformation` | `ecoli-heat-shock-transformation-hard` |
 | Golden Gate | Golden Gate assembly of four four-fragment plasmids | AssemblyTron, Synth. Biol. 2022 (CC BY) | `golden-gate-assembly` | `golden-gate-assembly-hard` |
 | RNA extraction | 48-sample magnetic-bead SARS-CoV-2 RNA extraction | PLOS ONE 2021 ([doi](https://doi.org/10.1371/journal.pone.0246302)) | `opentrons-rna-extraction` | `opentrons-rna-extraction-hard` |
-| Quantum Chemistry Synergy Assay | Automated 6-well dual-inhibitor synergy titration matrix derived from 4-qubit active-space Hamiltonian calculation | computational quantum chemistry | `quantum-chemistry-assay` | – |
-| **Total: 12** | | | **8** | **4** |
+| CISD1 [2Fe-2S] Quantum Synergy Assay | 8-well (100 µL/well) human CISD1 (`7P0O`) + `49I` + `Erastin` titration derived from `X2C/cc-pVDZ + QM/MM` `DMRG` & live `IBM Heron r2` `SQD` | Commun. Biol. 2022 (`7P0O`, [doi](https://doi.org/10.1038/s42003-022-03393-x)) | `quantum-chemistry-assay` | `quantum-chemistry-assay-hard` |
+| NHS GMS DPYD & ctDNA SPRI Prep | 24-patient (`A1:C8`) pre-treatment `DPYD` & `ctDNA` `1.2×` paramagnetic SPRI cleanup under `NHS DCB0129` tip-carryover isolation | Lancet Oncol. 2018 / CPIC ([doi](https://doi.org/10.1016/s1470-2045(18)30686-7)) | `nhs-dpyd-ctdna-prep` | `nhs-dpyd-ctdna-prep-hard` |
+| **Total: 15** | | | **9** | **6** |
 
 </div>
 
@@ -102,17 +105,22 @@ flowchart LR
 
 </details>
 
-### 2.4 Quantum Chemistry & Robotic Automation Extension
+### 2.4 Toward Oncology Quantum-to-Wet-Lab Utility & Single-Trust NHS Diagnostic Safety
 
-Text2WetLab now includes a framework and reference task connecting **computational quantum chemistry** (active space Hamiltonian reduction, variational electronic ground state preparation, and trapped-ion circuit compilation) with **physical liquid-handling robotics** on the Opentrons OT-2.
+This fork upgrades `Text2WetLab` with a referee-calibrated, vertical-depth extension connecting **scalar-relativistic *ab initio* quantum chemistry**, **verified Opentrons OT-2 / 3D MuJoCo liquid handling**, **air-gapped Modal cloud evaluation**, and **single-Trust NHS health technology assessment**:
 
-* **Task:** `quantum-chemistry-assay` ([`tasks/quantum-chemistry-assay/`](tasks/quantum-chemistry-assay/))
-* **Scientific Aim:** Automate a 6-condition synergistic multi-target catalytic enzyme inhibition assay (4-point titration matrix + 2 controls) derived from a 4-qubit active-space Hamiltonian calculation.
-* **Complete Guide & Architecture:** See [**`docs/quantum-chemistry-framework.md`**](docs/quantum-chemistry-framework.md) for full instructions on:
-  - Which software packages to use (`pytket`, `qiskit`, `openfermion`, `pyscf`, `praqtice`/`QUOPS`).
-  - How to apply for trapped-ion hardware and cloud access (Quantinuum Nexus `nexus.quantinuum.com`, Aqora Quantum Platform `aqora.io`, AWS Braket).
-  - How to enforce classical supremacy flooring ($3.04\,\mu\text{s}$ CPU baseline) and honest hardware vs. emulator reporting.
-* **Verification Script:** Run `python scripts/verify_quantum_chemistry_assay.py` to evaluate any generated liquid-handling protocol against the 6-point robotics benchmark.
+* **Ab Initio `7P0O` `X2C/cc-pVDZ + QM/MM` `DMRG` vs. Live `156-Qubit` `IBM Heron r2` ([`paper2protocol/quantum/`](paper2protocol/quantum/), [`results/quantum/quantum_hardware_receipt.json`](results/quantum/quantum_hardware_receipt.json)):**
+  - Computes scalar-relativistic `sfx2c1e` / `cc-pVDZ` (`65` AOs) electrostatic `QM/MM` `FCIDUMP` integrals on human `CISD1` (`MitoNEET` `[2Fe-2S]`, `RCSB 7P0O`, `1.65 Å`), verified against exact `PySCF CASCI` (`12q` diff `7.7 × 10^{-11} Ha`) and spin-adapted `Block2 SU(2) DMRG` (`24q` Holo `-853.0789 Ha`, `48q` homodimer `-1706.1535 Ha` across `7.31 × 10^{12}` FCI determinants).
+  - Executes live hardware job **`dc9hj306hquc73a62itg`** on `ibm_marrakesh` (`6,144` physical shots, `\$0.00` Open Plan) under **strict zero-confounding identical recovery** (`+156.78 mHa` pure QPU lift over `Uniform-Random` at `48q`, while `Block2 DMRG` sets the lower variational bound — `unconditional_bqp_advantage = False`), plus Quantinuum Nexus `Helios-1E-lite` `Guppy 1.1 → HUGR` `[[8,3,2]]` logical postselection (`job 2e45fbcd-bb81-4830-8fdb-188ac5e3ffb5`, `50.35%` survival, `0.00 HQC`).
+* **Full 6-Layer Harbor Oracles, 3D `MuJoCo` & Air-Gapped `Modal` Cloud Evaluation:**
+  - [`tasks/quantum-chemistry-assay/`](tasks/quantum-chemistry-assay/), [`tasks/quantum-chemistry-assay-hard/`](tasks/quantum-chemistry-assay-hard/), [`tasks/nhs-dpyd-ctdna-prep/`](tasks/nhs-dpyd-ctdna-prep/), and [`tasks/nhs-dpyd-ctdna-prep-hard/`](tasks/nhs-dpyd-ctdna-prep-hard/) pass `36/36` API `2.13–2.15` oracle controls (`1.000`), `> 180` adversarial attacks (`< 0.50`, `0` holes), headless 3D `MuJoCo` gantry renders ([`assets/examples3d/quantum-chemistry-assay.mp4`](assets/examples3d/quantum-chemistry-assay.mp4), [`assets/examples3d/nhs-dpyd-ctdna-prep.mp4`](assets/examples3d/nhs-dpyd-ctdna-prep.mp4)), and `n = 3` repeat open-weight evaluations on air-gapped `Modal` `eu-west` `32 GB` containers (`0 MB` local RAM).
+* **Strict Two-Ledger Economics ([`paper2protocol/economics/`](paper2protocol/economics/), [`results/economics/ledger_b_nhs_mse_hta_bia.json`](results/economics/ledger_b_nhs_mse_hta_bia.json)):**
+  - **Ledger A (Upstream Biotech R&D, `10.5%` WACC):** `+£0.145M` zero-PTRS floor / `+£0.659M` base-case `ΔeNPV` (`£36,763/yr` `OT-2` plate waste avoided; `never_mixed_with_nhs_inmb = True`).
+  - **Ledger B (Single-Trust Mid and South Essex NHS Foundation Trust, `ODS: QH8`, `N = 1,800` SACT/ADC starts/yr):** Half-cycle-corrected `NICE DSU TSD 14/18/22` Cohort Markov model (`ΔCost = -£153.72`, `ΔQALY = +0.01423`, `DOMINANT`, `+£367.21/patient` at Claxton `£15k/QALY`, `+£438.38/patient` at NICE `£20k/QALY`), `ISPOR` 5-Year Cash `BIA` (honest **Year-1 `-£70,042` net cash investment**, **Year-3 break-even**, **Year-5 `+£176,472`**), `10,000`-draw `PSA`/`EVSI`, York CHE `DCEA` (`+50.07` Atkinson `EDE` QALYs), and `CHEERS 2022` (28-item) / `AdViSHE` verification (`phi_present = False`, all `NHS DCB0129` hazards `OPEN`).
+* **Interactive Studio & Docs:** Explore [`quantum-wetlab-studio.html`](quantum-wetlab-studio.html) and [`docs/quantum-chemistry-framework.md`](docs/quantum-chemistry-framework.md).
+
+<p align="center"><img src="docs/figures/fig_q1_cisd1_ccpvdz_dmrg_vs_heron.png" width="98%" alt="7P0O CISD1 X2C/cc-pVDZ DMRG vs live IBM Heron r2 zero-confounding SQD"></p>
+<p align="center"><img src="docs/figures/fig_q3_mse_markov_bia_and_threshold_plane.png" width="98%" alt="Mid and South Essex NHS Trust 5-Year Cash BIA and Specificity x Adherence INMB plane"></p>
 
 
 ## 3. Grading

@@ -10,7 +10,13 @@ import re
 import pytest
 
 ROOT = pathlib.Path(__file__).parent.parent
-IR_HARD = ["colony-pcr-screening-hard", "golden-gate-assembly-hard", "ecoli-heat-shock-transformation-hard"]
+IR_HARD = [
+    "colony-pcr-screening-hard",
+    "golden-gate-assembly-hard",
+    "ecoli-heat-shock-transformation-hard",
+    "quantum-chemistry-assay-hard",
+    "nhs-dpyd-ctdna-prep-hard",
+]
 AMOUNT = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:µ|μ|u)\s?[lL]\b")
 
 

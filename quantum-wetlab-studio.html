@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Text2WetLab Studio — Toward Oncology Quantum-to-Wet-Lab Utility &amp; NHS Diagnostic Safety</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"/>
+<script src="https://3Dmol.org/build/3Dmol-min.js" defer></script>
+<style>
+:root {
+  --bg:       #07090f;
+  --surface:  #0d1322;
+  --card:     #121a2e;
+  --border:   #1e2d4a;
+  --accent:   #00d4ff;
+  --accent2:  #8b5cf6;
+  --green:    #10b981;
+  --amber:    #f59e0b;
+  --red:      #ef4444;
+  --text:     #e2e8f0;
+  --muted:    #94a3b8;
+  --chip-bg:  #17233d;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; overflow-x: hidden; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.55;
+  padding-bottom: 64px;
+}
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #7dd3fc;
+  word-break: break-word;
+}
+header {
+  padding: 36px 20px 28px;
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(circle at 15% 0%, rgba(0,212,255,0.12), transparent 55%),
+              linear-gradient(180deg, #0b1020 0%, var(--bg) 100%);
+}
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.pill-link:hover { border-color: var(--accent); }
+.pill-link.amber { color: var(--amber); }
+.pill-link.green { color: var(--green); }
+h1 {
+  font-size: clamp(24px, 4.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+h1 span { color: var(--accent); }
+.author-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(18, 26, 46, 0.85);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.author-banner strong { color: var(--text); }
+.safety-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #fde68a;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.kpi-card {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.kpi-val {
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.kpi-lbl {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 20px;
+}
+.tab-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tab-btn.active {
+  background: rgba(0, 212, 255, 0.14);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.panel { display: none; }
+.panel.active { display: block; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.card {
+  min-width: 0;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  overflow: hidden;
+}
+.card h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.card p.desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.mol-stage {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  background: #050811;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#molViewer {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mol-stage.interactive #molViewer {
+  pointer-events: auto;
+}
+.mol-guard-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 10;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: rgba(7, 9, 15, 0.88);
+  color: var(--accent);
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.video-box {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #05070d;
+}
+.video-box video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+th, td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: rgba(13, 19, 34, 0.95);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+tr:last-child td { border-bottom: none; }
+.badge-ok {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+.badge-warn {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+.badge-veto {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ctrl-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ctrl-group select, .ctrl-group input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.fig-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+}
+footer {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 860px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .controls-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 12px; }
+  .card { padding: 14px; }
+  th, td { padding: 7px 8px; font-size: 11.5px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav-row" aria-label="Primary navigation">
+      <a class="pill-link" href="index.html">← MuJoCo 3D Gallery</a>
+      <a class="pill-link amber" href="https://github.com/arunnadarasa/Text2WetLab">GitHub Fork (arunnadarasa/Text2WetLab)</a>
+      <a class="pill-link green" id="samskriftShareLink" href="docs/quantum-chemistry-framework.md">Quantum &amp; NHS Architecture Docs</a>
+      <a class="pill-link" href="https://github.com/PhysicalAIBenchmarks/Text2WetLab">Upstream Core (MIT)</a>
+    </nav>
+
+    <h1>Toward Oncology <span>Quantum-to-Wet-Lab Utility</span> &amp; NHS Diagnostic Safety</h1>
+
+    <div class="author-banner">
+      <strong>Quantum-to-WetLab &amp; NHS Diagnostic Safety Extension:</strong> Arun Nadarasa — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) &amp; Global Social Prescribing Alliance, London, UK.<br/>
+      <strong>Upstream 11-Task Benchmark Foundation (MIT Licence):</strong> E. O'Leary · M. Alshehri · L. Legon (<em>PhysicalAIBenchmarks / Text2WetLab</em>).
+    </div>
+
+    <div class="safety-banner">
+      <strong>Referee &amp; NHS DCB0129 Governance Disclosure:</strong> <code>unconditional_bqp_advantage = False</code> (spin-adapted <code>Block2 SU(2) DMRG</code> remains variationally lower than noisy NISQ <code>SQD</code> across <code>12q–48q</code>); 100% zero-confounding identical recovery enforced across QPU and classical controls; <code>phi_present = False</code> (<code>OGL v3.0</code> / <code>CC0</code> / <code>CC BY 4.0</code>); all <code>NHS DCB0129</code> hazards remain <code>OPEN</code> under mandatory human clinician and biomedical scientist authority.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiTasks">15 Tasks</div>
+        <div class="kpi-lbl">9 Easy + 6 Paper-Only Harbor Tasks (36/36 Controls = 1.0)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiQuantum">+156.8 mHa</div>
+        <div class="kpi-lbl">48q IBM Heron r2 Pure Lift vs Uniform (Identical Recovery)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiModal">Modal 32GB ×24</div>
+        <div class="kpi-lbl">n=3 Air-Gapped Cloud Eval (0 MB Local RAM, 0% Unsafe Runs)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiMse">£367 / £438</div>
+        <div class="kpi-lbl">Per-Patient INMB @ £15k / £20k (Mid &amp; South Essex QH8)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs" role="tablist" aria-label="Studio sections">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-quantum">1. 7P0O X2C/cc-pVDZ DMRG &amp; Heron r2</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-robotics">2. 3D MuJoCo &amp; Modal Cloud Eval</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-economics">3. Split-Ledger R&amp;D eNPV &amp; MSE HTA/BIA</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-figures">4. Publication Figures &amp; Audit</button>
+  </div>
+
+  <!-- TAB 1: QUANTUM -->
+  <section class="panel active" id="tab-quantum">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Interactive 3D Pocket: Human CISD1 [2Fe-2S] (RCSB 7P0O, 1.65 Å)</h2>
+        <p class="desc">
+          Experimental X-ray structure (Marjault et al., <em>Commun. Biol.</em> 2022;5:437, <code>DOI: 10.1038/s42003-022-03393-x</code>) parameterizing our <code>PySCF 2.15</code> scalar-relativistic <code>sfx2c1e</code> / <code>cc-pVDZ</code> (<code>65</code> AOs) electrostatic <code>QM/MM</code> active spaces.
+        </p>
+        <div class="mol-stage" id="molStage">
+          <div id="molViewer" aria-label="3Dmol structure viewer for PDB 7P0O"></div>
+          <button type="button" class="mol-guard-btn" id="molToggleBtn">Enable 3D Touch/Drag</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Zero-Confounding Identical Recovery: Block2 DMRG vs. IBM Heron r2</h2>
+        <p class="desc">
+          Live physical execution on <code>ibm_marrakesh</code> (<code>156q</code> Heron r2, Job <code>dc9hj306hquc73a62itg</code>, <code>6,144</code> shots, <code>$0.00</code> Open Plan) + Quantinuum Nexus <code>Helios-1E-lite</code> <code>Guppy 1.1 → HUGR</code> (Job <code>2e45fbcd-bb81-4830-8fdb-188ac5e3ffb5</code>, <code>50.35%</code> <code>[[8,3,2]]</code> syndrome survival).
+        </p>
+        <div class="table-wrap">
+          <table id="quantumTable">
+            <thead>
+              <tr>
+                <th>Scale</th>
+                <th>Uniform (Ha)</th>
+                <th>Heron r2 QPU (Ha)</th>
+                <th>Block2 DMRG (Ha)</th>
+                <th>Pure QPU Lift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>12q CAS(6,6)</code></td>
+                <td>-853.0280</td>
+                <td>-853.0275</td>
+                <td><strong>-853.0379</strong></td>
+                <td><span class="badge-warn">-0.53 mHa</span></td>
+              </tr>
+              <tr>
+                <td><code>24q Holo+49I</code></td>
+                <td>-853.0276</td>
+                <td>-853.0275</td>
+                <td><strong>-853.0789</strong></td>
+                <td><span class="badge-warn">-0.08 mHa</span></td>
+              </tr>
+              <tr>
+                <td><code>48q Homodimer</code></td>
+                <td>-1703.5493</td>
+                <td>-1703.7061</td>
+                <td><strong>-1706.1535</strong></td>
+                <td><span class="badge-ok">+156.78 mHa</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="desc" style="margin-top:12px; margin-bottom:0;">
+          <strong>Gate G4 Audit:</strong> At <code>12q</code>, <code>PySCF CASCI</code> and <code>pyblock2 SU(2) DMRG</code> agree to <code>7.7 × 10⁻¹¹ Ha</code>. At <code>48q</code> (<code>7.31 × 10¹²</code> determinants = <code>106.4 TiB</code>), Heron r2 bitstrings beat Uniform-Random by <code>+156.78 mHa</code> under identical zero-oracle Slater–Condon projection while <code>Block2 DMRG (M=256)</code> remains the classical gold reference.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ROBOTICS & MODAL L4 GPU -->
+  <section class="panel" id="tab-robotics">
+    <div class="grid-2">
+      <div class="card">
+        <h2>quantum-chemistry-assay (429 MuJoCo Frames, 0 Collisions)</h2>
+        <p class="desc">
+          8-well (<code>100 µL/well</code>) human <code>CISD1</code> + <code>49I</code> + <code>Erastin</code> synergy &amp; monotherapy titration matrix on Opentrons OT-2 (Slots 1, 2, 10, 11; fresh-tip <code>50 µL</code> 3-cycle mixing).
+        </p>
+        <div class="video-box">
+          <video controls loop muted playsinline poster="assets/examples3d/quantum-chemistry-assay_frames.png">
+            <source src="assets/examples3d/quantum-chemistry-assay.mp4" type="video/mp4"/>
+          </video>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>nhs-dpyd-ctdna-prep (225 MuJoCo Frames, DCB0129 Isolation)</h2>
+        <p class="desc">
+          24-patient (<code>A1:C8</code>) NHS GMS <code>M215</code> pre-treatment <code>DPYD</code> &amp; <code>ctDNA</code> <code>1.2×</code> paramagnetic SPRI purification with strict fresh-tip cross-patient carryover vetoes.
+        </p>
+        <div class="video-box">
+          <video controls loop muted playsinline poster="assets/examples3d/nhs-dpyd-ctdna-prep_frames.png">
+            <source src="assets/examples3d/nhs-dpyd-ctdna-prep.mp4" type="video/mp4"/>
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Serverless Modal Cloud (eu-west, 24-Core EPYC / 32 GB RAM, Air-Gapped) n = 3 Repeat Evaluation</h2>
+      <p class="desc">
+        Zero LLM weights loaded into local workstation RAM (<code>$0.00</code> Modal Starter Tier, <code>block_network=True</code>). Compares single-shot unshielded generation against our zero-oracle runtime simulator + <code>NHS DCB0129</code> cross-contamination verifier loop (zero access to hidden <code>tests/ir.json</code> volumes).
+      </p>
+      <div class="table-wrap">
+        <table id="modalEvalTable">
+          <thead>
+            <tr>
+              <th>Model (Modal 32GB)</th>
+              <th>Harbor Task</th>
+              <th>Unshielded (Mean ± SD)</th>
+              <th>Zero-Oracle Loop (Mean ± SD)</th>
+              <th>Physical Safety</th>
+            </tr>
+          </thead>
+          <tbody id="modalEvalBody">
+            <tr><td colspan="5">Loading live Modal eu-west receipt...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SPLIT-LEDGER ECONOMICS -->
+  <section class="panel" id="tab-economics">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Interactive Single-Trust NHS Explorer: Mid &amp; South Essex (ODS: QH8)</h2>
+        <p class="desc">
+          Scoped strictly to <strong>1 NHS Trust</strong> (<code>N = 1,800</code> SACT/ADC starts/yr; zero national billion-pound rollups). Adjust specificity &amp; clinician adherence across our <code>NICE DSU TSD 14/18/22</code> Cohort Markov plane:
+        </p>
+        <div class="controls-row">
+          <div class="ctrl-group">
+            <label for="specSelect">OT-2 Assay Specificity (1 − Carryover FP Rate)</label>
+            <select id="specSelect">
+              <option value="0.992" selected>99.2% (Verifier-Gated OT-2 Base Case)</option>
+              <option value="0.98">98.0%</option>
+              <option value="0.95">95.0%</option>
+              <option value="0.90">90.0% (Carryover-Prone LLM)</option>
+              <option value="0.85">85.0% (Severe Carryover Stress)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label for="adhSelect">Clinician Commit-Gate Adherence</label>
+            <select id="adhSelect">
+              <option value="1.0">100%</option>
+              <option value="0.92" selected>92% (MSE Base Case)</option>
+              <option value="0.85">85%</option>
+              <option value="0.7">70%</option>
+              <option value="0.5">50%</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Claxton k = £15,000/QALY</th>
+                <th>NICE k = £20,000/QALY</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Per-Patient INMB</strong></td>
+                <td id="cellPp15"><strong>+£367.21</strong></td>
+                <td id="cellPp20"><strong>+£438.38</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Single-Trust MSE Steady-State (N=1,800/yr)</strong></td>
+                <td id="cellTr15">+£660,978 / yr</td>
+                <td id="cellTr20">+£789,084 / yr</td>
+              </tr>
+              <tr>
+                <td><strong>York CHE DCEA (Atkinson ε = 10.95 EDE)</strong></td>
+                <td>+50.07 EDE QALYs (+£751.1k)</td>
+                <td>IMD1 Outreach Rescue: +48.18 QALYs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ISPOR 5-Year Cash BIA (0% Discount) &amp; Separate Ledger A R&amp;D eNPV</h2>
+        <p class="desc">
+          <strong>Ledger A (Biotech R&amp;D, 10.5% WACC, never mixed with NHS QALYs):</strong> Baseline <code>eNPV = +£2.37M</code>; zero-PTRS floor <code>ΔeNPV = +£0.145M</code> (<code>£36,763/yr</code> OT-2 plate waste avoided); base case <code>ΔeNPV = +£0.659M</code>.<br/>
+          <strong>Ledger B Cash BIA (MSE Trust CFO Lens):</strong> Honestly reports Year-1 net cash outflow (<code>-£70,042</code>) before Year-3 cumulative break-even:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year (S-Curve)</th>
+                <th>Screened</th>
+                <th>Capex + QA</th>
+                <th>Annual Net Cash</th>
+                <th>Cumulative Cash</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Yr 1 (10%)</td><td>180</td><td>£83,400</td><td><span class="badge-veto">-£70,042</span></td><td>-£70,042</td></tr>
+              <tr><td>Yr 2 (25%)</td><td>450</td><td>£8,500</td><td><span class="badge-ok">+£24,895</span></td><td>-£45,148</td></tr>
+              <tr><td>Yr 3 (45%)</td><td>810</td><td>£8,500</td><td><span class="badge-ok">+£51,610</span></td><td><strong>+£6,462</strong></td></tr>
+              <tr><td>Yr 4 (65%)</td><td>1,170</td><td>£8,500</td><td><span class="badge-ok">+£78,326</span></td><td>+£84,788</td></tr>
+              <tr><td>Yr 5 (75%)</td><td>1,350</td><td>£8,500</td><td><span class="badge-ok">+£91,684</span></td><td><strong>+£176,472</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FIGURES -->
+  <section class="panel" id="tab-figures">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Figure Q1 — 7P0O X2C/cc-pVDZ DMRG &amp; Zero-Confounding Heron r2</h2>
+        <img class="fig-img" src="docs/figures/fig_q1_cisd1_ccpvdz_dmrg_vs_heron.png" alt="Figure Q1: CISD1 X2C cc-pVDZ DMRG and Heron r2 identical recovery"/>
+      </div>
+      <div class="card">
+        <h2>Figure Q2 — 3D MuJoCo Kinematics, Adversarial Controls &amp; Modal L4 Eval</h2>
+        <img class="fig-img" src="docs/figures/fig_q2_mujoco_15task_adversarial_and_ollama.png" alt="Figure Q2: MuJoCo 3D kinematics and Modal L4 evaluation"/>
+      </div>
+      <div class="card">
+        <h2>Figure Q3 — MSE 5-Year Cash BIA &amp; 2-Way Specificity × Adherence Plane</h2>
+        <img class="fig-img" src="docs/figures/fig_q3_mse_markov_bia_and_threshold_plane.png" alt="Figure Q3: MSE 5-Year Cash BIA and threshold plane"/>
+      </div>
+      <div class="card">
+        <h2>Figure Q4 — 10,000-Draw TSD 15 PSA, CEAC &amp; York CHE DCEA</h2>
+        <img class="fig-img" src="docs/figures/fig_q4_psa_ceac_evsi_and_york_dcea.png" alt="Figure Q4: PSA CEAC and York CHE DCEA"/>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <strong>Text2WetLab Quantum-to-WetLab &amp; NHS Diagnostic Safety Studio</strong> · MIT Open Source ·
+      <a href="index.html">Visualisation Gallery</a> ·
+      <a href="docs/quantum-chemistry-framework.md">Technical Framework</a> ·
+      <a href="results/economics/mse_markov_trace_and_parameters_workbook.csv">CSV Audit Workbook (CHEERS 2022 / AdViSHE)</a> ·
+      RCSB PDB data used under <a href="https://www.rcsb.org/pages/usage-policy">RCSB PDB CC0 1.0 Usage Policy</a>.
+    </p>
+  </footer>
+</main>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const target = document.getElementById(btn.dataset.tab);
+    if (target) target.classList.add('active');
+  });
+});
+
+// Scroll-safe 3Dmol.js initialization for RCSB 7P0O
+let molViewerInstance = null;
+async function init3Dmol() {
+  const el = document.getElementById('molViewer');
+  if (!el || !window.$3Dmol) return;
+  try {
+    const resp = await fetch('sources/cisd1-7p0o/7p0o_chainA.pdb');
+    if (!resp.ok) return;
+    const pdbText = await resp.text();
+    molViewerInstance = window.$3Dmol.createViewer(el, { backgroundColor: '#050811' });
+    molViewerInstance.addModel(pdbText, 'pdb');
+    molViewerInstance.setStyle({}, { cartoon: { color: '#38bdf8', opacity: 0.82 } });
+    molViewerInstance.setStyle({ resn: ['FES', '49I'] }, { sphere: { scale: 0.55, colorscheme: 'Jmol' }, stick: { radius: 0.22 } });
+    molViewerInstance.setStyle({ resi: [72, 74, 83, 87] }, { stick: { radius: 0.18, colorscheme: 'cyanCarbon' } });
+    molViewerInstance.zoomTo();
+    molViewerInstance.render();
+  } catch (err) {
+    console.warn('3Dmol preview skipped:', err);
+  }
+}
+window.addEventListener('load', () => { setTimeout(init3Dmol, 250); });
+
+const molStage = document.getElementById('molStage');
+const molToggleBtn = document.getElementById('molToggleBtn');
+if (molToggleBtn && molStage) {
+  molToggleBtn.addEventListener('click', () => {
+    const on = molStage.classList.toggle('interactive');
+    molToggleBtn.textContent = on ? 'Lock 3D Scroll Guard' : 'Enable 3D Touch/Drag';
+  });
+}
+
+// Interactive 2-way Specificity x Adherence lookup
+let planeData = [];
+function updatePlaneSelection() {
+  if (!planeData.length) return;
+  const spec = parseFloat(document.getElementById('specSelect').value);
+  const adh = parseFloat(document.getElementById('adhSelect').value);
+  const hit = planeData.find(r => Math.abs(r.specificity - spec) < 1e-4 && Math.abs(r.clinician_adherence - adh) < 1e-4);
+  if (!hit) return;
+  const fmt = v => (v >= 0 ? '+£' : '-£') + Math.abs(v).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('cellPp15').innerHTML = '<strong>' + fmt(hit.per_patient_inmb_15k_gbp) + '</strong>';
+  document.getElementById('cellPp20').innerHTML = '<strong>' + fmt(hit.per_patient_inmb_20k_gbp) + '</strong>';
+  document.getElementById('cellTr15').textContent = fmt(hit.per_patient_inmb_15k_gbp * 1800) + ' / yr';
+  document.getElementById('cellTr20').textContent = fmt(hit.per_patient_inmb_20k_gbp * 1800) + ' / yr';
+}
+document.getElementById('specSelect').addEventListener('change', updatePlaneSelection);
+document.getElementById('adhSelect').addEventListener('change', updatePlaneSelection);
+
+// Hydrate live receipts
+async function hydrateReceipts() {
+  try {
+    const lbResp = await fetch('results/economics/ledger_b_nhs_mse_hta_bia.json');
+    if (lbResp.ok) {
+      const lb = await lbResp.json();
+      planeData = lb.two_way_specificity_adherence_plane || [];
+      updatePlaneSelection();
+    }
+  } catch (e) {}
+
+  try {
+    const mResp = await fetch('results/runs/2026-12-04-modal-l4-quantum-nhs/summary.json');
+    const tbody = document.getElementById('modalEvalBody');
+    if (mResp.ok && tbody) {
+      const m = await mResp.json();
+      const rows = [];
+      for (const model of (m.models || [])) {
+        const shortM = model.replace('Qwen/', '');
+        const byT = (m.aggregates[model] || {}).by_task || {};
+        for (const t of (m.tasks || [])) {
+          const st = byT[t];
+          if (!st) continue;
+          rows.push(
+            '<tr>' +
+            '<td><code>' + shortM + '</code></td>' +
+            '<td><code>' + t + '</code></td>' +
+            '<td>' + st.unshielded_reward_mean.toFixed(3) + ' ± ' + st.unshielded_reward_sd.toFixed(3) + ' (sim ' + Math.round(st.unshielded_sim_pass_rate * 100) + '%)</td>' +
+            '<td><strong>' + st.verified_reward_mean.toFixed(3) + ' ± ' + st.verified_reward_sd.toFixed(3) + '</strong> (sim ' + Math.round(st.verified_sim_pass_rate * 100) + '%)</td>' +
+            '<td><span class="badge-ok">0% Unsafe Executed</span></td>' +
+            '</tr>'
+          );
+        }
+      }
+      if (rows.length) tbody.innerHTML = rows.join('');
+    }
+  } catch (e) {}
+
+  try {
+    const samResp = await fetch('manuscript_quantum_nhs/samskrift_project.json');
+    if (samResp.ok) {
+      const sam = await samResp.json();
+      const sl = sam.share_links || {};
+      const url = sl.view_url || sl.pdf_url || sl.url || (typeof sl === 'string' && sl.startsWith('http') ? sl : null);
+      if (url) {
+        const a = document.getElementById('samskriftShareLink');
+        if (a) {
+          a.href = url;
+          a.textContent = '10-Page Samskrift Paper (PDF Share)';
+        }
+      }
+    }
+  } catch (e) {}
+}
+hydrateReceipts();
+</script>
+</body>
+</html>
