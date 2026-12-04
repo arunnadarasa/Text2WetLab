@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: "Deploy GitHub Pages"
 # The site is assembled by scripts/build_site.py: the pages, only the assets they reference, and a leaderboard
 # generated from the latest results/runs/ folder, so the published numbers always match the repo.
 
@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -29,21 +30,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build _site
+      - name: "Build _site"
         run: python scripts/build_site.py --out _site
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Deploy to GitHub Pages"
         id: deployment
+        uses: actions/deploy-pages@v4
