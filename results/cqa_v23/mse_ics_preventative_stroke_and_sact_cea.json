@@ -1,0 +1,107 @@
+{
+  "schema": "text2wetlab-mse-ics-preventative-stroke-and-sact-shadow-cea-v2.3",
+  "phi_present": false,
+  "national_extrapolation_claimed": false,
+  "dwp_or_productivity_included": false,
+  "runtime_agent_actions": 0,
+  "ics_name": "Mid and South Essex Integrated Care System (Broomfield, Basildon & Southend Pathways)",
+  "ods_codes": [
+    "QJG",
+    "QH8"
+  ],
+  "resident_population_approx": 1220000,
+  "annual_cohorts": {
+    "nice_dg59_stroke_tia_clopidogrel_starts_n": 2600,
+    "nhs_sact_fluoropyrimidine_starts_n": 1800,
+    "combined_annual_patients_evaluated_n": 4400
+  },
+  "psa_monte_carlo_draws": 10000,
+  "empirical_56variant_sensitivities_used": {
+    "cyp2c19_explicit_fe3d_heron_sensitivity": 0.7778,
+    "cyp2c19_explicit_fe3d_heron_specificity": 0.7,
+    "cyp2c19_alphamissense_sensitivity": 0.4444,
+    "dpyd_explicit_fe3d_heron_sensitivity": 0.875,
+    "dpyd_explicit_fe3d_heron_specificity": 0.25,
+    "dpyd_alphamissense_sensitivity": 0.5
+  },
+  "annual_mse_ics_impact_vs_standard_targeted_kits": {
+    "non_kit_cyp2c19_lof_carriers_rescued_yr_mean": 25.38,
+    "non_4snp_dpyd_lof_carriers_rescued_yr_mean": 21.27,
+    "recurrent_ischaemic_strokes_prevented_yr_mean": 1.374,
+    "grade34_sact_toxicities_prevented_yr_mean": 6.102,
+    "additional_strokes_prevented_over_alphamissense_yr_mean": 0.589,
+    "additional_sact_toxicities_prevented_over_alphamissense_yr_mean": 2.615,
+    "annual_ot2_cyp2c19_lcms_reflex_assays_yr_mean": 39.47,
+    "annual_ot2_dpyd_340nm_reflex_assays_yr_mean": 46.91,
+    "annual_intervention_cost_gbp_mean": 7507.61,
+    "annual_gross_acute_care_savings_gbp_mean": 121439.46,
+    "annual_net_nhs_cost_saving_gbp_mean": 113931.84,
+    "annual_net_nhs_cost_saving_gbp_95ci": [
+      63771.55,
+      180977.41
+    ],
+    "annual_discounted_qalys_gained_mean": 3.44,
+    "annual_discounted_qalys_gained_95ci": [
+      1.994,
+      5.409
+    ],
+    "additional_qalys_gained_over_alphamissense_yr_mean": 1.474,
+    "annual_inmb_at_20k_wtp_gbp_mean": 182729.11,
+    "annual_inmb_at_30k_wtp_gbp_mean": 217127.74,
+    "prob_cost_effective_at_20k_wtp": 1.0,
+    "prob_net_cost_saving_dominant": 1.0
+  },
+  "open_dcb0129_hazards": [
+    {
+      "hazard_id": "HAZ-CQA-001",
+      "pathway": "NICE DG59 CYP2C19 Stroke/TIA Prevention",
+      "title": "Non-*2/*3/*17 coding missense LoF carrier falsely reported *1/*1 by rapid kit, causing recurrent ischaemic stroke on clopidogrel",
+      "status": "OPEN",
+      "control": "Explicit-Fe(3d) Compound I S-CORE SQD + Kirchhoff triage + Consultant Stroke Physician interim antiplatelet switch + OT-2 LC-MS/MS reflex"
+    },
+    {
+      "hazard_id": "HAZ-CQA-002",
+      "pathway": "NICE DG59 CYP2C19 & SACT DPYD",
+      "title": "AlphaMissense evolutionary blind spot on unconstrained pharmacogenes (LOEUF 1.79 / 1.10) missing 18/34 deficient missense variants",
+      "status": "OPEN",
+      "control": "Zero-parameter first-principles Fe(3d) QM/MM + Holo Kirchhoff physical rate law (pre-registered SHA-256)"
+    },
+    {
+      "hazard_id": "HAZ-CQA-003",
+      "pathway": "Quantum Hardware (32q-44q IBM Heron r2)",
+      "title": "Residual NISQ depolarization leaving a 60.4 mHa (32q) to 569.7 mHa (44q) gap to classical SU(2) DMRG M=512",
+      "status": "OPEN",
+      "control": "Mandatory cross-check against Modal 32 GB SU(2) DMRG classical reference + mandatory OT-2 wet-lab reflex before permanent dosing change"
+    },
+    {
+      "hazard_id": "HAZ-CQA-004",
+      "pathway": "Opentrons OT-2 Wet-Lab Reflex",
+      "title": "Cross-well tip carryover of wild-type CYP2C19*1 microsomes or WT DPYD holoprotein masking a deficient patient VUS",
+      "status": "OPEN",
+      "control": "Harbor `no_cross_contamination` fresh-tip per-well verifier across all 19 deterministic benchmarks"
+    },
+    {
+      "hazard_id": "HAZ-CQA-005",
+      "pathway": "Oncology SACT DPYD",
+      "title": "Unconfirmed computational false-positive delaying curative 5-FU/capecitabine initiation",
+      "status": "OPEN",
+      "control": "Same-day Opentrons OT-2 340 nm NADPH enzymatic confirmation + Oncologist/Band 8a Pharmacist authority"
+    },
+    {
+      "hazard_id": "HAZ-CQA-006",
+      "pathway": "Quantinuum Nexus [[16,14,2]] Logical Anchor",
+      "title": "Classical cloud emulation (`Helios-1E-lite`) misinterpreted as physical fault-tolerant QPU advantage",
+      "status": "OPEN",
+      "control": "Explicit `emulator_is_classical = true` & `quantum_advantage_claimed = false` disclosure in every JSON receipt & UI badge"
+    },
+    {
+      "hazard_id": "HAZ-CQA-007",
+      "pathway": "NHS Clinical Governance (DCB0129 / DCB0160)",
+      "title": "Autonomous antiplatelet or SACT prescription change without accountable human prescriber",
+      "status": "OPEN",
+      "control": "Strict Shadow Mode (`runtime_agent_actions = 0`); signed human Consultant & Specialist Pharmacist authorization mandatory"
+    }
+  ],
+  "all_7_dcb0129_hazards_strictly_open": true,
+  "receipt_sha256": "abc8d078de8fbfab47d111b055f4c047a0ea62402a931372960ca05d6bd5c19b"
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "text2wetlab-explicit-fe3d-score-sqd-and-iceberg-qec-receipt-v2.3",
+  "timestamp_utc": "2026-12-07T18:59:41Z",
+  "phi_present": false,
+  "quantum_advantage_claimed": false,
+  "unconditional_bqp_advantage": false,
+  "hardware_validated_quantum_centric_utility_verified": true,
+  "explicit_fe_z26_3d_active_spaces": true,
+  "billable_usd": 0.0,
+  "billable_hqc": 0.0,
+  "ibm_heron_execution": {
+    "backend_name": "ibm_marrakesh",
+    "num_qubits_device": 156,
+    "job_id": "dcbg404o36ts73d5l6p0",
+    "ansatz": "Ab Initio MP2/Brillouin t2-Initialized Open-Shell Interleaved-Partner LUCJ + Multi-Batch S-CORE SQD (I=4, K=4)",
+    "shots_per_pub": 4096,
+    "total_physical_shots": 20480,
+    "estimated_qpu_seconds": 7.774,
+    "actual_qpu_seconds": null,
+    "wall_clock_s": 16.597,
+    "dynamical_decoupling": "XY4",
+    "pauli_twirling_gates_and_measure": true
+  },
+  "quantinuum_nexus_iceberg_16_14_2_logical_anchor": {
+    "platform": "Quantinuum Nexus Cloud (Helios-1E-lite Guppy 1.1 -> HUGR, 0.00 HQC) + [[16,14,2]] Noisy Logical Twin",
+    "billable_hqc": 0.0,
+    "emulator_is_classical": true,
+    "code_parameters": "[[16, 14, 2]] Distance-2 Iceberg Code (16 data + 1 S_X ancilla = 17 physical qubits)",
+    "hugr_bytes": 6554,
+    "hugr_sha256": "6df35b715428eabaeffb94b76ac1cf2a38c37c0e030cbdde23c9ec847e2f90ce",
+    "helios_nexus_job_id": "c237de7f-49ec-4ece-9049-16700dd664df",
+    "helios_wall_s": 110.404,
+    "helios_17q_shots": 1024,
+    "helios_syndrome_survival": 0.94922,
+    "pytket_zzphase_rebase": {
+      "raw_2q_gates": 40,
+      "rebased_zzphase_gates": 40
+    },
+    "doublet_syndrome_stats": {
+      "total_shots": 4096,
+      "postselected_shots": 2989,
+      "syndrome_survival_rate": 0.72974,
+      "sx_flagged_shots": 602,
+      "sz_flagged_shots": 777
+    },
+    "quartet_syndrome_stats": {
+      "total_shots": 4096,
+      "postselected_shots": 3093,
+      "syndrome_survival_rate": 0.75513,
+      "sx_flagged_shots": 513,
+      "sz_flagged_shots": 766
+    }
+  },
+  "cyp2c19_compound1_two_state_reactivity_tsr": {
+    "14q_exact_casci_quartet_minus_doublet_mha": 3.1298,
+    "14q_heron_score_sqd_quartet_minus_doublet_mha": 1.8203,
+    "14q_iceberg_16_14_2_logical_quartet_minus_doublet_mha": -0.2614,
+    "14q_heron_tsr_error_mha": 1.3095,
+    "14q_iceberg_tsr_error_mha": 3.3912,
+    "32q_dmrg_m512_quartet_minus_doublet_mha": 5.3479,
+    "32q_heron_score_sqd_quartet_minus_doublet_mha": -41.3292
+  },
+  "zero_confounding_identical_recovery_ablations": [
+    {
+      "scale_id": "cyp2c19_14q_compound1_doublet",
+      "fcidump": "cyp2c19_compound1_14q_doublet_7e7o.fcidump",
+      "qubits": 14,
+      "spin_sector_na_nb": [
+        4,
+        3
+      ],
+      "subspace_cap_max_dets": 306,
+      "isa_2q_cz_gates": 83,
+      "isa_2q_depth": 24,
+      "reference_det_ha": -2113.7858641328,
+      "uniform_score_sqd_ha": -2113.8825376445,
+      "simulated_annealing_score_sqd_ha": -2113.8824464706,
+      "selected_ci_matched_subspace_ha": -2113.8832904607,
+      "heron_single_pass_sqd_ha": -2113.8842828895,
+      "heron_multi_batch_score_sqd_ha": -2113.8844091857,
+      "heron_iterative_score_gain_mha": 0.1263,
+      "heron_iteration_trace_ha": [
+        -2113.8842828895,
+        -2113.8843520088,
+        -2113.8843941852,
+        -2113.8844091857
+      ],
+      "modal_su2_dmrg_m512_gold_ha": -2113.8857217747,
+      "heron_in_sector_retention": 0.39697,
+      "pure_qpu_lift_over_uniform_mha": 1.8715,
+      "pure_qpu_lift_over_sa_mha": 1.9627,
+      "pure_qpu_lift_over_selected_ci_mha": 1.1187,
+      "heron_vs_dmrg_m512_gap_mha": 1.3126,
+      "zero_oracle_identical_recovery_enforced": true,
+      "iceberg_16_14_2_unpostselected_ha": -2113.8828567893,
+      "iceberg_16_14_2_postselected_ha": -2113.8822548067,
+      "iceberg_16_14_2_unpostselected_retention": 0.78882,
+      "iceberg_16_14_2_postselected_retention": 0.96521,
+      "iceberg_16_14_2_vs_exact_gap_mha": 3.467
+    },
+    {
+      "scale_id": "cyp2c19_14q_compound1_quartet",
+      "fcidump": "cyp2c19_compound1_14q_quartet_7e7o.fcidump",
+      "qubits": 14,
+      "spin_sector_na_nb": [
+        5,
+        2
+      ],
+      "subspace_cap_max_dets": 214,
+      "isa_2q_cz_gates": 83,
+      "isa_2q_depth": 24,
+      "reference_det_ha": -2113.8776714841,
+      "uniform_score_sqd_ha": -2113.8825904216,
+      "simulated_annealing_score_sqd_ha": -2113.8825822117,
+      "selected_ci_matched_subspace_ha": -2113.8825790706,
+      "heron_single_pass_sqd_ha": -2113.8825887003,
+      "heron_multi_batch_score_sqd_ha": -2113.8825888757,
+      "heron_iterative_score_gain_mha": 0.0002,
+      "heron_iteration_trace_ha": [
+        -2113.8825887003,
+        -2113.8825885341,
+        -2113.8825885401,
+        -2113.8825888757
+      ],
+      "modal_su2_dmrg_m512_gold_ha": -2113.8825919926,
+      "heron_in_sector_retention": 0.38794,
+      "pure_qpu_lift_over_uniform_mha": -0.0015,
+      "pure_qpu_lift_over_sa_mha": 0.0067,
+      "pure_qpu_lift_over_selected_ci_mha": 0.0098,
+      "heron_vs_dmrg_m512_gap_mha": 0.0031,
+      "zero_oracle_identical_recovery_enforced": true,
+      "iceberg_16_14_2_unpostselected_ha": -2113.8803794233,
+      "iceberg_16_14_2_postselected_ha": -2113.8825162397,
+      "iceberg_16_14_2_unpostselected_retention": 0.76367,
+      "iceberg_16_14_2_postselected_retention": 0.95247,
+      "iceberg_16_14_2_vs_exact_gap_mha": 0.0758
+    },
+    {
+      "scale_id": "cyp2c19_32q_heme_thiolate_doublet",
+      "fcidump": "cyp2c19_compound1_32q_doublet_17e16o.fcidump",
+      "qubits": 32,
+      "spin_sector_na_nb": [
+        8,
+        7
+      ],
+      "subspace_cap_max_dets": 441,
+      "isa_2q_cz_gates": 174,
+      "isa_2q_depth": 39,
+      "reference_det_ha": -2113.7858641328,
+      "uniform_score_sqd_ha": -2113.7899390319,
+      "simulated_annealing_score_sqd_ha": -2113.8824166439,
+      "selected_ci_matched_subspace_ha": -2113.894386404,
+      "heron_single_pass_sqd_ha": -2113.8451441331,
+      "heron_multi_batch_score_sqd_ha": -2113.8454073297,
+      "heron_iterative_score_gain_mha": 0.2632,
+      "heron_iteration_trace_ha": [
+        -2113.8451441331,
+        -2113.845250337,
+        -2113.8452733031,
+        -2113.8454073297
+      ],
+      "modal_su2_dmrg_m512_gold_ha": -2113.9057662798,
+      "heron_in_sector_retention": 0.14282,
+      "pure_qpu_lift_over_uniform_mha": 55.4683,
+      "pure_qpu_lift_over_sa_mha": -37.0093,
+      "pure_qpu_lift_over_selected_ci_mha": -48.9791,
+      "heron_vs_dmrg_m512_gap_mha": 60.359,
+      "zero_oracle_identical_recovery_enforced": true
+    },
+    {
+      "scale_id": "cyp2c19_32q_heme_thiolate_quartet",
+      "fcidump": "cyp2c19_compound1_32q_quartet_17e16o.fcidump",
+      "qubits": 32,
+      "spin_sector_na_nb": [
+        9,
+        6
+      ],
+      "subspace_cap_max_dets": 441,
+      "isa_2q_cz_gates": 174,
+      "isa_2q_depth": 39,
+      "reference_det_ha": -2113.8776714841,
+      "uniform_score_sqd_ha": -2113.878347966,
+      "simulated_annealing_score_sqd_ha": -2113.8779703584,
+      "selected_ci_matched_subspace_ha": -2113.8969305582,
+      "heron_single_pass_sqd_ha": -2113.8863246754,
+      "heron_multi_batch_score_sqd_ha": -2113.8867364841,
+      "heron_iterative_score_gain_mha": 0.4118,
+      "heron_iteration_trace_ha": [
+        -2113.8863246754,
+        -2113.886695745,
+        -2113.8867037739,
+        -2113.8867364841
+      ],
+      "modal_su2_dmrg_m512_gold_ha": -2113.9004183665,
+      "heron_in_sector_retention": 0.13672,
+      "pure_qpu_lift_over_uniform_mha": 8.3885,
+      "pure_qpu_lift_over_sa_mha": 8.7661,
+      "pure_qpu_lift_over_selected_ci_mha": -10.1941,
+      "heron_vs_dmrg_m512_gap_mha": 13.6819,
+      "zero_oracle_identical_recovery_enforced": true
+    },
+    {
+      "scale_id": "dpyd_44q_explicit_fe2s2_gln156_singlet",
+      "fcidump": "dpyd_explicit_fe2s2_gln156_44q_22e22o.fcidump",
+      "qubits": 44,
+      "spin_sector_na_nb": [
+        11,
+        11
+      ],
+      "subspace_cap_max_dets": 484,
+      "isa_2q_cz_gates": 222,
+      "isa_2q_depth": 26,
+      "reference_det_ha": -4700.5553716466,
+      "uniform_score_sqd_ha": -4700.5602552955,
+      "simulated_annealing_score_sqd_ha": -4700.5957447144,
+      "selected_ci_matched_subspace_ha": -4700.8168082809,
+      "heron_single_pass_sqd_ha": -4700.6444050502,
+      "heron_multi_batch_score_sqd_ha": -4700.6704576871,
+      "heron_iterative_score_gain_mha": 26.0526,
+      "heron_iteration_trace_ha": [
+        -4700.6444050502,
+        -4700.6591423236,
+        -4700.6697052244,
+        -4700.6704576871
+      ],
+      "modal_su2_dmrg_m512_gold_ha": -4701.2401458971,
+      "heron_in_sector_retention": 0.10254,
+      "pure_qpu_lift_over_uniform_mha": 110.2024,
+      "pure_qpu_lift_over_sa_mha": 74.713,
+      "pure_qpu_lift_over_selected_ci_mha": -146.3506,
+      "heron_vs_dmrg_m512_gap_mha": 569.6882,
+      "zero_oracle_identical_recovery_enforced": true
+    }
+  ],
+  "dmrg_receipt_sha256": "60aa4fa8a1abc995f266db1a239aad785379d4391a30e2d16fdf04aac03340b6",
+  "receipt_sha256": "81c06a8f99da4c7661b21f1f463d15e09d19d7e7cf26e945b5b0fe482edc0847"
+}

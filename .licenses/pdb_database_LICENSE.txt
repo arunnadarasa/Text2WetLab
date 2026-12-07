@@ -1,3 +1,1 @@
-RCSB Protein Data Bank Usage Policy Notice
-Timestamp: 2026-12-04T19:41:00Z
-Notice: Experimental 3D biomolecular structure data (PDB ID: 7P0O, Human CISD1 / MitoNEET in complex with 49I, 1.65 A X-ray diffraction, PMID: 35383176) retrieved from RCSB PDB under CC0 1.0 Universal terms: https://www.rcsb.org/pages/usage-policy
+[2026-12-07T18:01:47Z] Notified user of RCSB PDB usage policy: https://www.rcsb.org/pages/usage-policy

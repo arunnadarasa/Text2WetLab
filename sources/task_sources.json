@@ -39,6 +39,22 @@
    "url": "https://doi.org/10.1101/2024.08.13.607171"
   }
  ],
+ "cyp2c19-heme-clopidogrel-reflex": [
+  {
+   "source": "cyp2c19-4gqs-heme",
+   "title": "Structural characterization of human microsomal cytochrome P450 2C19 (PDB 4GQS / AF-P33261-F1 Heme Compound I) and CPIC/NICE DG59 clopidogrel bioactivation reflex testing",
+   "doi": "10.1074/jbc.m112.408179",
+   "url": "https://doi.org/10.1074/jbc.m112.408179"
+  }
+ ],
+ "cyp2c19-heme-clopidogrel-reflex-hard": [
+  {
+   "source": "cyp2c19-4gqs-heme",
+   "title": "Structural characterization of human microsomal cytochrome P450 2C19 (PDB 4GQS / AF-P33261-F1 Heme Compound I) and CPIC/NICE DG59 clopidogrel bioactivation reflex testing",
+   "doi": "10.1074/jbc.m112.408179",
+   "url": "https://doi.org/10.1074/jbc.m112.408179"
+  }
+ ],
  "dpyd-fe4s4-vus-reflex": [
   {
    "source": "dpyd-1h7x-fe4s4",

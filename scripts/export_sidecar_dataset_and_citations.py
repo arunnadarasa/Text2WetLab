@@ -340,6 +340,63 @@ def export_citation_audit() -> None:
             "guessed_type": "book",
             "source_kind": "web_search",
         },
+        {
+            "id": "ref-17",
+            "title": "Structural Characterization of Human Cytochrome P450 2C19: Active Site Differences between P450s 2C8, 2C9, and 2C19",
+            "authors": [["R. L.", "Reynald", "person"], ["S.", "Sansen", "person"], ["C. D.", "Stout", "person"], ["E. F.", "Johnson", "person"]],
+            "year": "2012",
+            "journal": "Journal of Biological Chemistry",
+            "volume": "287",
+            "pages": "44581-44591",
+            "doi": "10.1074/jbc.m112.408179",
+            "guessed_type": "paper",
+            "source_kind": "crossref",
+        },
+        {
+            "id": "ref-18",
+            "title": "Clinical Pharmacogenetics Implementation Consortium Guideline for CYP2C19 Genotype and Clopidogrel Therapy: 2022 Update",
+            "authors": [["Craig R.", "Lee", "person"], ["Jasmine A.", "Luzum", "person"], ["Katrin", "Sangkuhl", "person"], ["", "", "et al."]],
+            "year": "2022",
+            "journal": "Clinical Pharmacology & Therapeutics",
+            "volume": "112",
+            "pages": "959-967",
+            "doi": "10.1002/cpt.2526",
+            "guessed_type": "paper",
+            "source_kind": "crossref",
+        },
+        {
+            "id": "ref-19",
+            "title": "Comparative Functional Analysis of DPYD Variants of Potential Clinical Relevance to Dihydropyrimidine Dehydrogenase Activity",
+            "authors": [["Steven M.", "Offer", "person"], ["Croix C.", "Fossum", "person"], ["Nicholas J.", "Wegner", "person"], ["", "", "et al."]],
+            "year": "2014",
+            "journal": "Cancer Research",
+            "volume": "74",
+            "pages": "2545-2554",
+            "doi": "10.1158/0008-5472.can-13-2482",
+            "guessed_type": "paper",
+            "source_kind": "crossref",
+        },
+        {
+            "id": "ref-20",
+            "title": "Protecting expressive circuits with a quantum error detection code",
+            "authors": [["Christopher N.", "Self", "person"], ["Marcello", "Benedetti", "person"], ["David", "Amaro", "person"]],
+            "year": "2024",
+            "journal": "Nature Physics",
+            "volume": "20",
+            "pages": "219-224",
+            "doi": "10.1038/s41567-023-02282-2",
+            "guessed_type": "paper",
+            "source_kind": "crossref",
+        },
+        {
+            "id": "ref-21",
+            "title": "CYP2C19 genotype testing to guide clopidogrel use after ischaemic stroke or transient ischaemic attack (NICE Diagnostics Guidance DG59)",
+            "authors": [["National Institute for Health and Care Excellence", "", "organization"]],
+            "year": "2024",
+            "urls": ["https://www.nice.org.uk/guidance/dg59"],
+            "guessed_type": "book",
+            "source_kind": "web_search",
+        },
     ]
 
     extraction_refs = []
@@ -430,6 +487,34 @@ def export_citation_audit() -> None:
                     "We report incremental net monetary benefit at both NICE's £20,000/QALY reference threshold and Claxton et al.'s [9] empirical £15,000/QALY NHS marginal productivity threshold."
                 ],
             },
+            {
+                "attributed_points": [
+                    {
+                        "text": "RCSB PDB 4GQS resolves human microsomal cytochrome P450 2C19 at 2.87 A resolution, and CPIC / NICE DG59 guidelines establish CYP2C19 genotype-guided antiplatelet selection after ischaemic stroke or TIA.",
+                        "directly_verifiable": True,
+                        "unambiguously_attributed": True,
+                        "snippet_index": 0,
+                    }
+                ],
+                "reference_ids": ["ref-17", "ref-18", "ref-21"],
+                "snippets": [
+                    "To advance the NHS shift toward upstream community disease prevention under NICE Diagnostics Guidance DG59 [21], Text2WetLab v2.3 extends our quantum-to-wet-lab architecture to human CYP2C19 (PDB 4GQS, 2.87 A [17]) and CPIC clopidogrel alleles [18]."
+                ],
+            },
+            {
+                "attributed_points": [
+                    {
+                        "text": "Distance-2 [[2m, 2m-2, 2]] Iceberg quantum error-detecting codes protect expressive two-qubit rotation circuits via weight-2 logical operators and global X/Z parity checks.",
+                        "directly_verifiable": True,
+                        "unambiguously_attributed": True,
+                        "snippet_index": 0,
+                    }
+                ],
+                "reference_ids": ["ref-20"],
+                "snippets": [
+                    "Paired with a 17-qubit [[16,14,2]] Iceberg distance-2 logical witness [20] compiled via Guppy 1.1 -> HUGR on Quantinuum Nexus Helios-1E-lite."
+                ],
+            },
         ],
         "general_context": [
             "Text2WetLab Quantum-to-WetLab & NHS Diagnostic Safety extension preserves full MIT attribution to PhysicalAIBenchmarks [1] while enforcing NHS DCB0129 [16] and CHEERS 2022 [15]."
@@ -480,6 +565,28 @@ def export_citation_audit() -> None:
             "evidence_full": "Claxton et al. (Health Technol. Assess. 2015;19(14):1-504) estimate the central empirical NHS cost-effectiveness threshold at £12,936/QALY (commonly operationalized at £15,000/QALY in DHSC/York CHE evaluations).",
             "evidence_tags": [[4, 1, 1]],
             "rationale": "Directly supported by NIHR HTA monograph 19(14) (DOI: 10.3310/hta19140).",
+        },
+        {
+            "ref_id": "ref-17",
+            "claim": "RCSB PDB 4GQS resolves human microsomal cytochrome P450 2C19 at 2.87 A resolution, and CPIC / NICE DG59 guidelines establish CYP2C19 genotype-guided antiplatelet selection after ischaemic stroke or TIA.",
+            "verdict": "SUPPORTED",
+            "evidence": [
+                "Reynald et al. (J. Biol. Chem. 2012;287:44581-44591, PDB 4GQS) report the 2.87 A X-ray structure of human CYP2C19; Lee et al. (Clin. Pharmacol. Ther. 2022;112:959-967) and NICE DG59 (2024) establish alternative antiplatelet selection in CYP2C19 loss-of-function carriers."
+            ],
+            "evidence_full": "Reynald et al. (J. Biol. Chem. 2012;287:44581-44591, PDB 4GQS) report the 2.87 A X-ray structure of human CYP2C19; Lee et al. (Clin. Pharmacol. Ther. 2022;112:959-967) and NICE DG59 (2024) establish alternative antiplatelet selection in CYP2C19 loss-of-function carriers.",
+            "evidence_tags": [[5, 1, 1]],
+            "rationale": "Verified via RCSB PDB GraphQL API (4GQS resolution_combined = 2.87 A, PMID:23118231), CPIC DOI:10.1002/cpt.2526, and NICE DG59.",
+        },
+        {
+            "ref_id": "ref-20",
+            "claim": "Distance-2 [[2m, 2m-2, 2]] Iceberg quantum error-detecting codes protect expressive two-qubit rotation circuits via weight-2 logical operators and global X/Z parity checks.",
+            "verdict": "SUPPORTED",
+            "evidence": [
+                "Self, Benedetti & Amaro (Nature Physics 2024;20:219-224) introduce the [[2m, 2m-2, 2]] Iceberg distance-2 quantum error-detection code supporting native weight-2 logical two-qubit rotations."
+            ],
+            "evidence_full": "Self, Benedetti & Amaro (Nature Physics 2024;20:219-224) introduce the [[2m, 2m-2, 2]] Iceberg distance-2 quantum error-detection code supporting native weight-2 logical two-qubit rotations.",
+            "evidence_tags": [[6, 1, 1]],
+            "rationale": "Directly verified against Nature Physics 2024;20:219-224 (DOI: 10.1038/s41567-023-02282-2).",
         },
     ]
 

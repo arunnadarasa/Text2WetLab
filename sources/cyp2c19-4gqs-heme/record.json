@@ -1,0 +1,28 @@
+{
+ "slug": "cyp2c19-4gqs-heme",
+ "title": "Structural characterization of human microsomal cytochrome P450 2C19 (PDB 4GQS / AF-P33261-F1 Heme Compound I) and CPIC/NICE DG59 clopidogrel bioactivation reflex testing",
+ "doi_primary": "10.1074/jbc.m112.408179",
+ "dois": [
+  "10.1074/jbc.m112.408179",
+  "10.1002/cpt.2526",
+  "10.1097/00008571-200208000-00009"
+ ],
+ "pdf": {
+  "status": "downloaded",
+  "redistributable": "yes",
+  "licence": "CC0 1.0 (RCSB PDB 4GQS) / CC BY 4.0 (AF-P33261-F1) / CPIC Open Guideline",
+  "url": "https://doi.org/10.1074/jbc.m112.408179"
+ },
+ "code": [
+  {
+   "host": "github.com",
+   "repo": "arunnadarasa/Text2WetLab",
+   "url": "https://github.com/arunnadarasa/Text2WetLab",
+   "licence": "MIT",
+   "status": "cloned",
+   "opentrons_py_files": 2,
+   "py_files": 8,
+   "redistributable": "yes"
+  }
+ ]
+}

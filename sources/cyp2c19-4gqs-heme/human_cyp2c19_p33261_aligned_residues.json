@@ -1,0 +1,5882 @@
+{
+  "1": {
+    "res_seq": 1,
+    "res_name": "MET",
+    "plddt": 66.81,
+    "ca_xyz": [
+      -88.342,
+      56.007,
+      -4.029
+    ],
+    "min_dist_heme_oxo_a": 49.488,
+    "min_dist_fe_a": 55.415
+  },
+  "2": {
+    "res_seq": 2,
+    "res_name": "ASP",
+    "plddt": 83.88,
+    "ca_xyz": [
+      -85.246,
+      56.775,
+      -6.127
+    ],
+    "min_dist_heme_oxo_a": 49.42,
+    "min_dist_fe_a": 54.709
+  },
+  "3": {
+    "res_seq": 3,
+    "res_name": "PRO",
+    "plddt": 85.12,
+    "ca_xyz": [
+      -85.66,
+      55.281,
+      -9.692
+    ],
+    "min_dist_heme_oxo_a": 46.344,
+    "min_dist_fe_a": 51.443
+  },
+  "4": {
+    "res_seq": 4,
+    "res_name": "PHE",
+    "plddt": 87.69,
+    "ca_xyz": [
+      -82.244,
+      53.615,
+      -9.078
+    ],
+    "min_dist_heme_oxo_a": 45.926,
+    "min_dist_fe_a": 50.946
+  },
+  "5": {
+    "res_seq": 5,
+    "res_name": "VAL",
+    "plddt": 88.44,
+    "ca_xyz": [
+      -83.474,
+      51.851,
+      -5.876
+    ],
+    "min_dist_heme_oxo_a": 46.189,
+    "min_dist_fe_a": 51.875
+  },
+  "6": {
+    "res_seq": 6,
+    "res_name": "VAL",
+    "plddt": 87.31,
+    "ca_xyz": [
+      -86.634,
+      50.651,
+      -7.721
+    ],
+    "min_dist_heme_oxo_a": 43.697,
+    "min_dist_fe_a": 49.374
+  },
+  "7": {
+    "res_seq": 7,
+    "res_name": "LEU",
+    "plddt": 89.25,
+    "ca_xyz": [
+      -84.436,
+      49.307,
+      -10.584
+    ],
+    "min_dist_heme_oxo_a": 41.076,
+    "min_dist_fe_a": 46.082
+  },
+  "8": {
+    "res_seq": 8,
+    "res_name": "VAL",
+    "plddt": 89.06,
+    "ca_xyz": [
+      -82.107,
+      47.454,
+      -8.114
+    ],
+    "min_dist_heme_oxo_a": 41.983,
+    "min_dist_fe_a": 47.85
+  },
+  "9": {
+    "res_seq": 9,
+    "res_name": "LEU",
+    "plddt": 88.75,
+    "ca_xyz": [
+      -85.149,
+      45.975,
+      -6.264
+    ],
+    "min_dist_heme_oxo_a": 41.454,
+    "min_dist_fe_a": 47.642
+  },
+  "10": {
+    "res_seq": 10,
+    "res_name": "CYS",
+    "plddt": 87.0,
+    "ca_xyz": [
+      -86.712,
+      44.832,
+      -9.585
+    ],
+    "min_dist_heme_oxo_a": 38.339,
+    "min_dist_fe_a": 44.419
+  },
+  "11": {
+    "res_seq": 11,
+    "res_name": "LEU",
+    "plddt": 86.12,
+    "ca_xyz": [
+      -83.373,
+      43.276,
+      -10.735
+    ],
+    "min_dist_heme_oxo_a": 36.973,
+    "min_dist_fe_a": 42.375
+  },
+  "12": {
+    "res_seq": 12,
+    "res_name": "SER",
+    "plddt": 85.12,
+    "ca_xyz": [
+      -82.854,
+      41.527,
+      -7.339
+    ],
+    "min_dist_heme_oxo_a": 38.4,
+    "min_dist_fe_a": 44.879
+  },
+  "13": {
+    "res_seq": 13,
+    "res_name": "CYS",
+    "plddt": 85.0,
+    "ca_xyz": [
+      -86.488,
+      40.243,
+      -7.33
+    ],
+    "min_dist_heme_oxo_a": 36.808,
+    "min_dist_fe_a": 43.484
+  },
+  "14": {
+    "res_seq": 14,
+    "res_name": "LEU",
+    "plddt": 81.62,
+    "ca_xyz": [
+      -86.003,
+      38.979,
+      -10.944
+    ],
+    "min_dist_heme_oxo_a": 33.637,
+    "min_dist_fe_a": 40.185
+  },
+  "15": {
+    "res_seq": 15,
+    "res_name": "LEU",
+    "plddt": 80.0,
+    "ca_xyz": [
+      -82.705,
+      37.334,
+      -9.843
+    ],
+    "min_dist_heme_oxo_a": 34.142,
+    "min_dist_fe_a": 40.722
+  },
+  "16": {
+    "res_seq": 16,
+    "res_name": "LEU",
+    "plddt": 80.62,
+    "ca_xyz": [
+      -84.379,
+      35.722,
+      -6.753
+    ],
+    "min_dist_heme_oxo_a": 35.185,
+    "min_dist_fe_a": 42.267
+  },
+  "17": {
+    "res_seq": 17,
+    "res_name": "LEU",
+    "plddt": 76.25,
+    "ca_xyz": [
+      -87.46,
+      34.595,
+      -8.786
+    ],
+    "min_dist_heme_oxo_a": 32.436,
+    "min_dist_fe_a": 39.597
+  },
+  "18": {
+    "res_seq": 18,
+    "res_name": "SER",
+    "plddt": 69.94,
+    "ca_xyz": [
+      -85.031,
+      33.187,
+      -11.398
+    ],
+    "min_dist_heme_oxo_a": 29.779,
+    "min_dist_fe_a": 36.455
+  },
+  "19": {
+    "res_seq": 19,
+    "res_name": "ILE",
+    "plddt": 71.69,
+    "ca_xyz": [
+      -83.021,
+      31.336,
+      -8.65
+    ],
+    "min_dist_heme_oxo_a": 32.156,
+    "min_dist_fe_a": 39.3
+  },
+  "20": {
+    "res_seq": 20,
+    "res_name": "TRP",
+    "plddt": 68.62,
+    "ca_xyz": [
+      -86.311,
+      30.092,
+      -7.032
+    ],
+    "min_dist_heme_oxo_a": 32.205,
+    "min_dist_fe_a": 39.811
+  },
+  "21": {
+    "res_seq": 21,
+    "res_name": "ARG",
+    "plddt": 65.75,
+    "ca_xyz": [
+      -87.844,
+      28.846,
+      -10.351
+    ],
+    "min_dist_heme_oxo_a": 28.713,
+    "min_dist_fe_a": 35.906
+  },
+  "22": {
+    "res_seq": 22,
+    "res_name": "GLN",
+    "plddt": 59.62,
+    "ca_xyz": [
+      -84.419,
+      27.222,
+      -10.986
+    ],
+    "min_dist_heme_oxo_a": 27.998,
+    "min_dist_fe_a": 35.147
+  },
+  "23": {
+    "res_seq": 23,
+    "res_name": "SER",
+    "plddt": 62.91,
+    "ca_xyz": [
+      -84.226,
+      25.534,
+      -7.506
+    ],
+    "min_dist_heme_oxo_a": 30.43,
+    "min_dist_fe_a": 38.117
+  },
+  "24": {
+    "res_seq": 24,
+    "res_name": "SER",
+    "plddt": 56.5,
+    "ca_xyz": [
+      -87.795,
+      24.097,
+      -7.731
+    ],
+    "min_dist_heme_oxo_a": 29.513,
+    "min_dist_fe_a": 37.635
+  },
+  "25": {
+    "res_seq": 25,
+    "res_name": "GLY",
+    "plddt": 59.28,
+    "ca_xyz": [
+      -87.151,
+      22.487,
+      -11.199
+    ],
+    "min_dist_heme_oxo_a": 25.495,
+    "min_dist_fe_a": 33.77
+  },
+  "26": {
+    "res_seq": 26,
+    "res_name": "ARG",
+    "plddt": 61.19,
+    "ca_xyz": [
+      -83.493,
+      21.274,
+      -10.802
+    ],
+    "min_dist_heme_oxo_a": 25.918,
+    "min_dist_fe_a": 33.956
+  },
+  "27": {
+    "res_seq": 27,
+    "res_name": "GLY",
+    "plddt": 69.25,
+    "ca_xyz": [
+      -83.951,
+      18.223,
+      -8.517
+    ],
+    "min_dist_heme_oxo_a": 27.18,
+    "min_dist_fe_a": 35.774
+  },
+  "28": {
+    "res_seq": 28,
+    "res_name": "LYS",
+    "plddt": 86.69,
+    "ca_xyz": [
+      -84.119,
+      15.638,
+      -11.407
+    ],
+    "min_dist_heme_oxo_a": 22.73,
+    "min_dist_fe_a": 31.434
+  },
+  "29": {
+    "res_seq": 29,
+    "res_name": "LEU",
+    "plddt": 92.69,
+    "ca_xyz": [
+      -82.827,
+      17.568,
+      -14.456
+    ],
+    "min_dist_heme_oxo_a": 20.672,
+    "min_dist_fe_a": 29.071
+  },
+  "30": {
+    "res_seq": 30,
+    "res_name": "PRO",
+    "plddt": 95.44,
+    "ca_xyz": [
+      -79.29,
+      17.124,
+      -15.841
+    ],
+    "min_dist_heme_oxo_a": 18.487,
+    "min_dist_fe_a": 26.941
+  },
+  "31": {
+    "res_seq": 31,
+    "res_name": "PRO",
+    "plddt": 95.06,
+    "ca_xyz": [
+      -76.766,
+      19.497,
+      -14.158
+    ],
+    "min_dist_heme_oxo_a": 21.148,
+    "min_dist_fe_a": 28.843
+  },
+  "32": {
+    "res_seq": 32,
+    "res_name": "GLY",
+    "plddt": 94.69,
+    "ca_xyz": [
+      -75.737,
+      22.686,
+      -15.996
+    ],
+    "min_dist_heme_oxo_a": 22.624,
+    "min_dist_fe_a": 29.909
+  },
+  "33": {
+    "res_seq": 33,
+    "res_name": "PRO",
+    "plddt": 93.62,
+    "ca_xyz": [
+      -74.429,
+      26.253,
+      -15.658
+    ],
+    "min_dist_heme_oxo_a": 22.502,
+    "min_dist_fe_a": 29.182
+  },
+  "34": {
+    "res_seq": 34,
+    "res_name": "THR",
+    "plddt": 90.75,
+    "ca_xyz": [
+      -76.661,
+      28.671,
+      -13.709
+    ],
+    "min_dist_heme_oxo_a": 26.564,
+    "min_dist_fe_a": 33.222
+  },
+  "35": {
+    "res_seq": 35,
+    "res_name": "PRO",
+    "plddt": 90.56,
+    "ca_xyz": [
+      -78.749,
+      30.598,
+      -16.306
+    ],
+    "min_dist_heme_oxo_a": 24.888,
+    "min_dist_fe_a": 31.365
+  },
+  "36": {
+    "res_seq": 36,
+    "res_name": "LEU",
+    "plddt": 88.62,
+    "ca_xyz": [
+      -79.109,
+      34.391,
+      -16.191
+    ],
+    "min_dist_heme_oxo_a": 27.089,
+    "min_dist_fe_a": 33.156
+  },
+  "37": {
+    "res_seq": 37,
+    "res_name": "PRO",
+    "plddt": 83.5,
+    "ca_xyz": [
+      -82.634,
+      35.959,
+      -16.012
+    ],
+    "min_dist_heme_oxo_a": 28.676,
+    "min_dist_fe_a": 34.574
+  },
+  "38": {
+    "res_seq": 38,
+    "res_name": "VAL",
+    "plddt": 81.81,
+    "ca_xyz": [
+      -84.351,
+      36.284,
+      -19.474
+    ],
+    "min_dist_heme_oxo_a": 25.173,
+    "min_dist_fe_a": 30.823
+  },
+  "39": {
+    "res_seq": 39,
+    "res_name": "ILE",
+    "plddt": 86.81,
+    "ca_xyz": [
+      -81.155,
+      35.603,
+      -21.562
+    ],
+    "min_dist_heme_oxo_a": 23.531,
+    "min_dist_fe_a": 28.877
+  },
+  "40": {
+    "res_seq": 40,
+    "res_name": "GLY",
+    "plddt": 90.81,
+    "ca_xyz": [
+      -80.312,
+      32.132,
+      -20.128
+    ],
+    "min_dist_heme_oxo_a": 23.846,
+    "min_dist_fe_a": 29.765
+  },
+  "41": {
+    "res_seq": 41,
+    "res_name": "ASN",
+    "plddt": 92.44,
+    "ca_xyz": [
+      -76.782,
+      30.719,
+      -20.724
+    ],
+    "min_dist_heme_oxo_a": 21.947,
+    "min_dist_fe_a": 27.714
+  },
+  "42": {
+    "res_seq": 42,
+    "res_name": "ILE",
+    "plddt": 87.19,
+    "ca_xyz": [
+      -76.122,
+      32.673,
+      -24.008
+    ],
+    "min_dist_heme_oxo_a": 21.795,
+    "min_dist_fe_a": 25.87
+  },
+  "43": {
+    "res_seq": 43,
+    "res_name": "LEU",
+    "plddt": 88.38,
+    "ca_xyz": [
+      -73.193,
+      34.636,
+      -22.402
+    ],
+    "min_dist_heme_oxo_a": 24.743,
+    "min_dist_fe_a": 29.259
+  },
+  "44": {
+    "res_seq": 44,
+    "res_name": "GLN",
+    "plddt": 90.12,
+    "ca_xyz": [
+      -71.579,
+      31.283,
+      -21.366
+    ],
+    "min_dist_heme_oxo_a": 23.028,
+    "min_dist_fe_a": 27.797
+  },
+  "45": {
+    "res_seq": 45,
+    "res_name": "ILE",
+    "plddt": 90.12,
+    "ca_xyz": [
+      -71.665,
+      29.947,
+      -24.986
+    ],
+    "min_dist_heme_oxo_a": 18.812,
+    "min_dist_fe_a": 23.242
+  },
+  "46": {
+    "res_seq": 46,
+    "res_name": "ASP",
+    "plddt": 88.0,
+    "ca_xyz": [
+      -69.545,
+      31.21,
+      -27.865
+    ],
+    "min_dist_heme_oxo_a": 18.622,
+    "min_dist_fe_a": 22.732
+  },
+  "47": {
+    "res_seq": 47,
+    "res_name": "ILE",
+    "plddt": 83.12,
+    "ca_xyz": [
+      -72.225,
+      31.587,
+      -30.595
+    ],
+    "min_dist_heme_oxo_a": 17.662,
+    "min_dist_fe_a": 20.953
+  },
+  "48": {
+    "res_seq": 48,
+    "res_name": "LYS",
+    "plddt": 82.0,
+    "ca_xyz": [
+      -69.357,
+      31.557,
+      -33.186
+    ],
+    "min_dist_heme_oxo_a": 17.361,
+    "min_dist_fe_a": 20.806
+  },
+  "49": {
+    "res_seq": 49,
+    "res_name": "ASP",
+    "plddt": 85.12,
+    "ca_xyz": [
+      -68.096,
+      28.155,
+      -31.877
+    ],
+    "min_dist_heme_oxo_a": 16.58,
+    "min_dist_fe_a": 20.991
+  },
+  "50": {
+    "res_seq": 50,
+    "res_name": "VAL",
+    "plddt": 89.69,
+    "ca_xyz": [
+      -70.976,
+      26.321,
+      -30.163
+    ],
+    "min_dist_heme_oxo_a": 14.334,
+    "min_dist_fe_a": 18.904
+  },
+  "51": {
+    "res_seq": 51,
+    "res_name": "SER",
+    "plddt": 90.31,
+    "ca_xyz": [
+      -69.245,
+      22.889,
+      -30.434
+    ],
+    "min_dist_heme_oxo_a": 11.977,
+    "min_dist_fe_a": 16.875
+  },
+  "52": {
+    "res_seq": 52,
+    "res_name": "LYS",
+    "plddt": 91.56,
+    "ca_xyz": [
+      -66.153,
+      24.023,
+      -28.453
+    ],
+    "min_dist_heme_oxo_a": 16.4,
+    "min_dist_fe_a": 21.335
+  },
+  "53": {
+    "res_seq": 53,
+    "res_name": "SER",
+    "plddt": 94.12,
+    "ca_xyz": [
+      -68.438,
+      25.615,
+      -25.818
+    ],
+    "min_dist_heme_oxo_a": 18.407,
+    "min_dist_fe_a": 23.394
+  },
+  "54": {
+    "res_seq": 54,
+    "res_name": "LEU",
+    "plddt": 95.56,
+    "ca_xyz": [
+      -70.464,
+      22.354,
+      -25.495
+    ],
+    "min_dist_heme_oxo_a": 13.602,
+    "min_dist_fe_a": 18.832
+  },
+  "55": {
+    "res_seq": 55,
+    "res_name": "THR",
+    "plddt": 95.81,
+    "ca_xyz": [
+      -67.191,
+      20.358,
+      -25.211
+    ],
+    "min_dist_heme_oxo_a": 16.527,
+    "min_dist_fe_a": 21.959
+  },
+  "56": {
+    "res_seq": 56,
+    "res_name": "ASN",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -65.9,
+      22.615,
+      -22.385
+    ],
+    "min_dist_heme_oxo_a": 20.281,
+    "min_dist_fe_a": 25.705
+  },
+  "57": {
+    "res_seq": 57,
+    "res_name": "LEU",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -69.27,
+      22.415,
+      -20.545
+    ],
+    "min_dist_heme_oxo_a": 20.23,
+    "min_dist_fe_a": 25.858
+  },
+  "58": {
+    "res_seq": 58,
+    "res_name": "SER",
+    "plddt": 97.38,
+    "ca_xyz": [
+      -69.295,
+      18.571,
+      -20.899
+    ],
+    "min_dist_heme_oxo_a": 18.761,
+    "min_dist_fe_a": 24.909
+  },
+  "59": {
+    "res_seq": 59,
+    "res_name": "LYS",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -65.959,
+      18.422,
+      -18.948
+    ],
+    "min_dist_heme_oxo_a": 22.038,
+    "min_dist_fe_a": 28.001
+  },
+  "60": {
+    "res_seq": 60,
+    "res_name": "ILE",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -67.631,
+      20.262,
+      -15.996
+    ],
+    "min_dist_heme_oxo_a": 24.135,
+    "min_dist_fe_a": 30.38
+  },
+  "61": {
+    "res_seq": 61,
+    "res_name": "TYR",
+    "plddt": 96.44,
+    "ca_xyz": [
+      -71.242,
+      18.934,
+      -16.034
+    ],
+    "min_dist_heme_oxo_a": 22.041,
+    "min_dist_fe_a": 29.409
+  },
+  "62": {
+    "res_seq": 62,
+    "res_name": "GLY",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -70.691,
+      15.499,
+      -17.676
+    ],
+    "min_dist_heme_oxo_a": 19.227,
+    "min_dist_fe_a": 26.348
+  },
+  "63": {
+    "res_seq": 63,
+    "res_name": "PRO",
+    "plddt": 97.44,
+    "ca_xyz": [
+      -72.039,
+      14.088,
+      -21.004
+    ],
+    "min_dist_heme_oxo_a": 15.551,
+    "min_dist_fe_a": 23.072
+  },
+  "64": {
+    "res_seq": 64,
+    "res_name": "VAL",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -75.696,
+      15.113,
+      -20.274
+    ],
+    "min_dist_heme_oxo_a": 16.343,
+    "min_dist_fe_a": 24.531
+  },
+  "65": {
+    "res_seq": 65,
+    "res_name": "PHE",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -76.313,
+      18.717,
+      -19.176
+    ],
+    "min_dist_heme_oxo_a": 16.616,
+    "min_dist_fe_a": 23.476
+  },
+  "66": {
+    "res_seq": 66,
+    "res_name": "THR",
+    "plddt": 96.25,
+    "ca_xyz": [
+      -79.0,
+      21.453,
+      -19.2
+    ],
+    "min_dist_heme_oxo_a": 18.665,
+    "min_dist_fe_a": 26.276
+  },
+  "67": {
+    "res_seq": 67,
+    "res_name": "LEU",
+    "plddt": 94.75,
+    "ca_xyz": [
+      -78.719,
+      24.814,
+      -20.979
+    ],
+    "min_dist_heme_oxo_a": 17.209,
+    "min_dist_fe_a": 23.319
+  },
+  "68": {
+    "res_seq": 68,
+    "res_name": "TYR",
+    "plddt": 91.81,
+    "ca_xyz": [
+      -81.209,
+      27.668,
+      -21.245
+    ],
+    "min_dist_heme_oxo_a": 19.804,
+    "min_dist_fe_a": 26.093
+  },
+  "69": {
+    "res_seq": 69,
+    "res_name": "PHE",
+    "plddt": 86.38,
+    "ca_xyz": [
+      -81.426,
+      29.765,
+      -24.406
+    ],
+    "min_dist_heme_oxo_a": 15.987,
+    "min_dist_fe_a": 21.667
+  },
+  "70": {
+    "res_seq": 70,
+    "res_name": "GLY",
+    "plddt": 84.44,
+    "ca_xyz": [
+      -83.539,
+      32.718,
+      -23.369
+    ],
+    "min_dist_heme_oxo_a": 21.093,
+    "min_dist_fe_a": 26.789
+  },
+  "71": {
+    "res_seq": 71,
+    "res_name": "LEU",
+    "plddt": 83.31,
+    "ca_xyz": [
+      -86.421,
+      31.138,
+      -21.37
+    ],
+    "min_dist_heme_oxo_a": 21.331,
+    "min_dist_fe_a": 28.014
+  },
+  "72": {
+    "res_seq": 72,
+    "res_name": "GLU",
+    "plddt": 87.31,
+    "ca_xyz": [
+      -86.289,
+      27.813,
+      -23.293
+    ],
+    "min_dist_heme_oxo_a": 14.375,
+    "min_dist_fe_a": 21.291
+  },
+  "73": {
+    "res_seq": 73,
+    "res_name": "ARG",
+    "plddt": 91.06,
+    "ca_xyz": [
+      -84.752,
+      24.732,
+      -21.631
+    ],
+    "min_dist_heme_oxo_a": 15.965,
+    "min_dist_fe_a": 23.467
+  },
+  "74": {
+    "res_seq": 74,
+    "res_name": "MET",
+    "plddt": 94.56,
+    "ca_xyz": [
+      -82.474,
+      22.495,
+      -23.714
+    ],
+    "min_dist_heme_oxo_a": 13.595,
+    "min_dist_fe_a": 20.065
+  },
+  "75": {
+    "res_seq": 75,
+    "res_name": "VAL",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -80.663,
+      19.247,
+      -22.783
+    ],
+    "min_dist_heme_oxo_a": 12.13,
+    "min_dist_fe_a": 20.038
+  },
+  "76": {
+    "res_seq": 76,
+    "res_name": "VAL",
+    "plddt": 97.81,
+    "ca_xyz": [
+      -77.29,
+      18.611,
+      -24.457
+    ],
+    "min_dist_heme_oxo_a": 13.122,
+    "min_dist_fe_a": 20.298
+  },
+  "77": {
+    "res_seq": 77,
+    "res_name": "LEU",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -76.075,
+      15.085,
+      -25.27
+    ],
+    "min_dist_heme_oxo_a": 10.256,
+    "min_dist_fe_a": 18.304
+  },
+  "78": {
+    "res_seq": 78,
+    "res_name": "HIS",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -72.253,
+      14.959,
+      -25.659
+    ],
+    "min_dist_heme_oxo_a": 13.3,
+    "min_dist_fe_a": 20.418
+  },
+  "79": {
+    "res_seq": 79,
+    "res_name": "GLY",
+    "plddt": 97.81,
+    "ca_xyz": [
+      -70.302,
+      11.757,
+      -26.517
+    ],
+    "min_dist_heme_oxo_a": 13.036,
+    "min_dist_fe_a": 19.608
+  },
+  "80": {
+    "res_seq": 80,
+    "res_name": "TYR",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -71.039,
+      8.667,
+      -28.676
+    ],
+    "min_dist_heme_oxo_a": 12.826,
+    "min_dist_fe_a": 18.51
+  },
+  "81": {
+    "res_seq": 81,
+    "res_name": "GLU",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -72.609,
+      6.506,
+      -25.902
+    ],
+    "min_dist_heme_oxo_a": 14.281,
+    "min_dist_fe_a": 21.279
+  },
+  "82": {
+    "res_seq": 82,
+    "res_name": "VAL",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -75.209,
+      9.156,
+      -24.842
+    ],
+    "min_dist_heme_oxo_a": 11.787,
+    "min_dist_fe_a": 19.802
+  },
+  "83": {
+    "res_seq": 83,
+    "res_name": "VAL",
+    "plddt": 98.31,
+    "ca_xyz": [
+      -76.008,
+      10.12,
+      -28.477
+    ],
+    "min_dist_heme_oxo_a": 8.269,
+    "min_dist_fe_a": 15.139
+  },
+  "84": {
+    "res_seq": 84,
+    "res_name": "LYS",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -76.411,
+      6.414,
+      -29.476
+    ],
+    "min_dist_heme_oxo_a": 10.86,
+    "min_dist_fe_a": 17.895
+  },
+  "85": {
+    "res_seq": 85,
+    "res_name": "GLU",
+    "plddt": 98.31,
+    "ca_xyz": [
+      -78.55,
+      5.636,
+      -26.377
+    ],
+    "min_dist_heme_oxo_a": 12.276,
+    "min_dist_fe_a": 19.965
+  },
+  "86": {
+    "res_seq": 86,
+    "res_name": "ALA",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -80.913,
+      8.569,
+      -27.093
+    ],
+    "min_dist_heme_oxo_a": 9.582,
+    "min_dist_fe_a": 17.898
+  },
+  "87": {
+    "res_seq": 87,
+    "res_name": "LEU",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -81.169,
+      8.369,
+      -30.922
+    ],
+    "min_dist_heme_oxo_a": 5.165,
+    "min_dist_fe_a": 12.929
+  },
+  "88": {
+    "res_seq": 88,
+    "res_name": "ILE",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -81.063,
+      4.556,
+      -31.433
+    ],
+    "min_dist_heme_oxo_a": 9.637,
+    "min_dist_fe_a": 16.003
+  },
+  "89": {
+    "res_seq": 89,
+    "res_name": "ASP",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -81.902,
+      2.758,
+      -28.158
+    ],
+    "min_dist_heme_oxo_a": 12.525,
+    "min_dist_fe_a": 19.671
+  },
+  "90": {
+    "res_seq": 90,
+    "res_name": "LEU",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -84.629,
+      5.323,
+      -27.097
+    ],
+    "min_dist_heme_oxo_a": 11.525,
+    "min_dist_fe_a": 19.626
+  },
+  "91": {
+    "res_seq": 91,
+    "res_name": "GLY",
+    "plddt": 95.94,
+    "ca_xyz": [
+      -85.341,
+      6.363,
+      -30.7
+    ],
+    "min_dist_heme_oxo_a": 9.743,
+    "min_dist_fe_a": 17.005
+  },
+  "92": {
+    "res_seq": 92,
+    "res_name": "GLU",
+    "plddt": 96.75,
+    "ca_xyz": [
+      -89.18,
+      6.697,
+      -30.216
+    ],
+    "min_dist_heme_oxo_a": 11.837,
+    "min_dist_fe_a": 19.179
+  },
+  "93": {
+    "res_seq": 93,
+    "res_name": "GLU",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -88.886,
+      8.819,
+      -27.021
+    ],
+    "min_dist_heme_oxo_a": 11.876,
+    "min_dist_fe_a": 20.09
+  },
+  "94": {
+    "res_seq": 94,
+    "res_name": "PHE",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -86.293,
+      11.105,
+      -28.757
+    ],
+    "min_dist_heme_oxo_a": 7.434,
+    "min_dist_fe_a": 15.702
+  },
+  "95": {
+    "res_seq": 95,
+    "res_name": "SER",
+    "plddt": 96.81,
+    "ca_xyz": [
+      -88.147,
+      11.057,
+      -32.166
+    ],
+    "min_dist_heme_oxo_a": 7.161,
+    "min_dist_fe_a": 14.978
+  },
+  "96": {
+    "res_seq": 96,
+    "res_name": "GLY",
+    "plddt": 97.12,
+    "ca_xyz": [
+      -89.534,
+      14.605,
+      -31.633
+    ],
+    "min_dist_heme_oxo_a": 6.902,
+    "min_dist_fe_a": 14.79
+  },
+  "97": {
+    "res_seq": 97,
+    "res_name": "ARG",
+    "plddt": 96.75,
+    "ca_xyz": [
+      -88.16,
+      17.681,
+      -33.417
+    ],
+    "min_dist_heme_oxo_a": 2.486,
+    "min_dist_fe_a": 9.856
+  },
+  "98": {
+    "res_seq": 98,
+    "res_name": "GLY",
+    "plddt": 93.38,
+    "ca_xyz": [
+      -87.216,
+      20.486,
+      -30.995
+    ],
+    "min_dist_heme_oxo_a": 8.091,
+    "min_dist_fe_a": 15.53
+  },
+  "99": {
+    "res_seq": 99,
+    "res_name": "HIS",
+    "plddt": 88.94,
+    "ca_xyz": [
+      -88.156,
+      24.145,
+      -31.242
+    ],
+    "min_dist_heme_oxo_a": 11.042,
+    "min_dist_fe_a": 17.229
+  },
+  "100": {
+    "res_seq": 100,
+    "res_name": "PHE",
+    "plddt": 91.12,
+    "ca_xyz": [
+      -86.681,
+      26.01,
+      -34.244
+    ],
+    "min_dist_heme_oxo_a": 10.134,
+    "min_dist_fe_a": 13.864
+  },
+  "101": {
+    "res_seq": 101,
+    "res_name": "PRO",
+    "plddt": 92.06,
+    "ca_xyz": [
+      -88.73,
+      29.248,
+      -34.594
+    ],
+    "min_dist_heme_oxo_a": 14.136,
+    "min_dist_fe_a": 18.502
+  },
+  "102": {
+    "res_seq": 102,
+    "res_name": "LEU",
+    "plddt": 92.06,
+    "ca_xyz": [
+      -87.404,
+      30.486,
+      -37.959
+    ],
+    "min_dist_heme_oxo_a": 14.545,
+    "min_dist_fe_a": 17.274
+  },
+  "103": {
+    "res_seq": 103,
+    "res_name": "ALA",
+    "plddt": 92.0,
+    "ca_xyz": [
+      -87.986,
+      27.08,
+      -39.615
+    ],
+    "min_dist_heme_oxo_a": 10.882,
+    "min_dist_fe_a": 14.005
+  },
+  "104": {
+    "res_seq": 104,
+    "res_name": "GLU",
+    "plddt": 92.75,
+    "ca_xyz": [
+      -91.45,
+      26.76,
+      -37.948
+    ],
+    "min_dist_heme_oxo_a": 12.426,
+    "min_dist_fe_a": 16.865
+  },
+  "105": {
+    "res_seq": 105,
+    "res_name": "ARG",
+    "plddt": 92.62,
+    "ca_xyz": [
+      -92.39,
+      30.208,
+      -39.379
+    ],
+    "min_dist_heme_oxo_a": 15.288,
+    "min_dist_fe_a": 19.363
+  },
+  "106": {
+    "res_seq": 106,
+    "res_name": "ALA",
+    "plddt": 93.25,
+    "ca_xyz": [
+      -91.259,
+      29.111,
+      -42.863
+    ],
+    "min_dist_heme_oxo_a": 14.244,
+    "min_dist_fe_a": 16.994
+  },
+  "107": {
+    "res_seq": 107,
+    "res_name": "ASN",
+    "plddt": 94.38,
+    "ca_xyz": [
+      -92.648,
+      25.525,
+      -43.007
+    ],
+    "min_dist_heme_oxo_a": 9.962,
+    "min_dist_fe_a": 14.44
+  },
+  "108": {
+    "res_seq": 108,
+    "res_name": "ARG",
+    "plddt": 95.19,
+    "ca_xyz": [
+      -95.852,
+      26.155,
+      -40.911
+    ],
+    "min_dist_heme_oxo_a": 14.126,
+    "min_dist_fe_a": 18.744
+  },
+  "109": {
+    "res_seq": 109,
+    "res_name": "GLY",
+    "plddt": 94.69,
+    "ca_xyz": [
+      -95.413,
+      22.641,
+      -39.395
+    ],
+    "min_dist_heme_oxo_a": 11.141,
+    "min_dist_fe_a": 17.701
+  },
+  "110": {
+    "res_seq": 110,
+    "res_name": "PHE",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -95.355,
+      20.917,
+      -42.872
+    ],
+    "min_dist_heme_oxo_a": 9.432,
+    "min_dist_fe_a": 14.674
+  },
+  "111": {
+    "res_seq": 111,
+    "res_name": "GLY",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -92.583,
+      18.899,
+      -44.617
+    ],
+    "min_dist_heme_oxo_a": 7.587,
+    "min_dist_fe_a": 12.91
+  },
+  "112": {
+    "res_seq": 112,
+    "res_name": "ILE",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -90.246,
+      16.146,
+      -43.312
+    ],
+    "min_dist_heme_oxo_a": 3.178,
+    "min_dist_fe_a": 8.759
+  },
+  "113": {
+    "res_seq": 113,
+    "res_name": "VAL",
+    "plddt": 96.31,
+    "ca_xyz": [
+      -87.33,
+      18.077,
+      -41.702
+    ],
+    "min_dist_heme_oxo_a": 3.241,
+    "min_dist_fe_a": 7.338
+  },
+  "114": {
+    "res_seq": 114,
+    "res_name": "PHE",
+    "plddt": 95.69,
+    "ca_xyz": [
+      -89.118,
+      20.061,
+      -38.954
+    ],
+    "min_dist_heme_oxo_a": 5.19,
+    "min_dist_fe_a": 10.559
+  },
+  "115": {
+    "res_seq": 115,
+    "res_name": "SER",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -92.615,
+      18.456,
+      -38.756
+    ],
+    "min_dist_heme_oxo_a": 6.156,
+    "min_dist_fe_a": 13.532
+  },
+  "116": {
+    "res_seq": 116,
+    "res_name": "ASN",
+    "plddt": 96.06,
+    "ca_xyz": [
+      -93.788,
+      16.27,
+      -35.816
+    ],
+    "min_dist_heme_oxo_a": 8.265,
+    "min_dist_fe_a": 16.302
+  },
+  "117": {
+    "res_seq": 117,
+    "res_name": "GLY",
+    "plddt": 95.19,
+    "ca_xyz": [
+      -96.378,
+      13.609,
+      -34.846
+    ],
+    "min_dist_heme_oxo_a": 9.885,
+    "min_dist_fe_a": 18.511
+  },
+  "118": {
+    "res_seq": 118,
+    "res_name": "LYS",
+    "plddt": 95.75,
+    "ca_xyz": [
+      -98.695,
+      11.778,
+      -37.327
+    ],
+    "min_dist_heme_oxo_a": 11.006,
+    "min_dist_fe_a": 19.397
+  },
+  "119": {
+    "res_seq": 119,
+    "res_name": "ARG",
+    "plddt": 96.75,
+    "ca_xyz": [
+      -97.798,
+      14.254,
+      -40.145
+    ],
+    "min_dist_heme_oxo_a": 9.352,
+    "min_dist_fe_a": 17.158
+  },
+  "120": {
+    "res_seq": 120,
+    "res_name": "TRP",
+    "plddt": 97.5,
+    "ca_xyz": [
+      -94.057,
+      13.626,
+      -39.885
+    ],
+    "min_dist_heme_oxo_a": 3.078,
+    "min_dist_fe_a": 11.789
+  },
+  "121": {
+    "res_seq": 121,
+    "res_name": "LYS",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -94.478,
+      9.8,
+      -39.628
+    ],
+    "min_dist_heme_oxo_a": 8.024,
+    "min_dist_fe_a": 16.569
+  },
+  "122": {
+    "res_seq": 122,
+    "res_name": "GLU",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -96.771,
+      9.6,
+      -42.711
+    ],
+    "min_dist_heme_oxo_a": 9.859,
+    "min_dist_fe_a": 17.254
+  },
+  "123": {
+    "res_seq": 123,
+    "res_name": "ILE",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -94.864,
+      12.056,
+      -44.961
+    ],
+    "min_dist_heme_oxo_a": 8.088,
+    "min_dist_fe_a": 14.294
+  },
+  "124": {
+    "res_seq": 124,
+    "res_name": "ARG",
+    "plddt": 97.81,
+    "ca_xyz": [
+      -91.4,
+      10.677,
+      -43.971
+    ],
+    "min_dist_heme_oxo_a": 2.881,
+    "min_dist_fe_a": 8.534
+  },
+  "125": {
+    "res_seq": 125,
+    "res_name": "ARG",
+    "plddt": 97.44,
+    "ca_xyz": [
+      -92.596,
+      7.087,
+      -44.639
+    ],
+    "min_dist_heme_oxo_a": 8.083,
+    "min_dist_fe_a": 14.764
+  },
+  "126": {
+    "res_seq": 126,
+    "res_name": "PHE",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -94.079,
+      8.181,
+      -47.986
+    ],
+    "min_dist_heme_oxo_a": 10.495,
+    "min_dist_fe_a": 15.539
+  },
+  "127": {
+    "res_seq": 127,
+    "res_name": "SER",
+    "plddt": 97.38,
+    "ca_xyz": [
+      -90.874,
+      10.059,
+      -48.96
+    ],
+    "min_dist_heme_oxo_a": 7.221,
+    "min_dist_fe_a": 12.133
+  },
+  "128": {
+    "res_seq": 128,
+    "res_name": "LEU",
+    "plddt": 94.94,
+    "ca_xyz": [
+      -88.545,
+      7.136,
+      -48.039
+    ],
+    "min_dist_heme_oxo_a": 7.44,
+    "min_dist_fe_a": 10.688
+  },
+  "129": {
+    "res_seq": 129,
+    "res_name": "MET",
+    "plddt": 93.69,
+    "ca_xyz": [
+      -90.698,
+      4.676,
+      -50.055
+    ],
+    "min_dist_heme_oxo_a": 11.588,
+    "min_dist_fe_a": 15.177
+  },
+  "130": {
+    "res_seq": 130,
+    "res_name": "THR",
+    "plddt": 93.31,
+    "ca_xyz": [
+      -90.985,
+      7.052,
+      -53.069
+    ],
+    "min_dist_heme_oxo_a": 10.463,
+    "min_dist_fe_a": 15.73
+  },
+  "131": {
+    "res_seq": 131,
+    "res_name": "LEU",
+    "plddt": 91.31,
+    "ca_xyz": [
+      -87.214,
+      7.859,
+      -53.092
+    ],
+    "min_dist_heme_oxo_a": 5.34,
+    "min_dist_fe_a": 10.148
+  },
+  "132": {
+    "res_seq": 132,
+    "res_name": "ARG",
+    "plddt": 87.62,
+    "ca_xyz": [
+      -86.451,
+      4.076,
+      -52.939
+    ],
+    "min_dist_heme_oxo_a": 10.076,
+    "min_dist_fe_a": 14.761
+  },
+  "133": {
+    "res_seq": 133,
+    "res_name": "ASN",
+    "plddt": 85.06,
+    "ca_xyz": [
+      -88.928,
+      3.462,
+      -55.823
+    ],
+    "min_dist_heme_oxo_a": 12.571,
+    "min_dist_fe_a": 17.552
+  },
+  "134": {
+    "res_seq": 134,
+    "res_name": "PHE",
+    "plddt": 81.88,
+    "ca_xyz": [
+      -87.146,
+      6.098,
+      -58.01
+    ],
+    "min_dist_heme_oxo_a": 11.145,
+    "min_dist_fe_a": 17.202
+  },
+  "135": {
+    "res_seq": 135,
+    "res_name": "GLY",
+    "plddt": 69.69,
+    "ca_xyz": [
+      -83.953,
+      4.136,
+      -57.369
+    ],
+    "min_dist_heme_oxo_a": 11.419,
+    "min_dist_fe_a": 16.313
+  },
+  "136": {
+    "res_seq": 136,
+    "res_name": "MET",
+    "plddt": 67.62,
+    "ca_xyz": [
+      -82.279,
+      5.397,
+      -54.141
+    ],
+    "min_dist_heme_oxo_a": 5.032,
+    "min_dist_fe_a": 9.665
+  },
+  "137": {
+    "res_seq": 137,
+    "res_name": "GLY",
+    "plddt": 59.16,
+    "ca_xyz": [
+      -79.832,
+      2.441,
+      -53.662
+    ],
+    "min_dist_heme_oxo_a": 11.217,
+    "min_dist_fe_a": 14.901
+  },
+  "138": {
+    "res_seq": 138,
+    "res_name": "LYS",
+    "plddt": 68.0,
+    "ca_xyz": [
+      -80.545,
+      0.89,
+      -57.184
+    ],
+    "min_dist_heme_oxo_a": 13.819,
+    "min_dist_fe_a": 17.746
+  },
+  "139": {
+    "res_seq": 139,
+    "res_name": "ARG",
+    "plddt": 68.0,
+    "ca_xyz": [
+      -78.954,
+      1.077,
+      -60.712
+    ],
+    "min_dist_heme_oxo_a": 16.437,
+    "min_dist_fe_a": 20.855
+  },
+  "140": {
+    "res_seq": 140,
+    "res_name": "SER",
+    "plddt": 80.81,
+    "ca_xyz": [
+      -81.632,
+      3.514,
+      -62.052
+    ],
+    "min_dist_heme_oxo_a": 14.608,
+    "min_dist_fe_a": 19.914
+  },
+  "141": {
+    "res_seq": 141,
+    "res_name": "ILE",
+    "plddt": 87.31,
+    "ca_xyz": [
+      -80.44,
+      6.418,
+      -59.814
+    ],
+    "min_dist_heme_oxo_a": 9.788,
+    "min_dist_fe_a": 15.129
+  },
+  "142": {
+    "res_seq": 142,
+    "res_name": "GLU",
+    "plddt": 92.69,
+    "ca_xyz": [
+      -76.76,
+      5.517,
+      -60.367
+    ],
+    "min_dist_heme_oxo_a": 13.669,
+    "min_dist_fe_a": 18.255
+  },
+  "143": {
+    "res_seq": 143,
+    "res_name": "ASP",
+    "plddt": 92.38,
+    "ca_xyz": [
+      -77.319,
+      6.102,
+      -64.13
+    ],
+    "min_dist_heme_oxo_a": 15.705,
+    "min_dist_fe_a": 20.607
+  },
+  "144": {
+    "res_seq": 144,
+    "res_name": "ARG",
+    "plddt": 92.75,
+    "ca_xyz": [
+      -78.704,
+      9.637,
+      -63.342
+    ],
+    "min_dist_heme_oxo_a": 12.197,
+    "min_dist_fe_a": 18.483
+  },
+  "145": {
+    "res_seq": 145,
+    "res_name": "VAL",
+    "plddt": 96.38,
+    "ca_xyz": [
+      -75.806,
+      10.474,
+      -60.963
+    ],
+    "min_dist_heme_oxo_a": 9.966,
+    "min_dist_fe_a": 15.156
+  },
+  "146": {
+    "res_seq": 146,
+    "res_name": "GLN",
+    "plddt": 97.0,
+    "ca_xyz": [
+      -73.289,
+      9.206,
+      -63.587
+    ],
+    "min_dist_heme_oxo_a": 14.225,
+    "min_dist_fe_a": 19.524
+  },
+  "147": {
+    "res_seq": 147,
+    "res_name": "GLU",
+    "plddt": 96.12,
+    "ca_xyz": [
+      -75.01,
+      11.264,
+      -66.323
+    ],
+    "min_dist_heme_oxo_a": 16.168,
+    "min_dist_fe_a": 21.648
+  },
+  "148": {
+    "res_seq": 148,
+    "res_name": "GLU",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -74.845,
+      14.387,
+      -64.147
+    ],
+    "min_dist_heme_oxo_a": 12.527,
+    "min_dist_fe_a": 18.105
+  },
+  "149": {
+    "res_seq": 149,
+    "res_name": "ALA",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -71.201,
+      13.54,
+      -63.244
+    ],
+    "min_dist_heme_oxo_a": 14.491,
+    "min_dist_fe_a": 19.957
+  },
+  "150": {
+    "res_seq": 150,
+    "res_name": "ARG",
+    "plddt": 97.88,
+    "ca_xyz": [
+      -70.389,
+      13.557,
+      -67.034
+    ],
+    "min_dist_heme_oxo_a": 17.286,
+    "min_dist_fe_a": 22.699
+  },
+  "151": {
+    "res_seq": 151,
+    "res_name": "CYS",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -72.128,
+      16.946,
+      -67.405
+    ],
+    "min_dist_heme_oxo_a": 17.636,
+    "min_dist_fe_a": 23.156
+  },
+  "152": {
+    "res_seq": 152,
+    "res_name": "LEU",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -70.165,
+      18.213,
+      -64.35
+    ],
+    "min_dist_heme_oxo_a": 13.837,
+    "min_dist_fe_a": 18.831
+  },
+  "153": {
+    "res_seq": 153,
+    "res_name": "VAL",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -66.847,
+      17.059,
+      -65.945
+    ],
+    "min_dist_heme_oxo_a": 18.379,
+    "min_dist_fe_a": 23.5
+  },
+  "154": {
+    "res_seq": 154,
+    "res_name": "GLU",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -67.771,
+      18.903,
+      -69.189
+    ],
+    "min_dist_heme_oxo_a": 20.944,
+    "min_dist_fe_a": 26.136
+  },
+  "155": {
+    "res_seq": 155,
+    "res_name": "GLU",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -68.609,
+      22.136,
+      -67.289
+    ],
+    "min_dist_heme_oxo_a": 19.593,
+    "min_dist_fe_a": 24.58
+  },
+  "156": {
+    "res_seq": 156,
+    "res_name": "LEU",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -65.3,
+      21.844,
+      -65.374
+    ],
+    "min_dist_heme_oxo_a": 17.244,
+    "min_dist_fe_a": 22.782
+  },
+  "157": {
+    "res_seq": 157,
+    "res_name": "ARG",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -63.466,
+      21.334,
+      -68.745
+    ],
+    "min_dist_heme_oxo_a": 22.761,
+    "min_dist_fe_a": 27.943
+  },
+  "158": {
+    "res_seq": 158,
+    "res_name": "LYS",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -64.912,
+      24.711,
+      -69.965
+    ],
+    "min_dist_heme_oxo_a": 23.797,
+    "min_dist_fe_a": 28.951
+  },
+  "159": {
+    "res_seq": 159,
+    "res_name": "THR",
+    "plddt": 96.69,
+    "ca_xyz": [
+      -62.727,
+      26.418,
+      -67.275
+    ],
+    "min_dist_heme_oxo_a": 22.511,
+    "min_dist_fe_a": 27.593
+  },
+  "160": {
+    "res_seq": 160,
+    "res_name": "LYS",
+    "plddt": 96.81,
+    "ca_xyz": [
+      -59.742,
+      25.597,
+      -69.625
+    ],
+    "min_dist_heme_oxo_a": 26.692,
+    "min_dist_fe_a": 31.986
+  },
+  "161": {
+    "res_seq": 161,
+    "res_name": "ALA",
+    "plddt": 96.88,
+    "ca_xyz": [
+      -57.462,
+      25.038,
+      -66.576
+    ],
+    "min_dist_heme_oxo_a": 26.59,
+    "min_dist_fe_a": 32.41
+  },
+  "162": {
+    "res_seq": 162,
+    "res_name": "SER",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -58.072,
+      28.723,
+      -65.592
+    ],
+    "min_dist_heme_oxo_a": 24.786,
+    "min_dist_fe_a": 30.277
+  },
+  "163": {
+    "res_seq": 163,
+    "res_name": "PRO",
+    "plddt": 97.88,
+    "ca_xyz": [
+      -58.639,
+      29.732,
+      -61.924
+    ],
+    "min_dist_heme_oxo_a": 24.352,
+    "min_dist_fe_a": 29.601
+  },
+  "164": {
+    "res_seq": 164,
+    "res_name": "CYS",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -62.345,
+      29.304,
+      -61.017
+    ],
+    "min_dist_heme_oxo_a": 20.461,
+    "min_dist_fe_a": 25.7
+  },
+  "165": {
+    "res_seq": 165,
+    "res_name": "ASP",
+    "plddt": 95.81,
+    "ca_xyz": [
+      -64.695,
+      29.288,
+      -57.983
+    ],
+    "min_dist_heme_oxo_a": 17.434,
+    "min_dist_fe_a": 21.805
+  },
+  "166": {
+    "res_seq": 166,
+    "res_name": "PRO",
+    "plddt": 95.88,
+    "ca_xyz": [
+      -66.152,
+      25.714,
+      -57.857
+    ],
+    "min_dist_heme_oxo_a": 14.664,
+    "min_dist_fe_a": 19.319
+  },
+  "167": {
+    "res_seq": 167,
+    "res_name": "THR",
+    "plddt": 94.12,
+    "ca_xyz": [
+      -69.147,
+      26.767,
+      -55.635
+    ],
+    "min_dist_heme_oxo_a": 13.562,
+    "min_dist_fe_a": 17.31
+  },
+  "168": {
+    "res_seq": 168,
+    "res_name": "PHE",
+    "plddt": 92.75,
+    "ca_xyz": [
+      -71.782,
+      27.07,
+      -58.404
+    ],
+    "min_dist_heme_oxo_a": 14.453,
+    "min_dist_fe_a": 18.48
+  },
+  "169": {
+    "res_seq": 169,
+    "res_name": "ILE",
+    "plddt": 95.0,
+    "ca_xyz": [
+      -70.55,
+      24.237,
+      -60.693
+    ],
+    "min_dist_heme_oxo_a": 14.083,
+    "min_dist_fe_a": 18.664
+  },
+  "170": {
+    "res_seq": 170,
+    "res_name": "LEU",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -70.437,
+      21.747,
+      -57.738
+    ],
+    "min_dist_heme_oxo_a": 10.515,
+    "min_dist_fe_a": 14.791
+  },
+  "171": {
+    "res_seq": 171,
+    "res_name": "GLY",
+    "plddt": 96.06,
+    "ca_xyz": [
+      -73.933,
+      22.92,
+      -56.644
+    ],
+    "min_dist_heme_oxo_a": 9.986,
+    "min_dist_fe_a": 14.462
+  },
+  "172": {
+    "res_seq": 172,
+    "res_name": "CYS",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -75.592,
+      22.311,
+      -60.046
+    ],
+    "min_dist_heme_oxo_a": 11.375,
+    "min_dist_fe_a": 16.472
+  },
+  "173": {
+    "res_seq": 173,
+    "res_name": "ALA",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -74.81,
+      18.545,
+      -60.079
+    ],
+    "min_dist_heme_oxo_a": 9.588,
+    "min_dist_fe_a": 14.957
+  },
+  "174": {
+    "res_seq": 174,
+    "res_name": "PRO",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -76.57,
+      17.409,
+      -56.804
+    ],
+    "min_dist_heme_oxo_a": 6.255,
+    "min_dist_fe_a": 11.403
+  },
+  "175": {
+    "res_seq": 175,
+    "res_name": "CYS",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -79.368,
+      19.943,
+      -57.589
+    ],
+    "min_dist_heme_oxo_a": 8.151,
+    "min_dist_fe_a": 13.19
+  },
+  "176": {
+    "res_seq": 176,
+    "res_name": "ASN",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -80.011,
+      18.368,
+      -61.041
+    ],
+    "min_dist_heme_oxo_a": 10.345,
+    "min_dist_fe_a": 15.52
+  },
+  "177": {
+    "res_seq": 177,
+    "res_name": "VAL",
+    "plddt": 95.81,
+    "ca_xyz": [
+      -79.959,
+      14.85,
+      -59.486
+    ],
+    "min_dist_heme_oxo_a": 8.154,
+    "min_dist_fe_a": 13.605
+  },
+  "178": {
+    "res_seq": 178,
+    "res_name": "ILE",
+    "plddt": 95.38,
+    "ca_xyz": [
+      -82.603,
+      15.787,
+      -56.862
+    ],
+    "min_dist_heme_oxo_a": 4.037,
+    "min_dist_fe_a": 10.295
+  },
+  "179": {
+    "res_seq": 179,
+    "res_name": "CYS",
+    "plddt": 95.5,
+    "ca_xyz": [
+      -84.641,
+      17.832,
+      -59.444
+    ],
+    "min_dist_heme_oxo_a": 8.844,
+    "min_dist_fe_a": 14.482
+  },
+  "180": {
+    "res_seq": 180,
+    "res_name": "SER",
+    "plddt": 93.81,
+    "ca_xyz": [
+      -84.785,
+      14.683,
+      -61.659
+    ],
+    "min_dist_heme_oxo_a": 10.808,
+    "min_dist_fe_a": 16.805
+  },
+  "181": {
+    "res_seq": 181,
+    "res_name": "ILE",
+    "plddt": 93.38,
+    "ca_xyz": [
+      -86.277,
+      12.771,
+      -58.656
+    ],
+    "min_dist_heme_oxo_a": 6.803,
+    "min_dist_fe_a": 12.97
+  },
+  "182": {
+    "res_seq": 182,
+    "res_name": "ILE",
+    "plddt": 95.19,
+    "ca_xyz": [
+      -88.73,
+      15.5,
+      -57.533
+    ],
+    "min_dist_heme_oxo_a": 7.205,
+    "min_dist_fe_a": 12.686
+  },
+  "183": {
+    "res_seq": 183,
+    "res_name": "PHE",
+    "plddt": 94.31,
+    "ca_xyz": [
+      -90.157,
+      16.721,
+      -60.898
+    ],
+    "min_dist_heme_oxo_a": 11.856,
+    "min_dist_fe_a": 17.143
+  },
+  "184": {
+    "res_seq": 184,
+    "res_name": "GLN",
+    "plddt": 91.5,
+    "ca_xyz": [
+      -88.307,
+      14.826,
+      -63.739
+    ],
+    "min_dist_heme_oxo_a": 13.743,
+    "min_dist_fe_a": 20.01
+  },
+  "185": {
+    "res_seq": 185,
+    "res_name": "LYS",
+    "plddt": 92.31,
+    "ca_xyz": [
+      -86.369,
+      17.974,
+      -64.927
+    ],
+    "min_dist_heme_oxo_a": 13.705,
+    "min_dist_fe_a": 19.429
+  },
+  "186": {
+    "res_seq": 186,
+    "res_name": "ARG",
+    "plddt": 94.31,
+    "ca_xyz": [
+      -82.66,
+      18.66,
+      -65.459
+    ],
+    "min_dist_heme_oxo_a": 15.763,
+    "min_dist_fe_a": 21.162
+  },
+  "187": {
+    "res_seq": 187,
+    "res_name": "PHE",
+    "plddt": 95.56,
+    "ca_xyz": [
+      -81.466,
+      22.255,
+      -65.982
+    ],
+    "min_dist_heme_oxo_a": 14.928,
+    "min_dist_fe_a": 19.789
+  },
+  "188": {
+    "res_seq": 188,
+    "res_name": "ASP",
+    "plddt": 95.5,
+    "ca_xyz": [
+      -78.68,
+      23.576,
+      -68.214
+    ],
+    "min_dist_heme_oxo_a": 19.041,
+    "min_dist_fe_a": 23.814
+  },
+  "189": {
+    "res_seq": 189,
+    "res_name": "TYR",
+    "plddt": 94.88,
+    "ca_xyz": [
+      -75.83,
+      25.132,
+      -66.14
+    ],
+    "min_dist_heme_oxo_a": 14.63,
+    "min_dist_fe_a": 19.829
+  },
+  "190": {
+    "res_seq": 190,
+    "res_name": "LYS",
+    "plddt": 93.62,
+    "ca_xyz": [
+      -76.549,
+      28.489,
+      -67.933
+    ],
+    "min_dist_heme_oxo_a": 21.073,
+    "min_dist_fe_a": 25.75
+  },
+  "191": {
+    "res_seq": 191,
+    "res_name": "ASP",
+    "plddt": 95.31,
+    "ca_xyz": [
+      -80.325,
+      28.436,
+      -67.252
+    ],
+    "min_dist_heme_oxo_a": 20.403,
+    "min_dist_fe_a": 24.521
+  },
+  "192": {
+    "res_seq": 192,
+    "res_name": "GLN",
+    "plddt": 94.62,
+    "ca_xyz": [
+      -81.148,
+      31.743,
+      -65.507
+    ],
+    "min_dist_heme_oxo_a": 21.412,
+    "min_dist_fe_a": 24.836
+  },
+  "193": {
+    "res_seq": 193,
+    "res_name": "GLN",
+    "plddt": 91.88,
+    "ca_xyz": [
+      -83.93,
+      30.321,
+      -63.274
+    ],
+    "min_dist_heme_oxo_a": 18.334,
+    "min_dist_fe_a": 21.914
+  },
+  "194": {
+    "res_seq": 194,
+    "res_name": "PHE",
+    "plddt": 94.12,
+    "ca_xyz": [
+      -81.569,
+      27.518,
+      -62.182
+    ],
+    "min_dist_heme_oxo_a": 13.573,
+    "min_dist_fe_a": 18.037
+  },
+  "195": {
+    "res_seq": 195,
+    "res_name": "LEU",
+    "plddt": 93.31,
+    "ca_xyz": [
+      -78.683,
+      29.972,
+      -61.52
+    ],
+    "min_dist_heme_oxo_a": 18.055,
+    "min_dist_fe_a": 21.137
+  },
+  "196": {
+    "res_seq": 196,
+    "res_name": "ASN",
+    "plddt": 95.38,
+    "ca_xyz": [
+      -81.043,
+      32.159,
+      -59.411
+    ],
+    "min_dist_heme_oxo_a": 17.928,
+    "min_dist_fe_a": 20.407
+  },
+  "197": {
+    "res_seq": 197,
+    "res_name": "LEU",
+    "plddt": 95.75,
+    "ca_xyz": [
+      -82.186,
+      29.017,
+      -57.474
+    ],
+    "min_dist_heme_oxo_a": 13.14,
+    "min_dist_fe_a": 16.717
+  },
+  "198": {
+    "res_seq": 198,
+    "res_name": "MET",
+    "plddt": 95.88,
+    "ca_xyz": [
+      -78.52,
+      28.017,
+      -56.845
+    ],
+    "min_dist_heme_oxo_a": 11.714,
+    "min_dist_fe_a": 15.279
+  },
+  "199": {
+    "res_seq": 199,
+    "res_name": "GLU",
+    "plddt": 95.62,
+    "ca_xyz": [
+      -77.619,
+      31.572,
+      -55.671
+    ],
+    "min_dist_heme_oxo_a": 16.445,
+    "min_dist_fe_a": 18.488
+  },
+  "200": {
+    "res_seq": 200,
+    "res_name": "LYS",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -80.519,
+      31.521,
+      -53.13
+    ],
+    "min_dist_heme_oxo_a": 14.909,
+    "min_dist_fe_a": 16.349
+  },
+  "201": {
+    "res_seq": 201,
+    "res_name": "LEU",
+    "plddt": 96.19,
+    "ca_xyz": [
+      -79.641,
+      28.007,
+      -51.888
+    ],
+    "min_dist_heme_oxo_a": 10.587,
+    "min_dist_fe_a": 12.686
+  },
+  "202": {
+    "res_seq": 202,
+    "res_name": "ASN",
+    "plddt": 94.38,
+    "ca_xyz": [
+      -75.919,
+      28.931,
+      -51.378
+    ],
+    "min_dist_heme_oxo_a": 12.792,
+    "min_dist_fe_a": 15.124
+  },
+  "203": {
+    "res_seq": 203,
+    "res_name": "GLU",
+    "plddt": 95.25,
+    "ca_xyz": [
+      -77.034,
+      32.145,
+      -49.643
+    ],
+    "min_dist_heme_oxo_a": 15.111,
+    "min_dist_fe_a": 16.649
+  },
+  "204": {
+    "res_seq": 204,
+    "res_name": "ASN",
+    "plddt": 96.12,
+    "ca_xyz": [
+      -79.514,
+      30.253,
+      -47.395
+    ],
+    "min_dist_heme_oxo_a": 12.538,
+    "min_dist_fe_a": 14.127
+  },
+  "205": {
+    "res_seq": 205,
+    "res_name": "ILE",
+    "plddt": 95.12,
+    "ca_xyz": [
+      -76.835,
+      27.827,
+      -46.019
+    ],
+    "min_dist_heme_oxo_a": 8.509,
+    "min_dist_fe_a": 10.015
+  },
+  "206": {
+    "res_seq": 206,
+    "res_name": "ARG",
+    "plddt": 94.81,
+    "ca_xyz": [
+      -74.623,
+      30.876,
+      -45.205
+    ],
+    "min_dist_heme_oxo_a": 13.433,
+    "min_dist_fe_a": 14.961
+  },
+  "207": {
+    "res_seq": 207,
+    "res_name": "ILE",
+    "plddt": 95.62,
+    "ca_xyz": [
+      -77.503,
+      32.837,
+      -43.594
+    ],
+    "min_dist_heme_oxo_a": 15.162,
+    "min_dist_fe_a": 16.774
+  },
+  "208": {
+    "res_seq": 208,
+    "res_name": "VAL",
+    "plddt": 94.25,
+    "ca_xyz": [
+      -78.804,
+      29.912,
+      -41.418
+    ],
+    "min_dist_heme_oxo_a": 10.804,
+    "min_dist_fe_a": 12.415
+  },
+  "209": {
+    "res_seq": 209,
+    "res_name": "SER",
+    "plddt": 93.44,
+    "ca_xyz": [
+      -75.212,
+      29.324,
+      -40.215
+    ],
+    "min_dist_heme_oxo_a": 11.79,
+    "min_dist_fe_a": 13.254
+  },
+  "210": {
+    "res_seq": 210,
+    "res_name": "THR",
+    "plddt": 93.5,
+    "ca_xyz": [
+      -74.714,
+      32.934,
+      -38.974
+    ],
+    "min_dist_heme_oxo_a": 16.05,
+    "min_dist_fe_a": 17.567
+  },
+  "211": {
+    "res_seq": 211,
+    "res_name": "PRO",
+    "plddt": 90.38,
+    "ca_xyz": [
+      -74.685,
+      33.82,
+      -35.223
+    ],
+    "min_dist_heme_oxo_a": 18.504,
+    "min_dist_fe_a": 20.527
+  },
+  "212": {
+    "res_seq": 212,
+    "res_name": "TRP",
+    "plddt": 92.25,
+    "ca_xyz": [
+      -77.611,
+      36.204,
+      -36.001
+    ],
+    "min_dist_heme_oxo_a": 19.799,
+    "min_dist_fe_a": 21.654
+  },
+  "213": {
+    "res_seq": 213,
+    "res_name": "ILE",
+    "plddt": 92.19,
+    "ca_xyz": [
+      -79.897,
+      33.246,
+      -36.905
+    ],
+    "min_dist_heme_oxo_a": 15.455,
+    "min_dist_fe_a": 17.125
+  },
+  "214": {
+    "res_seq": 214,
+    "res_name": "GLN",
+    "plddt": 87.81,
+    "ca_xyz": [
+      -78.938,
+      31.569,
+      -33.586
+    ],
+    "min_dist_heme_oxo_a": 13.684,
+    "min_dist_fe_a": 16.149
+  },
+  "215": {
+    "res_seq": 215,
+    "res_name": "ILE",
+    "plddt": 89.06,
+    "ca_xyz": [
+      -80.033,
+      34.805,
+      -31.793
+    ],
+    "min_dist_heme_oxo_a": 19.098,
+    "min_dist_fe_a": 21.995
+  },
+  "216": {
+    "res_seq": 216,
+    "res_name": "CYS",
+    "plddt": 91.44,
+    "ca_xyz": [
+      -83.338,
+      34.835,
+      -33.783
+    ],
+    "min_dist_heme_oxo_a": 18.586,
+    "min_dist_fe_a": 21.956
+  },
+  "217": {
+    "res_seq": 217,
+    "res_name": "ASN",
+    "plddt": 89.94,
+    "ca_xyz": [
+      -84.033,
+      31.186,
+      -32.793
+    ],
+    "min_dist_heme_oxo_a": 13.905,
+    "min_dist_fe_a": 16.903
+  },
+  "218": {
+    "res_seq": 218,
+    "res_name": "ASN",
+    "plddt": 86.44,
+    "ca_xyz": [
+      -83.188,
+      31.855,
+      -29.087
+    ],
+    "min_dist_heme_oxo_a": 16.418,
+    "min_dist_fe_a": 21.321
+  },
+  "219": {
+    "res_seq": 219,
+    "res_name": "PHE",
+    "plddt": 88.81,
+    "ca_xyz": [
+      -85.323,
+      35.071,
+      -28.966
+    ],
+    "min_dist_heme_oxo_a": 20.153,
+    "min_dist_fe_a": 24.609
+  },
+  "220": {
+    "res_seq": 220,
+    "res_name": "PRO",
+    "plddt": 87.56,
+    "ca_xyz": [
+      -88.272,
+      34.509,
+      -31.4
+    ],
+    "min_dist_heme_oxo_a": 19.373,
+    "min_dist_fe_a": 24.211
+  },
+  "221": {
+    "res_seq": 221,
+    "res_name": "THR",
+    "plddt": 86.94,
+    "ca_xyz": [
+      -89.803,
+      37.961,
+      -30.615
+    ],
+    "min_dist_heme_oxo_a": 23.153,
+    "min_dist_fe_a": 27.285
+  },
+  "222": {
+    "res_seq": 222,
+    "res_name": "ILE",
+    "plddt": 87.62,
+    "ca_xyz": [
+      -86.79,
+      39.553,
+      -32.448
+    ],
+    "min_dist_heme_oxo_a": 24.398,
+    "min_dist_fe_a": 27.388
+  },
+  "223": {
+    "res_seq": 223,
+    "res_name": "ILE",
+    "plddt": 89.38,
+    "ca_xyz": [
+      -87.963,
+      37.953,
+      -35.772
+    ],
+    "min_dist_heme_oxo_a": 19.384,
+    "min_dist_fe_a": 22.387
+  },
+  "224": {
+    "res_seq": 224,
+    "res_name": "ASP",
+    "plddt": 88.06,
+    "ca_xyz": [
+      -91.033,
+      40.281,
+      -35.955
+    ],
+    "min_dist_heme_oxo_a": 24.626,
+    "min_dist_fe_a": 27.711
+  },
+  "225": {
+    "res_seq": 225,
+    "res_name": "TYR",
+    "plddt": 89.12,
+    "ca_xyz": [
+      -89.4,
+      43.601,
+      -34.927
+    ],
+    "min_dist_heme_oxo_a": 27.751,
+    "min_dist_fe_a": 30.173
+  },
+  "226": {
+    "res_seq": 226,
+    "res_name": "PHE",
+    "plddt": 90.31,
+    "ca_xyz": [
+      -85.767,
+      43.588,
+      -36.164
+    ],
+    "min_dist_heme_oxo_a": 26.64,
+    "min_dist_fe_a": 28.212
+  },
+  "227": {
+    "res_seq": 227,
+    "res_name": "PRO",
+    "plddt": 90.75,
+    "ca_xyz": [
+      -84.5,
+      43.892,
+      -39.768
+    ],
+    "min_dist_heme_oxo_a": 26.6,
+    "min_dist_fe_a": 28.21
+  },
+  "228": {
+    "res_seq": 228,
+    "res_name": "GLY",
+    "plddt": 93.06,
+    "ca_xyz": [
+      -81.881,
+      41.271,
+      -40.764
+    ],
+    "min_dist_heme_oxo_a": 23.338,
+    "min_dist_fe_a": 24.957
+  },
+  "229": {
+    "res_seq": 229,
+    "res_name": "THR",
+    "plddt": 94.5,
+    "ca_xyz": [
+      -80.75,
+      38.317,
+      -42.922
+    ],
+    "min_dist_heme_oxo_a": 19.698,
+    "min_dist_fe_a": 21.319
+  },
+  "230": {
+    "res_seq": 230,
+    "res_name": "HIS",
+    "plddt": 94.44,
+    "ca_xyz": [
+      -83.599,
+      36.113,
+      -41.519
+    ],
+    "min_dist_heme_oxo_a": 19.497,
+    "min_dist_fe_a": 21.068
+  },
+  "231": {
+    "res_seq": 231,
+    "res_name": "ASN",
+    "plddt": 95.06,
+    "ca_xyz": [
+      -86.013,
+      38.209,
+      -43.691
+    ],
+    "min_dist_heme_oxo_a": 21.481,
+    "min_dist_fe_a": 23.071
+  },
+  "232": {
+    "res_seq": 232,
+    "res_name": "LYS",
+    "plddt": 96.0,
+    "ca_xyz": [
+      -83.829,
+      37.428,
+      -46.757
+    ],
+    "min_dist_heme_oxo_a": 19.318,
+    "min_dist_fe_a": 20.862
+  },
+  "233": {
+    "res_seq": 233,
+    "res_name": "LEU",
+    "plddt": 96.19,
+    "ca_xyz": [
+      -83.946,
+      33.704,
+      -45.8
+    ],
+    "min_dist_heme_oxo_a": 14.107,
+    "min_dist_fe_a": 15.694
+  },
+  "234": {
+    "res_seq": 234,
+    "res_name": "LEU",
+    "plddt": 95.81,
+    "ca_xyz": [
+      -87.796,
+      33.813,
+      -45.548
+    ],
+    "min_dist_heme_oxo_a": 17.724,
+    "min_dist_fe_a": 19.808
+  },
+  "235": {
+    "res_seq": 235,
+    "res_name": "LYS",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -87.976,
+      35.544,
+      -49.004
+    ],
+    "min_dist_heme_oxo_a": 19.716,
+    "min_dist_fe_a": 21.254
+  },
+  "236": {
+    "res_seq": 236,
+    "res_name": "ASN",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -85.624,
+      32.933,
+      -50.55
+    ],
+    "min_dist_heme_oxo_a": 16.437,
+    "min_dist_fe_a": 18.298
+  },
+  "237": {
+    "res_seq": 237,
+    "res_name": "LEU",
+    "plddt": 96.44,
+    "ca_xyz": [
+      -87.732,
+      30.091,
+      -49.004
+    ],
+    "min_dist_heme_oxo_a": 12.82,
+    "min_dist_fe_a": 14.451
+  },
+  "238": {
+    "res_seq": 238,
+    "res_name": "ALA",
+    "plddt": 96.81,
+    "ca_xyz": [
+      -90.983,
+      31.685,
+      -50.336
+    ],
+    "min_dist_heme_oxo_a": 17.17,
+    "min_dist_fe_a": 19.563
+  },
+  "239": {
+    "res_seq": 239,
+    "res_name": "PHE",
+    "plddt": 97.0,
+    "ca_xyz": [
+      -89.353,
+      31.928,
+      -53.819
+    ],
+    "min_dist_heme_oxo_a": 17.482,
+    "min_dist_fe_a": 20.273
+  },
+  "240": {
+    "res_seq": 240,
+    "res_name": "MET",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -88.612,
+      28.149,
+      -53.761
+    ],
+    "min_dist_heme_oxo_a": 12.199,
+    "min_dist_fe_a": 14.395
+  },
+  "241": {
+    "res_seq": 241,
+    "res_name": "GLU",
+    "plddt": 96.88,
+    "ca_xyz": [
+      -92.187,
+      27.418,
+      -52.552
+    ],
+    "min_dist_heme_oxo_a": 14.751,
+    "min_dist_fe_a": 18.305
+  },
+  "242": {
+    "res_seq": 242,
+    "res_name": "SER",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -93.59,
+      29.491,
+      -55.478
+    ],
+    "min_dist_heme_oxo_a": 17.977,
+    "min_dist_fe_a": 21.288
+  },
+  "243": {
+    "res_seq": 243,
+    "res_name": "ASP",
+    "plddt": 96.0,
+    "ca_xyz": [
+      -91.294,
+      27.829,
+      -58.087
+    ],
+    "min_dist_heme_oxo_a": 15.588,
+    "min_dist_fe_a": 19.773
+  },
+  "244": {
+    "res_seq": 244,
+    "res_name": "ILE",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -92.245,
+      24.339,
+      -56.772
+    ],
+    "min_dist_heme_oxo_a": 12.0,
+    "min_dist_fe_a": 15.855
+  },
+  "245": {
+    "res_seq": 245,
+    "res_name": "LEU",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -95.969,
+      25.286,
+      -56.679
+    ],
+    "min_dist_heme_oxo_a": 17.464,
+    "min_dist_fe_a": 21.427
+  },
+  "246": {
+    "res_seq": 246,
+    "res_name": "GLU",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -95.77,
+      26.179,
+      -60.422
+    ],
+    "min_dist_heme_oxo_a": 19.734,
+    "min_dist_fe_a": 23.974
+  },
+  "247": {
+    "res_seq": 247,
+    "res_name": "LYS",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -94.26,
+      22.703,
+      -61.126
+    ],
+    "min_dist_heme_oxo_a": 15.564,
+    "min_dist_fe_a": 20.597
+  },
+  "248": {
+    "res_seq": 248,
+    "res_name": "VAL",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -97.008,
+      21.085,
+      -58.954
+    ],
+    "min_dist_heme_oxo_a": 16.481,
+    "min_dist_fe_a": 21.154
+  },
+  "249": {
+    "res_seq": 249,
+    "res_name": "LYS",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -99.68,
+      22.808,
+      -61.154
+    ],
+    "min_dist_heme_oxo_a": 20.653,
+    "min_dist_fe_a": 25.558
+  },
+  "250": {
+    "res_seq": 250,
+    "res_name": "GLU",
+    "plddt": 96.69,
+    "ca_xyz": [
+      -97.981,
+      21.548,
+      -64.377
+    ],
+    "min_dist_heme_oxo_a": 20.265,
+    "min_dist_fe_a": 25.738
+  },
+  "251": {
+    "res_seq": 251,
+    "res_name": "HIS",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -98.125,
+      18.016,
+      -62.861
+    ],
+    "min_dist_heme_oxo_a": 16.663,
+    "min_dist_fe_a": 22.668
+  },
+  "252": {
+    "res_seq": 252,
+    "res_name": "GLN",
+    "plddt": 96.38,
+    "ca_xyz": [
+      -101.835,
+      18.365,
+      -61.861
+    ],
+    "min_dist_heme_oxo_a": 21.809,
+    "min_dist_fe_a": 27.241
+  },
+  "253": {
+    "res_seq": 253,
+    "res_name": "GLU",
+    "plddt": 95.19,
+    "ca_xyz": [
+      -102.621,
+      19.171,
+      -65.56
+    ],
+    "min_dist_heme_oxo_a": 24.505,
+    "min_dist_fe_a": 30.015
+  },
+  "254": {
+    "res_seq": 254,
+    "res_name": "SER",
+    "plddt": 93.88,
+    "ca_xyz": [
+      -100.447,
+      16.347,
+      -67.068
+    ],
+    "min_dist_heme_oxo_a": 22.716,
+    "min_dist_fe_a": 28.707
+  },
+  "255": {
+    "res_seq": 255,
+    "res_name": "MET",
+    "plddt": 90.38,
+    "ca_xyz": [
+      -100.591,
+      13.547,
+      -64.416
+    ],
+    "min_dist_heme_oxo_a": 21.421,
+    "min_dist_fe_a": 26.98
+  },
+  "256": {
+    "res_seq": 256,
+    "res_name": "ASP",
+    "plddt": 90.62,
+    "ca_xyz": [
+      -101.162,
+      9.915,
+      -65.463
+    ],
+    "min_dist_heme_oxo_a": 22.732,
+    "min_dist_fe_a": 28.744
+  },
+  "257": {
+    "res_seq": 257,
+    "res_name": "ILE",
+    "plddt": 90.19,
+    "ca_xyz": [
+      -102.343,
+      7.901,
+      -62.396
+    ],
+    "min_dist_heme_oxo_a": 23.301,
+    "min_dist_fe_a": 29.021
+  },
+  "258": {
+    "res_seq": 258,
+    "res_name": "ASN",
+    "plddt": 91.06,
+    "ca_xyz": [
+      -100.984,
+      4.681,
+      -64.023
+    ],
+    "min_dist_heme_oxo_a": 23.883,
+    "min_dist_fe_a": 29.854
+  },
+  "259": {
+    "res_seq": 259,
+    "res_name": "ASN",
+    "plddt": 90.81,
+    "ca_xyz": [
+      -97.515,
+      6.108,
+      -64.862
+    ],
+    "min_dist_heme_oxo_a": 21.009,
+    "min_dist_fe_a": 27.254
+  },
+  "260": {
+    "res_seq": 260,
+    "res_name": "PRO",
+    "plddt": 91.75,
+    "ca_xyz": [
+      -96.124,
+      8.307,
+      -62.005
+    ],
+    "min_dist_heme_oxo_a": 17.83,
+    "min_dist_fe_a": 24.051
+  },
+  "261": {
+    "res_seq": 261,
+    "res_name": "ARG",
+    "plddt": 91.25,
+    "ca_xyz": [
+      -93.039,
+      10.122,
+      -63.401
+    ],
+    "min_dist_heme_oxo_a": 15.339,
+    "min_dist_fe_a": 21.748
+  },
+  "262": {
+    "res_seq": 262,
+    "res_name": "ASP",
+    "plddt": 93.69,
+    "ca_xyz": [
+      -91.523,
+      11.488,
+      -60.159
+    ],
+    "min_dist_heme_oxo_a": 13.175,
+    "min_dist_fe_a": 19.345
+  },
+  "263": {
+    "res_seq": 263,
+    "res_name": "PHE",
+    "plddt": 95.88,
+    "ca_xyz": [
+      -92.069,
+      12.411,
+      -56.477
+    ],
+    "min_dist_heme_oxo_a": 8.972,
+    "min_dist_fe_a": 13.996
+  },
+  "264": {
+    "res_seq": 264,
+    "res_name": "ILE",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -94.72,
+      15.102,
+      -57.271
+    ],
+    "min_dist_heme_oxo_a": 13.029,
+    "min_dist_fe_a": 18.814
+  },
+  "265": {
+    "res_seq": 265,
+    "res_name": "ASP",
+    "plddt": 96.31,
+    "ca_xyz": [
+      -96.839,
+      12.659,
+      -59.346
+    ],
+    "min_dist_heme_oxo_a": 15.817,
+    "min_dist_fe_a": 21.628
+  },
+  "266": {
+    "res_seq": 266,
+    "res_name": "CYS",
+    "plddt": 96.75,
+    "ca_xyz": [
+      -96.532,
+      9.993,
+      -56.595
+    ],
+    "min_dist_heme_oxo_a": 14.777,
+    "min_dist_fe_a": 20.304
+  },
+  "267": {
+    "res_seq": 267,
+    "res_name": "PHE",
+    "plddt": 97.88,
+    "ca_xyz": [
+      -97.693,
+      12.52,
+      -53.942
+    ],
+    "min_dist_heme_oxo_a": 12.168,
+    "min_dist_fe_a": 17.696
+  },
+  "268": {
+    "res_seq": 268,
+    "res_name": "LEU",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -100.598,
+      13.847,
+      -56.101
+    ],
+    "min_dist_heme_oxo_a": 17.531,
+    "min_dist_fe_a": 22.649
+  },
+  "269": {
+    "res_seq": 269,
+    "res_name": "ILE",
+    "plddt": 96.56,
+    "ca_xyz": [
+      -101.74,
+      10.21,
+      -56.736
+    ],
+    "min_dist_heme_oxo_a": 19.787,
+    "min_dist_fe_a": 24.935
+  },
+  "270": {
+    "res_seq": 270,
+    "res_name": "LYS",
+    "plddt": 96.69,
+    "ca_xyz": [
+      -101.524,
+      9.569,
+      -52.951
+    ],
+    "min_dist_heme_oxo_a": 17.259,
+    "min_dist_fe_a": 22.597
+  },
+  "271": {
+    "res_seq": 271,
+    "res_name": "MET",
+    "plddt": 96.56,
+    "ca_xyz": [
+      -103.592,
+      12.752,
+      -52.323
+    ],
+    "min_dist_heme_oxo_a": 19.293,
+    "min_dist_fe_a": 24.713
+  },
+  "272": {
+    "res_seq": 272,
+    "res_name": "GLU",
+    "plddt": 94.75,
+    "ca_xyz": [
+      -106.355,
+      11.629,
+      -54.792
+    ],
+    "min_dist_heme_oxo_a": 22.08,
+    "min_dist_fe_a": 27.496
+  },
+  "273": {
+    "res_seq": 273,
+    "res_name": "LYS",
+    "plddt": 95.38,
+    "ca_xyz": [
+      -106.439,
+      8.168,
+      -53.052
+    ],
+    "min_dist_heme_oxo_a": 22.82,
+    "min_dist_fe_a": 27.717
+  },
+  "274": {
+    "res_seq": 274,
+    "res_name": "GLU",
+    "plddt": 94.75,
+    "ca_xyz": [
+      -106.938,
+      10.001,
+      -49.691
+    ],
+    "min_dist_heme_oxo_a": 18.149,
+    "min_dist_fe_a": 24.827
+  },
+  "275": {
+    "res_seq": 275,
+    "res_name": "LYS",
+    "plddt": 91.31,
+    "ca_xyz": [
+      -109.531,
+      12.598,
+      -50.929
+    ],
+    "min_dist_heme_oxo_a": 24.032,
+    "min_dist_fe_a": 30.014
+  },
+  "276": {
+    "res_seq": 276,
+    "res_name": "GLN",
+    "plddt": 92.44,
+    "ca_xyz": [
+      -112.267,
+      11.155,
+      -48.636
+    ],
+    "min_dist_heme_oxo_a": 25.845,
+    "min_dist_fe_a": 32.33
+  },
+  "277": {
+    "res_seq": 277,
+    "res_name": "ASN",
+    "plddt": 93.62,
+    "ca_xyz": [
+      -109.908,
+      11.256,
+      -45.575
+    ],
+    "min_dist_heme_oxo_a": 20.373,
+    "min_dist_fe_a": 27.774
+  },
+  "278": {
+    "res_seq": 278,
+    "res_name": "GLN",
+    "plddt": 89.25,
+    "ca_xyz": [
+      -110.397,
+      14.681,
+      -43.879
+    ],
+    "min_dist_heme_oxo_a": 22.177,
+    "min_dist_fe_a": 29.395
+  },
+  "279": {
+    "res_seq": 279,
+    "res_name": "GLN",
+    "plddt": 92.62,
+    "ca_xyz": [
+      -107.432,
+      13.795,
+      -41.556
+    ],
+    "min_dist_heme_oxo_a": 18.33,
+    "min_dist_fe_a": 26.013
+  },
+  "280": {
+    "res_seq": 280,
+    "res_name": "SER",
+    "plddt": 95.94,
+    "ca_xyz": [
+      -105.062,
+      13.179,
+      -44.528
+    ],
+    "min_dist_heme_oxo_a": 17.577,
+    "min_dist_fe_a": 24.591
+  },
+  "281": {
+    "res_seq": 281,
+    "res_name": "GLU",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -101.624,
+      14.8,
+      -44.214
+    ],
+    "min_dist_heme_oxo_a": 13.956,
+    "min_dist_fe_a": 20.779
+  },
+  "282": {
+    "res_seq": 282,
+    "res_name": "PHE",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -101.34,
+      14.656,
+      -48.068
+    ],
+    "min_dist_heme_oxo_a": 14.188,
+    "min_dist_fe_a": 19.959
+  },
+  "283": {
+    "res_seq": 283,
+    "res_name": "THR",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -102.107,
+      18.3,
+      -49.039
+    ],
+    "min_dist_heme_oxo_a": 15.852,
+    "min_dist_fe_a": 21.337
+  },
+  "284": {
+    "res_seq": 284,
+    "res_name": "ILE",
+    "plddt": 97.88,
+    "ca_xyz": [
+      -100.688,
+      20.722,
+      -51.669
+    ],
+    "min_dist_heme_oxo_a": 15.795,
+    "min_dist_fe_a": 20.943
+  },
+  "285": {
+    "res_seq": 285,
+    "res_name": "GLU",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -99.034,
+      22.785,
+      -48.876
+    ],
+    "min_dist_heme_oxo_a": 13.826,
+    "min_dist_fe_a": 18.896
+  },
+  "286": {
+    "res_seq": 286,
+    "res_name": "ASN",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -97.363,
+      19.646,
+      -47.488
+    ],
+    "min_dist_heme_oxo_a": 11.182,
+    "min_dist_fe_a": 16.579
+  },
+  "287": {
+    "res_seq": 287,
+    "res_name": "LEU",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -96.244,
+      18.579,
+      -51.012
+    ],
+    "min_dist_heme_oxo_a": 11.436,
+    "min_dist_fe_a": 16.456
+  },
+  "288": {
+    "res_seq": 288,
+    "res_name": "VAL",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -94.681,
+      22.029,
+      -51.736
+    ],
+    "min_dist_heme_oxo_a": 11.426,
+    "min_dist_fe_a": 15.856
+  },
+  "289": {
+    "res_seq": 289,
+    "res_name": "ILE",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -92.813,
+      22.144,
+      -48.376
+    ],
+    "min_dist_heme_oxo_a": 8.4,
+    "min_dist_fe_a": 13.001
+  },
+  "290": {
+    "res_seq": 290,
+    "res_name": "THR",
+    "plddt": 98.5,
+    "ca_xyz": [
+      -91.729,
+      18.449,
+      -48.678
+    ],
+    "min_dist_heme_oxo_a": 6.773,
+    "min_dist_fe_a": 11.609
+  },
+  "291": {
+    "res_seq": 291,
+    "res_name": "ALA",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -90.379,
+      19.075,
+      -52.21
+    ],
+    "min_dist_heme_oxo_a": 8.175,
+    "min_dist_fe_a": 12.292
+  },
+  "292": {
+    "res_seq": 292,
+    "res_name": "ALA",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -88.578,
+      22.229,
+      -50.903
+    ],
+    "min_dist_heme_oxo_a": 7.963,
+    "min_dist_fe_a": 10.796
+  },
+  "293": {
+    "res_seq": 293,
+    "res_name": "ASP",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -87.125,
+      20.172,
+      -47.973
+    ],
+    "min_dist_heme_oxo_a": 4.847,
+    "min_dist_fe_a": 7.601
+  },
+  "294": {
+    "res_seq": 294,
+    "res_name": "LEU",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -85.822,
+      17.509,
+      -50.437
+    ],
+    "min_dist_heme_oxo_a": 3.528,
+    "min_dist_fe_a": 8.137
+  },
+  "295": {
+    "res_seq": 295,
+    "res_name": "LEU",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -84.451,
+      20.025,
+      -52.999
+    ],
+    "min_dist_heme_oxo_a": 5.73,
+    "min_dist_fe_a": 9.785
+  },
+  "296": {
+    "res_seq": 296,
+    "res_name": "GLY",
+    "plddt": 97.0,
+    "ca_xyz": [
+      -82.694,
+      22.263,
+      -50.423
+    ],
+    "min_dist_heme_oxo_a": 6.06,
+    "min_dist_fe_a": 7.996
+  },
+  "297": {
+    "res_seq": 297,
+    "res_name": "ALA",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -81.255,
+      19.427,
+      -48.279
+    ],
+    "min_dist_heme_oxo_a": 3.188,
+    "min_dist_fe_a": 4.786
+  },
+  "298": {
+    "res_seq": 298,
+    "res_name": "GLY",
+    "plddt": 95.81,
+    "ca_xyz": [
+      -80.136,
+      17.257,
+      -51.265
+    ],
+    "min_dist_heme_oxo_a": 2.752,
+    "min_dist_fe_a": 6.257
+  },
+  "299": {
+    "res_seq": 299,
+    "res_name": "THR",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -78.386,
+      20.212,
+      -52.976
+    ],
+    "min_dist_heme_oxo_a": 4.666,
+    "min_dist_fe_a": 8.415
+  },
+  "300": {
+    "res_seq": 300,
+    "res_name": "GLU",
+    "plddt": 96.31,
+    "ca_xyz": [
+      -76.673,
+      22.259,
+      -50.244
+    ],
+    "min_dist_heme_oxo_a": 6.023,
+    "min_dist_fe_a": 8.417
+  },
+  "301": {
+    "res_seq": 301,
+    "res_name": "THR",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -75.315,
+      19.423,
+      -48.049
+    ],
+    "min_dist_heme_oxo_a": 2.095,
+    "min_dist_fe_a": 4.567
+  },
+  "302": {
+    "res_seq": 302,
+    "res_name": "THR",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -73.777,
+      17.444,
+      -50.965
+    ],
+    "min_dist_heme_oxo_a": 3.493,
+    "min_dist_fe_a": 7.573
+  },
+  "303": {
+    "res_seq": 303,
+    "res_name": "SER",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -72.42,
+      20.572,
+      -52.762
+    ],
+    "min_dist_heme_oxo_a": 6.214,
+    "min_dist_fe_a": 10.424
+  },
+  "304": {
+    "res_seq": 304,
+    "res_name": "THR",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -70.855,
+      21.906,
+      -49.518
+    ],
+    "min_dist_heme_oxo_a": 6.688,
+    "min_dist_fe_a": 10.982
+  },
+  "305": {
+    "res_seq": 305,
+    "res_name": "THR",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -69.279,
+      18.479,
+      -48.804
+    ],
+    "min_dist_heme_oxo_a": 2.962,
+    "min_dist_fe_a": 9.113
+  },
+  "306": {
+    "res_seq": 306,
+    "res_name": "LEU",
+    "plddt": 98.69,
+    "ca_xyz": [
+      -67.842,
+      18.363,
+      -52.391
+    ],
+    "min_dist_heme_oxo_a": 6.586,
+    "min_dist_fe_a": 12.852
+  },
+  "307": {
+    "res_seq": 307,
+    "res_name": "ARG",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -66.445,
+      21.925,
+      -51.928
+    ],
+    "min_dist_heme_oxo_a": 9.206,
+    "min_dist_fe_a": 15.104
+  },
+  "308": {
+    "res_seq": 308,
+    "res_name": "TYR",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -64.676,
+      20.742,
+      -48.75
+    ],
+    "min_dist_heme_oxo_a": 9.068,
+    "min_dist_fe_a": 14.111
+  },
+  "309": {
+    "res_seq": 309,
+    "res_name": "ALA",
+    "plddt": 98.75,
+    "ca_xyz": [
+      -63.552,
+      17.497,
+      -50.475
+    ],
+    "min_dist_heme_oxo_a": 9.541,
+    "min_dist_fe_a": 16.292
+  },
+  "310": {
+    "res_seq": 310,
+    "res_name": "LEU",
+    "plddt": 98.69,
+    "ca_xyz": [
+      -61.736,
+      19.446,
+      -53.246
+    ],
+    "min_dist_heme_oxo_a": 12.044,
+    "min_dist_fe_a": 18.659
+  },
+  "311": {
+    "res_seq": 311,
+    "res_name": "LEU",
+    "plddt": 98.5,
+    "ca_xyz": [
+      -60.29,
+      21.951,
+      -50.696
+    ],
+    "min_dist_heme_oxo_a": 13.916,
+    "min_dist_fe_a": 20.286
+  },
+  "312": {
+    "res_seq": 312,
+    "res_name": "LEU",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -58.948,
+      19.093,
+      -48.493
+    ],
+    "min_dist_heme_oxo_a": 11.752,
+    "min_dist_fe_a": 17.908
+  },
+  "313": {
+    "res_seq": 313,
+    "res_name": "LEU",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -57.537,
+      17.248,
+      -51.559
+    ],
+    "min_dist_heme_oxo_a": 14.377,
+    "min_dist_fe_a": 21.218
+  },
+  "314": {
+    "res_seq": 314,
+    "res_name": "LEU",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -55.785,
+      20.486,
+      -52.678
+    ],
+    "min_dist_heme_oxo_a": 17.587,
+    "min_dist_fe_a": 24.237
+  },
+  "315": {
+    "res_seq": 315,
+    "res_name": "LYS",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -54.343,
+      20.78,
+      -49.104
+    ],
+    "min_dist_heme_oxo_a": 18.845,
+    "min_dist_fe_a": 25.076
+  },
+  "316": {
+    "res_seq": 316,
+    "res_name": "HIS",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -53.264,
+      17.076,
+      -49.118
+    ],
+    "min_dist_heme_oxo_a": 17.994,
+    "min_dist_fe_a": 24.268
+  },
+  "317": {
+    "res_seq": 317,
+    "res_name": "PRO",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -51.596,
+      16.338,
+      -52.544
+    ],
+    "min_dist_heme_oxo_a": 21.597,
+    "min_dist_fe_a": 28.293
+  },
+  "318": {
+    "res_seq": 318,
+    "res_name": "GLU",
+    "plddt": 98.06,
+    "ca_xyz": [
+      -50.34,
+      12.96,
+      -51.157
+    ],
+    "min_dist_heme_oxo_a": 21.911,
+    "min_dist_fe_a": 28.32
+  },
+  "319": {
+    "res_seq": 319,
+    "res_name": "VAL",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -53.979,
+      11.875,
+      -50.535
+    ],
+    "min_dist_heme_oxo_a": 17.328,
+    "min_dist_fe_a": 23.915
+  },
+  "320": {
+    "res_seq": 320,
+    "res_name": "THR",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -55.034,
+      13.122,
+      -54.016
+    ],
+    "min_dist_heme_oxo_a": 18.635,
+    "min_dist_fe_a": 25.469
+  },
+  "321": {
+    "res_seq": 321,
+    "res_name": "ALA",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -52.162,
+      11.16,
+      -55.653
+    ],
+    "min_dist_heme_oxo_a": 21.746,
+    "min_dist_fe_a": 28.542
+  },
+  "322": {
+    "res_seq": 322,
+    "res_name": "LYS",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -53.195,
+      7.879,
+      -53.892
+    ],
+    "min_dist_heme_oxo_a": 21.284,
+    "min_dist_fe_a": 27.807
+  },
+  "323": {
+    "res_seq": 323,
+    "res_name": "VAL",
+    "plddt": 98.69,
+    "ca_xyz": [
+      -56.862,
+      8.374,
+      -54.934
+    ],
+    "min_dist_heme_oxo_a": 17.072,
+    "min_dist_fe_a": 23.655
+  },
+  "324": {
+    "res_seq": 324,
+    "res_name": "GLN",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -55.742,
+      8.979,
+      -58.566
+    ],
+    "min_dist_heme_oxo_a": 20.722,
+    "min_dist_fe_a": 27.325
+  },
+  "325": {
+    "res_seq": 325,
+    "res_name": "GLU",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -53.435,
+      5.874,
+      -58.463
+    ],
+    "min_dist_heme_oxo_a": 23.399,
+    "min_dist_fe_a": 29.916
+  },
+  "326": {
+    "res_seq": 326,
+    "res_name": "GLU",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -56.398,
+      3.785,
+      -57.18
+    ],
+    "min_dist_heme_oxo_a": 19.105,
+    "min_dist_fe_a": 24.976
+  },
+  "327": {
+    "res_seq": 327,
+    "res_name": "ILE",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -58.697,
+      5.262,
+      -59.913
+    ],
+    "min_dist_heme_oxo_a": 18.533,
+    "min_dist_fe_a": 24.843
+  },
+  "328": {
+    "res_seq": 328,
+    "res_name": "GLU",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -56.092,
+      4.367,
+      -62.615
+    ],
+    "min_dist_heme_oxo_a": 23.924,
+    "min_dist_fe_a": 30.052
+  },
+  "329": {
+    "res_seq": 329,
+    "res_name": "ARG",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -55.666,
+      0.807,
+      -61.215
+    ],
+    "min_dist_heme_oxo_a": 24.119,
+    "min_dist_fe_a": 29.747
+  },
+  "330": {
+    "res_seq": 330,
+    "res_name": "VAL",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -59.4,
+      -0.049,
+      -60.746
+    ],
+    "min_dist_heme_oxo_a": 22.846,
+    "min_dist_fe_a": 27.995
+  },
+  "331": {
+    "res_seq": 331,
+    "res_name": "ILE",
+    "plddt": 97.81,
+    "ca_xyz": [
+      -61.262,
+      2.082,
+      -63.338
+    ],
+    "min_dist_heme_oxo_a": 19.93,
+    "min_dist_fe_a": 25.362
+  },
+  "332": {
+    "res_seq": 332,
+    "res_name": "GLY",
+    "plddt": 96.19,
+    "ca_xyz": [
+      -58.553,
+      3.283,
+      -65.767
+    ],
+    "min_dist_heme_oxo_a": 24.755,
+    "min_dist_fe_a": 30.435
+  },
+  "333": {
+    "res_seq": 333,
+    "res_name": "ARG",
+    "plddt": 92.69,
+    "ca_xyz": [
+      -59.351,
+      5.916,
+      -68.469
+    ],
+    "min_dist_heme_oxo_a": 24.099,
+    "min_dist_fe_a": 30.362
+  },
+  "334": {
+    "res_seq": 334,
+    "res_name": "ASN",
+    "plddt": 91.44,
+    "ca_xyz": [
+      -61.556,
+      3.885,
+      -70.878
+    ],
+    "min_dist_heme_oxo_a": 27.736,
+    "min_dist_fe_a": 32.704
+  },
+  "335": {
+    "res_seq": 335,
+    "res_name": "ARG",
+    "plddt": 95.19,
+    "ca_xyz": [
+      -64.791,
+      3.759,
+      -68.765
+    ],
+    "min_dist_heme_oxo_a": 23.01,
+    "min_dist_fe_a": 27.613
+  },
+  "336": {
+    "res_seq": 336,
+    "res_name": "SER",
+    "plddt": 96.88,
+    "ca_xyz": [
+      -66.761,
+      5.974,
+      -66.372
+    ],
+    "min_dist_heme_oxo_a": 21.213,
+    "min_dist_fe_a": 25.999
+  },
+  "337": {
+    "res_seq": 337,
+    "res_name": "PRO",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -66.727,
+      5.382,
+      -62.549
+    ],
+    "min_dist_heme_oxo_a": 18.018,
+    "min_dist_fe_a": 23.016
+  },
+  "338": {
+    "res_seq": 338,
+    "res_name": "CYS",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -69.665,
+      3.368,
+      -61.119
+    ],
+    "min_dist_heme_oxo_a": 17.708,
+    "min_dist_fe_a": 21.816
+  },
+  "339": {
+    "res_seq": 339,
+    "res_name": "MET",
+    "plddt": 95.31,
+    "ca_xyz": [
+      -70.887,
+      2.225,
+      -57.656
+    ],
+    "min_dist_heme_oxo_a": 13.504,
+    "min_dist_fe_a": 16.875
+  },
+  "340": {
+    "res_seq": 340,
+    "res_name": "GLN",
+    "plddt": 94.94,
+    "ca_xyz": [
+      -69.517,
+      -1.317,
+      -58.239
+    ],
+    "min_dist_heme_oxo_a": 19.081,
+    "min_dist_fe_a": 22.604
+  },
+  "341": {
+    "res_seq": 341,
+    "res_name": "ASP",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -66.007,
+      0.267,
+      -58.207
+    ],
+    "min_dist_heme_oxo_a": 19.036,
+    "min_dist_fe_a": 23.609
+  },
+  "342": {
+    "res_seq": 342,
+    "res_name": "ARG",
+    "plddt": 96.75,
+    "ca_xyz": [
+      -66.387,
+      1.4,
+      -54.53
+    ],
+    "min_dist_heme_oxo_a": 12.685,
+    "min_dist_fe_a": 15.855
+  },
+  "343": {
+    "res_seq": 343,
+    "res_name": "GLY",
+    "plddt": 95.56,
+    "ca_xyz": [
+      -65.901,
+      -2.189,
+      -53.215
+    ],
+    "min_dist_heme_oxo_a": 18.83,
+    "min_dist_fe_a": 22.947
+  },
+  "344": {
+    "res_seq": 344,
+    "res_name": "HIS",
+    "plddt": 98.06,
+    "ca_xyz": [
+      -62.458,
+      -2.264,
+      -54.969
+    ],
+    "min_dist_heme_oxo_a": 20.951,
+    "min_dist_fe_a": 25.422
+  },
+  "345": {
+    "res_seq": 345,
+    "res_name": "MET",
+    "plddt": 98.56,
+    "ca_xyz": [
+      -61.478,
+      1.327,
+      -53.941
+    ],
+    "min_dist_heme_oxo_a": 17.4,
+    "min_dist_fe_a": 22.753
+  },
+  "346": {
+    "res_seq": 346,
+    "res_name": "PRO",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -60.941,
+      1.124,
+      -50.128
+    ],
+    "min_dist_heme_oxo_a": 17.414,
+    "min_dist_fe_a": 22.722
+  },
+  "347": {
+    "res_seq": 347,
+    "res_name": "TYR",
+    "plddt": 98.81,
+    "ca_xyz": [
+      -58.638,
+      4.201,
+      -50.031
+    ],
+    "min_dist_heme_oxo_a": 16.328,
+    "min_dist_fe_a": 22.291
+  },
+  "348": {
+    "res_seq": 348,
+    "res_name": "THR",
+    "plddt": 98.81,
+    "ca_xyz": [
+      -61.088,
+      6.428,
+      -51.983
+    ],
+    "min_dist_heme_oxo_a": 13.383,
+    "min_dist_fe_a": 19.397
+  },
+  "349": {
+    "res_seq": 349,
+    "res_name": "ASP",
+    "plddt": 98.5,
+    "ca_xyz": [
+      -64.024,
+      5.17,
+      -49.842
+    ],
+    "min_dist_heme_oxo_a": 12.433,
+    "min_dist_fe_a": 17.316
+  },
+  "350": {
+    "res_seq": 350,
+    "res_name": "ALA",
+    "plddt": 98.81,
+    "ca_xyz": [
+      -61.922,
+      5.978,
+      -46.72
+    ],
+    "min_dist_heme_oxo_a": 13.232,
+    "min_dist_fe_a": 18.836
+  },
+  "351": {
+    "res_seq": 351,
+    "res_name": "VAL",
+    "plddt": 98.88,
+    "ca_xyz": [
+      -61.164,
+      9.508,
+      -48.13
+    ],
+    "min_dist_heme_oxo_a": 11.246,
+    "min_dist_fe_a": 17.508
+  },
+  "352": {
+    "res_seq": 352,
+    "res_name": "VAL",
+    "plddt": 98.81,
+    "ca_xyz": [
+      -64.911,
+      10.175,
+      -48.754
+    ],
+    "min_dist_heme_oxo_a": 8.222,
+    "min_dist_fe_a": 14.229
+  },
+  "353": {
+    "res_seq": 353,
+    "res_name": "HIS",
+    "plddt": 98.75,
+    "ca_xyz": [
+      -65.722,
+      9.065,
+      -45.165
+    ],
+    "min_dist_heme_oxo_a": 9.713,
+    "min_dist_fe_a": 14.753
+  },
+  "354": {
+    "res_seq": 354,
+    "res_name": "GLU",
+    "plddt": 98.81,
+    "ca_xyz": [
+      -62.8,
+      11.107,
+      -43.756
+    ],
+    "min_dist_heme_oxo_a": 10.903,
+    "min_dist_fe_a": 16.452
+  },
+  "355": {
+    "res_seq": 355,
+    "res_name": "VAL",
+    "plddt": 98.88,
+    "ca_xyz": [
+      -64.062,
+      14.253,
+      -45.586
+    ],
+    "min_dist_heme_oxo_a": 7.974,
+    "min_dist_fe_a": 14.128
+  },
+  "356": {
+    "res_seq": 356,
+    "res_name": "GLN",
+    "plddt": 98.75,
+    "ca_xyz": [
+      -67.49,
+      13.824,
+      -43.922
+    ],
+    "min_dist_heme_oxo_a": 3.649,
+    "min_dist_fe_a": 8.686
+  },
+  "357": {
+    "res_seq": 357,
+    "res_name": "ARG",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -65.906,
+      13.115,
+      -40.47
+    ],
+    "min_dist_heme_oxo_a": 8.315,
+    "min_dist_fe_a": 13.697
+  },
+  "358": {
+    "res_seq": 358,
+    "res_name": "TYR",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -63.375,
+      15.99,
+      -40.631
+    ],
+    "min_dist_heme_oxo_a": 10.178,
+    "min_dist_fe_a": 15.749
+  },
+  "359": {
+    "res_seq": 359,
+    "res_name": "ILE",
+    "plddt": 97.5,
+    "ca_xyz": [
+      -65.739,
+      18.744,
+      -41.869
+    ],
+    "min_dist_heme_oxo_a": 6.201,
+    "min_dist_fe_a": 11.597
+  },
+  "360": {
+    "res_seq": 360,
+    "res_name": "ASP",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -68.382,
+      17.977,
+      -39.149
+    ],
+    "min_dist_heme_oxo_a": 6.884,
+    "min_dist_fe_a": 11.7
+  },
+  "361": {
+    "res_seq": 361,
+    "res_name": "LEU",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -70.923,
+      19.628,
+      -41.492
+    ],
+    "min_dist_heme_oxo_a": 3.561,
+    "min_dist_fe_a": 7.548
+  },
+  "362": {
+    "res_seq": 362,
+    "res_name": "ILE",
+    "plddt": 96.44,
+    "ca_xyz": [
+      -73.854,
+      19.912,
+      -38.963
+    ],
+    "min_dist_heme_oxo_a": 3.946,
+    "min_dist_fe_a": 5.65
+  },
+  "363": {
+    "res_seq": 363,
+    "res_name": "PRO",
+    "plddt": 95.25,
+    "ca_xyz": [
+      -71.974,
+      19.981,
+      -35.597
+    ],
+    "min_dist_heme_oxo_a": 7.072,
+    "min_dist_fe_a": 11.547
+  },
+  "364": {
+    "res_seq": 364,
+    "res_name": "THR",
+    "plddt": 93.81,
+    "ca_xyz": [
+      -75.067,
+      20.078,
+      -33.273
+    ],
+    "min_dist_heme_oxo_a": 7.076,
+    "min_dist_fe_a": 12.133
+  },
+  "365": {
+    "res_seq": 365,
+    "res_name": "SER",
+    "plddt": 94.69,
+    "ca_xyz": [
+      -77.417,
+      18.069,
+      -35.562
+    ],
+    "min_dist_heme_oxo_a": 3.299,
+    "min_dist_fe_a": 9.056
+  },
+  "366": {
+    "res_seq": 366,
+    "res_name": "LEU",
+    "plddt": 95.06,
+    "ca_xyz": [
+      -81.046,
+      19.199,
+      -35.917
+    ],
+    "min_dist_heme_oxo_a": 3.302,
+    "min_dist_fe_a": 6.98
+  },
+  "367": {
+    "res_seq": 367,
+    "res_name": "PRO",
+    "plddt": 95.0,
+    "ca_xyz": [
+      -82.697,
+      19.844,
+      -32.469
+    ],
+    "min_dist_heme_oxo_a": 5.551,
+    "min_dist_fe_a": 12.15
+  },
+  "368": {
+    "res_seq": 368,
+    "res_name": "HIS",
+    "plddt": 97.44,
+    "ca_xyz": [
+      -84.578,
+      16.753,
+      -31.201
+    ],
+    "min_dist_heme_oxo_a": 2.497,
+    "min_dist_fe_a": 11.219
+  },
+  "369": {
+    "res_seq": 369,
+    "res_name": "ALA",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -87.35,
+      16.715,
+      -28.57
+    ],
+    "min_dist_heme_oxo_a": 8.478,
+    "min_dist_fe_a": 16.638
+  },
+  "370": {
+    "res_seq": 370,
+    "res_name": "VAL",
+    "plddt": 98.06,
+    "ca_xyz": [
+      -88.579,
+      14.134,
+      -26.066
+    ],
+    "min_dist_heme_oxo_a": 11.789,
+    "min_dist_fe_a": 19.992
+  },
+  "371": {
+    "res_seq": 371,
+    "res_name": "THR",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -92.12,
+      12.909,
+      -26.973
+    ],
+    "min_dist_heme_oxo_a": 12.037,
+    "min_dist_fe_a": 19.876
+  },
+  "372": {
+    "res_seq": 372,
+    "res_name": "CYS",
+    "plddt": 97.56,
+    "ca_xyz": [
+      -92.898,
+      11.836,
+      -23.352
+    ],
+    "min_dist_heme_oxo_a": 16.196,
+    "min_dist_fe_a": 24.114
+  },
+  "373": {
+    "res_seq": 373,
+    "res_name": "ASP",
+    "plddt": 97.06,
+    "ca_xyz": [
+      -91.466,
+      12.3,
+      -19.845
+    ],
+    "min_dist_heme_oxo_a": 19.006,
+    "min_dist_fe_a": 27.264
+  },
+  "374": {
+    "res_seq": 374,
+    "res_name": "VAL",
+    "plddt": 97.12,
+    "ca_xyz": [
+      -88.319,
+      10.12,
+      -20.062
+    ],
+    "min_dist_heme_oxo_a": 15.767,
+    "min_dist_fe_a": 24.538
+  },
+  "375": {
+    "res_seq": 375,
+    "res_name": "LYS",
+    "plddt": 96.69,
+    "ca_xyz": [
+      -86.0,
+      8.681,
+      -17.428
+    ],
+    "min_dist_heme_oxo_a": 18.976,
+    "min_dist_fe_a": 27.718
+  },
+  "376": {
+    "res_seq": 376,
+    "res_name": "PHE",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -82.639,
+      9.156,
+      -19.184
+    ],
+    "min_dist_heme_oxo_a": 14.027,
+    "min_dist_fe_a": 22.547
+  },
+  "377": {
+    "res_seq": 377,
+    "res_name": "ARG",
+    "plddt": 94.81,
+    "ca_xyz": [
+      -79.831,
+      7.701,
+      -17.021
+    ],
+    "min_dist_heme_oxo_a": 17.318,
+    "min_dist_fe_a": 25.031
+  },
+  "378": {
+    "res_seq": 378,
+    "res_name": "ASN",
+    "plddt": 92.19,
+    "ca_xyz": [
+      -80.101,
+      9.384,
+      -13.562
+    ],
+    "min_dist_heme_oxo_a": 21.933,
+    "min_dist_fe_a": 30.583
+  },
+  "379": {
+    "res_seq": 379,
+    "res_name": "TYR",
+    "plddt": 96.12,
+    "ca_xyz": [
+      -82.306,
+      12.238,
+      -14.904
+    ],
+    "min_dist_heme_oxo_a": 19.873,
+    "min_dist_fe_a": 28.446
+  },
+  "380": {
+    "res_seq": 380,
+    "res_name": "LEU",
+    "plddt": 96.06,
+    "ca_xyz": [
+      -86.01,
+      12.873,
+      -15.564
+    ],
+    "min_dist_heme_oxo_a": 20.354,
+    "min_dist_fe_a": 29.121
+  },
+  "381": {
+    "res_seq": 381,
+    "res_name": "ILE",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -86.421,
+      14.902,
+      -18.783
+    ],
+    "min_dist_heme_oxo_a": 15.631,
+    "min_dist_fe_a": 24.413
+  },
+  "382": {
+    "res_seq": 382,
+    "res_name": "PRO",
+    "plddt": 95.62,
+    "ca_xyz": [
+      -89.994,
+      16.298,
+      -19.232
+    ],
+    "min_dist_heme_oxo_a": 17.152,
+    "min_dist_fe_a": 25.387
+  },
+  "383": {
+    "res_seq": 383,
+    "res_name": "LYS",
+    "plddt": 96.62,
+    "ca_xyz": [
+      -92.007,
+      15.898,
+      -22.485
+    ],
+    "min_dist_heme_oxo_a": 16.993,
+    "min_dist_fe_a": 25.05
+  },
+  "384": {
+    "res_seq": 384,
+    "res_name": "GLY",
+    "plddt": 95.25,
+    "ca_xyz": [
+      -91.311,
+      18.58,
+      -25.126
+    ],
+    "min_dist_heme_oxo_a": 14.54,
+    "min_dist_fe_a": 22.372
+  },
+  "385": {
+    "res_seq": 385,
+    "res_name": "THR",
+    "plddt": 96.44,
+    "ca_xyz": [
+      -87.786,
+      19.388,
+      -23.8
+    ],
+    "min_dist_heme_oxo_a": 12.609,
+    "min_dist_fe_a": 20.743
+  },
+  "386": {
+    "res_seq": 386,
+    "res_name": "THR",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -85.529,
+      20.326,
+      -26.764
+    ],
+    "min_dist_heme_oxo_a": 10.94,
+    "min_dist_fe_a": 18.238
+  },
+  "387": {
+    "res_seq": 387,
+    "res_name": "ILE",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -82.492,
+      17.995,
+      -27.135
+    ],
+    "min_dist_heme_oxo_a": 8.025,
+    "min_dist_fe_a": 15.793
+  },
+  "388": {
+    "res_seq": 388,
+    "res_name": "LEU",
+    "plddt": 96.25,
+    "ca_xyz": [
+      -79.19,
+      19.107,
+      -28.722
+    ],
+    "min_dist_heme_oxo_a": 8.96,
+    "min_dist_fe_a": 16.29
+  },
+  "389": {
+    "res_seq": 389,
+    "res_name": "THR",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -76.951,
+      16.232,
+      -29.928
+    ],
+    "min_dist_heme_oxo_a": 5.443,
+    "min_dist_fe_a": 12.884
+  },
+  "390": {
+    "res_seq": 390,
+    "res_name": "SER",
+    "plddt": 97.5,
+    "ca_xyz": [
+      -73.264,
+      17.135,
+      -30.377
+    ],
+    "min_dist_heme_oxo_a": 9.434,
+    "min_dist_fe_a": 15.117
+  },
+  "391": {
+    "res_seq": 391,
+    "res_name": "LEU",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -72.194,
+      15.256,
+      -33.545
+    ],
+    "min_dist_heme_oxo_a": 3.894,
+    "min_dist_fe_a": 9.525
+  },
+  "392": {
+    "res_seq": 392,
+    "res_name": "THR",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -68.785,
+      16.996,
+      -33.069
+    ],
+    "min_dist_heme_oxo_a": 9.375,
+    "min_dist_fe_a": 14.806
+  },
+  "393": {
+    "res_seq": 393,
+    "res_name": "SER",
+    "plddt": 97.88,
+    "ca_xyz": [
+      -68.369,
+      14.978,
+      -29.835
+    ],
+    "min_dist_heme_oxo_a": 11.952,
+    "min_dist_fe_a": 17.469
+  },
+  "394": {
+    "res_seq": 394,
+    "res_name": "VAL",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -68.865,
+      11.743,
+      -31.864
+    ],
+    "min_dist_heme_oxo_a": 10.773,
+    "min_dist_fe_a": 15.995
+  },
+  "395": {
+    "res_seq": 395,
+    "res_name": "LEU",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -66.938,
+      12.627,
+      -35.089
+    ],
+    "min_dist_heme_oxo_a": 7.844,
+    "min_dist_fe_a": 12.347
+  },
+  "396": {
+    "res_seq": 396,
+    "res_name": "HIS",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -64.016,
+      14.067,
+      -33.011
+    ],
+    "min_dist_heme_oxo_a": 12.376,
+    "min_dist_fe_a": 17.446
+  },
+  "397": {
+    "res_seq": 397,
+    "res_name": "ASP",
+    "plddt": 97.44,
+    "ca_xyz": [
+      -63.891,
+      11.299,
+      -30.342
+    ],
+    "min_dist_heme_oxo_a": 15.489,
+    "min_dist_fe_a": 20.459
+  },
+  "398": {
+    "res_seq": 398,
+    "res_name": "ASN",
+    "plddt": 96.25,
+    "ca_xyz": [
+      -60.091,
+      10.897,
+      -29.936
+    ],
+    "min_dist_heme_oxo_a": 18.834,
+    "min_dist_fe_a": 23.75
+  },
+  "399": {
+    "res_seq": 399,
+    "res_name": "LYS",
+    "plddt": 95.88,
+    "ca_xyz": [
+      -60.564,
+      7.266,
+      -28.672
+    ],
+    "min_dist_heme_oxo_a": 20.636,
+    "min_dist_fe_a": 25.451
+  },
+  "400": {
+    "res_seq": 400,
+    "res_name": "GLU",
+    "plddt": 97.44,
+    "ca_xyz": [
+      -61.984,
+      6.17,
+      -32.056
+    ],
+    "min_dist_heme_oxo_a": 17.544,
+    "min_dist_fe_a": 21.589
+  },
+  "401": {
+    "res_seq": 401,
+    "res_name": "PHE",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -60.283,
+      8.797,
+      -34.318
+    ],
+    "min_dist_heme_oxo_a": 13.977,
+    "min_dist_fe_a": 18.294
+  },
+  "402": {
+    "res_seq": 402,
+    "res_name": "PRO",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -56.684,
+      9.528,
+      -33.082
+    ],
+    "min_dist_heme_oxo_a": 20.239,
+    "min_dist_fe_a": 25.156
+  },
+  "403": {
+    "res_seq": 403,
+    "res_name": "ASN",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -55.801,
+      13.246,
+      -33.678
+    ],
+    "min_dist_heme_oxo_a": 19.101,
+    "min_dist_fe_a": 24.518
+  },
+  "404": {
+    "res_seq": 404,
+    "res_name": "PRO",
+    "plddt": 97.31,
+    "ca_xyz": [
+      -59.351,
+      13.988,
+      -35.01
+    ],
+    "min_dist_heme_oxo_a": 15.608,
+    "min_dist_fe_a": 21.025
+  },
+  "405": {
+    "res_seq": 405,
+    "res_name": "GLU",
+    "plddt": 95.88,
+    "ca_xyz": [
+      -58.267,
+      17.593,
+      -35.917
+    ],
+    "min_dist_heme_oxo_a": 17.631,
+    "min_dist_fe_a": 23.0
+  },
+  "406": {
+    "res_seq": 406,
+    "res_name": "MET",
+    "plddt": 97.12,
+    "ca_xyz": [
+      -55.997,
+      16.051,
+      -38.611
+    ],
+    "min_dist_heme_oxo_a": 16.964,
+    "min_dist_fe_a": 22.545
+  },
+  "407": {
+    "res_seq": 407,
+    "res_name": "PHE",
+    "plddt": 98.31,
+    "ca_xyz": [
+      -57.393,
+      14.941,
+      -41.973
+    ],
+    "min_dist_heme_oxo_a": 13.117,
+    "min_dist_fe_a": 19.288
+  },
+  "408": {
+    "res_seq": 408,
+    "res_name": "ASP",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -56.296,
+      11.265,
+      -42.14
+    ],
+    "min_dist_heme_oxo_a": 17.211,
+    "min_dist_fe_a": 22.507
+  },
+  "409": {
+    "res_seq": 409,
+    "res_name": "PRO",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -58.003,
+      8.634,
+      -44.391
+    ],
+    "min_dist_heme_oxo_a": 16.842,
+    "min_dist_fe_a": 22.529
+  },
+  "410": {
+    "res_seq": 410,
+    "res_name": "ARG",
+    "plddt": 98.0,
+    "ca_xyz": [
+      -56.391,
+      5.908,
+      -42.15
+    ],
+    "min_dist_heme_oxo_a": 18.964,
+    "min_dist_fe_a": 24.357
+  },
+  "411": {
+    "res_seq": 411,
+    "res_name": "HIS",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -59.257,
+      6.586,
+      -39.668
+    ],
+    "min_dist_heme_oxo_a": 16.611,
+    "min_dist_fe_a": 21.588
+  },
+  "412": {
+    "res_seq": 412,
+    "res_name": "PHE",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -61.371,
+      4.421,
+      -42.056
+    ],
+    "min_dist_heme_oxo_a": 12.515,
+    "min_dist_fe_a": 17.065
+  },
+  "413": {
+    "res_seq": 413,
+    "res_name": "LEU",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -58.724,
+      1.764,
+      -42.926
+    ],
+    "min_dist_heme_oxo_a": 19.154,
+    "min_dist_fe_a": 23.741
+  },
+  "414": {
+    "res_seq": 414,
+    "res_name": "ASP",
+    "plddt": 97.12,
+    "ca_xyz": [
+      -57.793,
+      -1.486,
+      -41.147
+    ],
+    "min_dist_heme_oxo_a": 22.295,
+    "min_dist_fe_a": 26.576
+  },
+  "415": {
+    "res_seq": 415,
+    "res_name": "GLU",
+    "plddt": 95.25,
+    "ca_xyz": [
+      -54.184,
+      -2.818,
+      -40.79
+    ],
+    "min_dist_heme_oxo_a": 25.928,
+    "min_dist_fe_a": 30.161
+  },
+  "416": {
+    "res_seq": 416,
+    "res_name": "GLY",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -54.657,
+      -4.604,
+      -44.185
+    ],
+    "min_dist_heme_oxo_a": 26.364,
+    "min_dist_fe_a": 31.088
+  },
+  "417": {
+    "res_seq": 417,
+    "res_name": "GLY",
+    "plddt": 95.81,
+    "ca_xyz": [
+      -55.615,
+      -1.303,
+      -45.929
+    ],
+    "min_dist_heme_oxo_a": 22.608,
+    "min_dist_fe_a": 27.624
+  },
+  "418": {
+    "res_seq": 418,
+    "res_name": "ASN",
+    "plddt": 97.88,
+    "ca_xyz": [
+      -59.276,
+      -2.398,
+      -46.34
+    ],
+    "min_dist_heme_oxo_a": 21.188,
+    "min_dist_fe_a": 25.561
+  },
+  "419": {
+    "res_seq": 419,
+    "res_name": "PHE",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -62.137,
+      0.034,
+      -45.77
+    ],
+    "min_dist_heme_oxo_a": 14.358,
+    "min_dist_fe_a": 18.238
+  },
+  "420": {
+    "res_seq": 420,
+    "res_name": "LYS",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -63.424,
+      -0.178,
+      -42.153
+    ],
+    "min_dist_heme_oxo_a": 17.374,
+    "min_dist_fe_a": 21.04
+  },
+  "421": {
+    "res_seq": 421,
+    "res_name": "LYS",
+    "plddt": 97.0,
+    "ca_xyz": [
+      -66.499,
+      1.898,
+      -41.255
+    ],
+    "min_dist_heme_oxo_a": 12.498,
+    "min_dist_fe_a": 14.081
+  },
+  "422": {
+    "res_seq": 422,
+    "res_name": "SER",
+    "plddt": 97.25,
+    "ca_xyz": [
+      -66.537,
+      3.193,
+      -37.649
+    ],
+    "min_dist_heme_oxo_a": 14.19,
+    "min_dist_fe_a": 17.085
+  },
+  "423": {
+    "res_seq": 423,
+    "res_name": "ASN",
+    "plddt": 96.56,
+    "ca_xyz": [
+      -69.756,
+      3.131,
+      -35.546
+    ],
+    "min_dist_heme_oxo_a": 12.875,
+    "min_dist_fe_a": 16.538
+  },
+  "424": {
+    "res_seq": 424,
+    "res_name": "TYR",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -68.829,
+      6.735,
+      -34.519
+    ],
+    "min_dist_heme_oxo_a": 10.954,
+    "min_dist_fe_a": 15.183
+  },
+  "425": {
+    "res_seq": 425,
+    "res_name": "PHE",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -69.341,
+      7.752,
+      -38.189
+    ],
+    "min_dist_heme_oxo_a": 8.277,
+    "min_dist_fe_a": 12.183
+  },
+  "426": {
+    "res_seq": 426,
+    "res_name": "MET",
+    "plddt": 97.75,
+    "ca_xyz": [
+      -72.637,
+      9.703,
+      -37.777
+    ],
+    "min_dist_heme_oxo_a": 5.25,
+    "min_dist_fe_a": 9.68
+  },
+  "427": {
+    "res_seq": 427,
+    "res_name": "PRO",
+    "plddt": 97.94,
+    "ca_xyz": [
+      -72.516,
+      12.703,
+      -40.265
+    ],
+    "min_dist_heme_oxo_a": 3.222,
+    "min_dist_fe_a": 6.495
+  },
+  "428": {
+    "res_seq": 428,
+    "res_name": "PHE",
+    "plddt": 97.81,
+    "ca_xyz": [
+      -76.127,
+      11.726,
+      -41.218
+    ],
+    "min_dist_heme_oxo_a": 3.896,
+    "min_dist_fe_a": 5.174
+  },
+  "429": {
+    "res_seq": 429,
+    "res_name": "SER",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -77.151,
+      11.543,
+      -37.504
+    ],
+    "min_dist_heme_oxo_a": 2.812,
+    "min_dist_fe_a": 7.596
+  },
+  "430": {
+    "res_seq": 430,
+    "res_name": "ALA",
+    "plddt": 97.5,
+    "ca_xyz": [
+      -78.774,
+      8.276,
+      -36.265
+    ],
+    "min_dist_heme_oxo_a": 4.921,
+    "min_dist_fe_a": 10.177
+  },
+  "431": {
+    "res_seq": 431,
+    "res_name": "GLY",
+    "plddt": 96.75,
+    "ca_xyz": [
+      -82.083,
+      6.636,
+      -35.28
+    ],
+    "min_dist_heme_oxo_a": 7.137,
+    "min_dist_fe_a": 11.776
+  },
+  "432": {
+    "res_seq": 432,
+    "res_name": "LYS",
+    "plddt": 96.38,
+    "ca_xyz": [
+      -85.693,
+      7.409,
+      -36.372
+    ],
+    "min_dist_heme_oxo_a": 5.115,
+    "min_dist_fe_a": 11.652
+  },
+  "433": {
+    "res_seq": 433,
+    "res_name": "ARG",
+    "plddt": 96.88,
+    "ca_xyz": [
+      -84.643,
+      10.909,
+      -37.625
+    ],
+    "min_dist_heme_oxo_a": 3.441,
+    "min_dist_fe_a": 7.639
+  },
+  "434": {
+    "res_seq": 434,
+    "res_name": "ILE",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -81.532,
+      9.762,
+      -39.632
+    ],
+    "min_dist_heme_oxo_a": 4.366,
+    "min_dist_fe_a": 6.775
+  },
+  "435": {
+    "res_seq": 435,
+    "res_name": "CYS",
+    "plddt": 97.19,
+    "ca_xyz": [
+      -80.983,
+      11.59,
+      -42.971
+    ],
+    "min_dist_heme_oxo_a": 2.671,
+    "min_dist_fe_a": 2.671
+  },
+  "436": {
+    "res_seq": 436,
+    "res_name": "VAL",
+    "plddt": 95.44,
+    "ca_xyz": [
+      -83.604,
+      10.559,
+      -45.598
+    ],
+    "min_dist_heme_oxo_a": 3.103,
+    "min_dist_fe_a": 5.37
+  },
+  "437": {
+    "res_seq": 437,
+    "res_name": "GLY",
+    "plddt": 94.62,
+    "ca_xyz": [
+      -80.981,
+      11.024,
+      -48.382
+    ],
+    "min_dist_heme_oxo_a": 4.007,
+    "min_dist_fe_a": 5.524
+  },
+  "438": {
+    "res_seq": 438,
+    "res_name": "GLU",
+    "plddt": 95.12,
+    "ca_xyz": [
+      -77.989,
+      9.134,
+      -46.781
+    ],
+    "min_dist_heme_oxo_a": 5.729,
+    "min_dist_fe_a": 6.197
+  },
+  "439": {
+    "res_seq": 439,
+    "res_name": "GLY",
+    "plddt": 93.12,
+    "ca_xyz": [
+      -77.868,
+      6.505,
+      -49.585
+    ],
+    "min_dist_heme_oxo_a": 7.978,
+    "min_dist_fe_a": 8.973
+  },
+  "440": {
+    "res_seq": 440,
+    "res_name": "LEU",
+    "plddt": 94.75,
+    "ca_xyz": [
+      -78.026,
+      9.152,
+      -52.366
+    ],
+    "min_dist_heme_oxo_a": 4.824,
+    "min_dist_fe_a": 9.583
+  },
+  "441": {
+    "res_seq": 441,
+    "res_name": "ALA",
+    "plddt": 96.69,
+    "ca_xyz": [
+      -75.459,
+      11.484,
+      -50.719
+    ],
+    "min_dist_heme_oxo_a": 4.378,
+    "min_dist_fe_a": 6.826
+  },
+  "442": {
+    "res_seq": 442,
+    "res_name": "ARG",
+    "plddt": 96.31,
+    "ca_xyz": [
+      -72.937,
+      8.57,
+      -50.371
+    ],
+    "min_dist_heme_oxo_a": 6.594,
+    "min_dist_fe_a": 9.738
+  },
+  "443": {
+    "res_seq": 443,
+    "res_name": "MET",
+    "plddt": 95.94,
+    "ca_xyz": [
+      -73.406,
+      7.711,
+      -54.08
+    ],
+    "min_dist_heme_oxo_a": 9.002,
+    "min_dist_fe_a": 12.339
+  },
+  "444": {
+    "res_seq": 444,
+    "res_name": "GLU",
+    "plddt": 97.81,
+    "ca_xyz": [
+      -73.139,
+      11.363,
+      -55.238
+    ],
+    "min_dist_heme_oxo_a": 4.62,
+    "min_dist_fe_a": 9.986
+  },
+  "445": {
+    "res_seq": 445,
+    "res_name": "LEU",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -70.021,
+      12.045,
+      -53.1
+    ],
+    "min_dist_heme_oxo_a": 3.942,
+    "min_dist_fe_a": 10.148
+  },
+  "446": {
+    "res_seq": 446,
+    "res_name": "PHE",
+    "plddt": 98.5,
+    "ca_xyz": [
+      -68.228,
+      8.895,
+      -54.345
+    ],
+    "min_dist_heme_oxo_a": 9.268,
+    "min_dist_fe_a": 14.767
+  },
+  "447": {
+    "res_seq": 447,
+    "res_name": "LEU",
+    "plddt": 98.31,
+    "ca_xyz": [
+      -69.202,
+      9.285,
+      -58.043
+    ],
+    "min_dist_heme_oxo_a": 11.717,
+    "min_dist_fe_a": 16.859
+  },
+  "448": {
+    "res_seq": 448,
+    "res_name": "PHE",
+    "plddt": 98.75,
+    "ca_xyz": [
+      -68.705,
+      13.081,
+      -58.344
+    ],
+    "min_dist_heme_oxo_a": 8.896,
+    "min_dist_fe_a": 14.113
+  },
+  "449": {
+    "res_seq": 449,
+    "res_name": "LEU",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -65.289,
+      12.901,
+      -56.589
+    ],
+    "min_dist_heme_oxo_a": 11.487,
+    "min_dist_fe_a": 17.797
+  },
+  "450": {
+    "res_seq": 450,
+    "res_name": "THR",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -64.07,
+      9.894,
+      -58.677
+    ],
+    "min_dist_heme_oxo_a": 14.039,
+    "min_dist_fe_a": 20.133
+  },
+  "451": {
+    "res_seq": 451,
+    "res_name": "PHE",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -65.32,
+      11.456,
+      -61.973
+    ],
+    "min_dist_heme_oxo_a": 16.021,
+    "min_dist_fe_a": 21.624
+  },
+  "452": {
+    "res_seq": 452,
+    "res_name": "ILE",
+    "plddt": 98.62,
+    "ca_xyz": [
+      -63.519,
+      14.756,
+      -61.134
+    ],
+    "min_dist_heme_oxo_a": 13.704,
+    "min_dist_fe_a": 19.702
+  },
+  "453": {
+    "res_seq": 453,
+    "res_name": "LEU",
+    "plddt": 98.5,
+    "ca_xyz": [
+      -60.218,
+      13.041,
+      -60.124
+    ],
+    "min_dist_heme_oxo_a": 15.979,
+    "min_dist_fe_a": 22.678
+  },
+  "454": {
+    "res_seq": 454,
+    "res_name": "GLN",
+    "plddt": 98.25,
+    "ca_xyz": [
+      -60.359,
+      10.646,
+      -63.136
+    ],
+    "min_dist_heme_oxo_a": 19.527,
+    "min_dist_fe_a": 25.764
+  },
+  "455": {
+    "res_seq": 455,
+    "res_name": "ASN",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -60.541,
+      13.684,
+      -65.505
+    ],
+    "min_dist_heme_oxo_a": 21.107,
+    "min_dist_fe_a": 26.73
+  },
+  "456": {
+    "res_seq": 456,
+    "res_name": "PHE",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -58.535,
+      16.414,
+      -63.711
+    ],
+    "min_dist_heme_oxo_a": 20.24,
+    "min_dist_fe_a": 26.203
+  },
+  "457": {
+    "res_seq": 457,
+    "res_name": "ASN",
+    "plddt": 98.12,
+    "ca_xyz": [
+      -55.409,
+      17.154,
+      -61.747
+    ],
+    "min_dist_heme_oxo_a": 22.286,
+    "min_dist_fe_a": 28.869
+  },
+  "458": {
+    "res_seq": 458,
+    "res_name": "LEU",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -56.401,
+      19.7,
+      -59.066
+    ],
+    "min_dist_heme_oxo_a": 17.108,
+    "min_dist_fe_a": 23.796
+  },
+  "459": {
+    "res_seq": 459,
+    "res_name": "LYS",
+    "plddt": 97.69,
+    "ca_xyz": [
+      -54.041,
+      22.733,
+      -58.865
+    ],
+    "min_dist_heme_oxo_a": 22.445,
+    "min_dist_fe_a": 28.948
+  },
+  "460": {
+    "res_seq": 460,
+    "res_name": "SER",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -54.022,
+      25.263,
+      -56.009
+    ],
+    "min_dist_heme_oxo_a": 23.08,
+    "min_dist_fe_a": 29.31
+  },
+  "461": {
+    "res_seq": 461,
+    "res_name": "LEU",
+    "plddt": 96.25,
+    "ca_xyz": [
+      -53.262,
+      28.972,
+      -56.668
+    ],
+    "min_dist_heme_oxo_a": 24.558,
+    "min_dist_fe_a": 30.601
+  },
+  "462": {
+    "res_seq": 462,
+    "res_name": "ILE",
+    "plddt": 95.94,
+    "ca_xyz": [
+      -51.285,
+      29.122,
+      -53.369
+    ],
+    "min_dist_heme_oxo_a": 24.421,
+    "min_dist_fe_a": 29.997
+  },
+  "463": {
+    "res_seq": 463,
+    "res_name": "ASP",
+    "plddt": 96.19,
+    "ca_xyz": [
+      -49.051,
+      26.666,
+      -51.459
+    ],
+    "min_dist_heme_oxo_a": 24.984,
+    "min_dist_fe_a": 31.01
+  },
+  "464": {
+    "res_seq": 464,
+    "res_name": "PRO",
+    "plddt": 95.69,
+    "ca_xyz": [
+      -51.203,
+      23.663,
+      -50.258
+    ],
+    "min_dist_heme_oxo_a": 22.554,
+    "min_dist_fe_a": 28.639
+  },
+  "465": {
+    "res_seq": 465,
+    "res_name": "LYS",
+    "plddt": 94.12,
+    "ca_xyz": [
+      -49.919,
+      24.359,
+      -46.68
+    ],
+    "min_dist_heme_oxo_a": 24.286,
+    "min_dist_fe_a": 29.96
+  },
+  "466": {
+    "res_seq": 466,
+    "res_name": "ASP",
+    "plddt": 96.31,
+    "ca_xyz": [
+      -51.429,
+      27.896,
+      -46.767
+    ],
+    "min_dist_heme_oxo_a": 23.75,
+    "min_dist_fe_a": 29.138
+  },
+  "467": {
+    "res_seq": 467,
+    "res_name": "LEU",
+    "plddt": 96.5,
+    "ca_xyz": [
+      -54.946,
+      26.641,
+      -47.736
+    ],
+    "min_dist_heme_oxo_a": 20.407,
+    "min_dist_fe_a": 26.096
+  },
+  "468": {
+    "res_seq": 468,
+    "res_name": "ASP",
+    "plddt": 95.12,
+    "ca_xyz": [
+      -57.353,
+      27.515,
+      -44.898
+    ],
+    "min_dist_heme_oxo_a": 18.02,
+    "min_dist_fe_a": 23.166
+  },
+  "469": {
+    "res_seq": 469,
+    "res_name": "THR",
+    "plddt": 95.88,
+    "ca_xyz": [
+      -60.034,
+      24.846,
+      -44.171
+    ],
+    "min_dist_heme_oxo_a": 14.721,
+    "min_dist_fe_a": 19.692
+  },
+  "470": {
+    "res_seq": 470,
+    "res_name": "THR",
+    "plddt": 94.81,
+    "ca_xyz": [
+      -61.608,
+      26.774,
+      -41.243
+    ],
+    "min_dist_heme_oxo_a": 15.985,
+    "min_dist_fe_a": 20.522
+  },
+  "471": {
+    "res_seq": 471,
+    "res_name": "PRO",
+    "plddt": 94.56,
+    "ca_xyz": [
+      -65.383,
+      27.361,
+      -41.689
+    ],
+    "min_dist_heme_oxo_a": 13.102,
+    "min_dist_fe_a": 17.537
+  },
+  "472": {
+    "res_seq": 472,
+    "res_name": "VAL",
+    "plddt": 93.75,
+    "ca_xyz": [
+      -66.313,
+      31.026,
+      -42.445
+    ],
+    "min_dist_heme_oxo_a": 15.886,
+    "min_dist_fe_a": 19.463
+  },
+  "473": {
+    "res_seq": 473,
+    "res_name": "VAL",
+    "plddt": 91.69,
+    "ca_xyz": [
+      -69.506,
+      30.426,
+      -40.395
+    ],
+    "min_dist_heme_oxo_a": 13.367,
+    "min_dist_fe_a": 16.492
+  },
+  "474": {
+    "res_seq": 474,
+    "res_name": "ASN",
+    "plddt": 90.94,
+    "ca_xyz": [
+      -70.166,
+      27.478,
+      -38.03
+    ],
+    "min_dist_heme_oxo_a": 11.959,
+    "min_dist_fe_a": 15.624
+  },
+  "475": {
+    "res_seq": 475,
+    "res_name": "GLY",
+    "plddt": 88.06,
+    "ca_xyz": [
+      -73.624,
+      28.057,
+      -36.408
+    ],
+    "min_dist_heme_oxo_a": 11.431,
+    "min_dist_fe_a": 14.706
+  },
+  "476": {
+    "res_seq": 476,
+    "res_name": "PHE",
+    "plddt": 90.12,
+    "ca_xyz": [
+      -76.047,
+      25.639,
+      -38.157
+    ],
+    "min_dist_heme_oxo_a": 7.283,
+    "min_dist_fe_a": 8.737
+  },
+  "477": {
+    "res_seq": 477,
+    "res_name": "ALA",
+    "plddt": 94.31,
+    "ca_xyz": [
+      -73.633,
+      24.199,
+      -40.739
+    ],
+    "min_dist_heme_oxo_a": 8.338,
+    "min_dist_fe_a": 10.313
+  },
+  "478": {
+    "res_seq": 478,
+    "res_name": "SER",
+    "plddt": 95.44,
+    "ca_xyz": [
+      -69.838,
+      24.447,
+      -41.168
+    ],
+    "min_dist_heme_oxo_a": 9.115,
+    "min_dist_fe_a": 12.492
+  },
+  "479": {
+    "res_seq": 479,
+    "res_name": "VAL",
+    "plddt": 95.75,
+    "ca_xyz": [
+      -69.572,
+      26.56,
+      -44.368
+    ],
+    "min_dist_heme_oxo_a": 11.168,
+    "min_dist_fe_a": 14.299
+  },
+  "480": {
+    "res_seq": 480,
+    "res_name": "PRO",
+    "plddt": 95.94,
+    "ca_xyz": [
+      -66.269,
+      26.285,
+      -46.34
+    ],
+    "min_dist_heme_oxo_a": 11.112,
+    "min_dist_fe_a": 14.971
+  },
+  "481": {
+    "res_seq": 481,
+    "res_name": "PRO",
+    "plddt": 95.94,
+    "ca_xyz": [
+      -64.132,
+      29.337,
+      -47.18
+    ],
+    "min_dist_heme_oxo_a": 15.362,
+    "min_dist_fe_a": 19.558
+  },
+  "482": {
+    "res_seq": 482,
+    "res_name": "PHE",
+    "plddt": 94.5,
+    "ca_xyz": [
+      -64.147,
+      30.841,
+      -50.656
+    ],
+    "min_dist_heme_oxo_a": 17.792,
+    "min_dist_fe_a": 21.631
+  },
+  "483": {
+    "res_seq": 483,
+    "res_name": "TYR",
+    "plddt": 96.81,
+    "ca_xyz": [
+      -61.267,
+      29.51,
+      -52.767
+    ],
+    "min_dist_heme_oxo_a": 13.976,
+    "min_dist_fe_a": 19.863
+  },
+  "484": {
+    "res_seq": 484,
+    "res_name": "GLN",
+    "plddt": 97.62,
+    "ca_xyz": [
+      -60.237,
+      29.141,
+      -56.409
+    ],
+    "min_dist_heme_oxo_a": 20.515,
+    "min_dist_fe_a": 25.798
+  },
+  "485": {
+    "res_seq": 485,
+    "res_name": "LEU",
+    "plddt": 98.06,
+    "ca_xyz": [
+      -58.605,
+      26.184,
+      -58.181
+    ],
+    "min_dist_heme_oxo_a": 17.812,
+    "min_dist_fe_a": 24.005
+  },
+  "486": {
+    "res_seq": 486,
+    "res_name": "CYS",
+    "plddt": 98.44,
+    "ca_xyz": [
+      -57.512,
+      25.03,
+      -61.633
+    ],
+    "min_dist_heme_oxo_a": 22.32,
+    "min_dist_fe_a": 28.552
+  },
+  "487": {
+    "res_seq": 487,
+    "res_name": "PHE",
+    "plddt": 98.38,
+    "ca_xyz": [
+      -58.973,
+      21.818,
+      -63.115
+    ],
+    "min_dist_heme_oxo_a": 17.418,
+    "min_dist_fe_a": 23.303
+  },
+  "488": {
+    "res_seq": 488,
+    "res_name": "ILE",
+    "plddt": 98.19,
+    "ca_xyz": [
+      -56.06,
+      20.612,
+      -65.323
+    ],
+    "min_dist_heme_oxo_a": 23.969,
+    "min_dist_fe_a": 30.212
+  },
+  "489": {
+    "res_seq": 489,
+    "res_name": "PRO",
+    "plddt": 96.94,
+    "ca_xyz": [
+      -57.313,
+      17.918,
+      -67.788
+    ],
+    "min_dist_heme_oxo_a": 25.82,
+    "min_dist_fe_a": 31.958
+  },
+  "490": {
+    "res_seq": 490,
+    "res_name": "VAL",
+    "plddt": 92.56,
+    "ca_xyz": [
+      -55.458,
+      14.567,
+      -67.414
+    ],
+    "min_dist_heme_oxo_a": 24.65,
+    "min_dist_fe_a": 31.066
+  }
+}

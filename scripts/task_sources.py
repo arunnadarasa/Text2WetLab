@@ -28,6 +28,7 @@ REF = {
     "quantum-chemistry-assay": ("tasks/quantum-chemistry-assay/solution/protocol.py", "compiled from X2C/cc-pVDZ QM/MM 7P0O CISD1 stoichiometry IR"),
     "nhs-dpyd-ctdna-prep": ("tasks/nhs-dpyd-ctdna-prep/solution/protocol.py", "compiled from NHS GMS M215 1.2x SPRI 24-patient IR"),
     "dpyd-fe4s4-vus-reflex": ("tasks/dpyd-fe4s4-vus-reflex/solution/protocol.py", "compiled from PDB 1H7X/AF-Q12882-F1 [4Fe-4S] LUCJ-SQD & Offer 2014 340 nm 5-FU reflex IR"),
+    "cyp2c19-heme-clopidogrel-reflex": ("tasks/cyp2c19-heme-clopidogrel-reflex/solution/protocol.py", "compiled from PDB 4GQS/AF-P33261-F1 Heme Compound I S-CORE SQD & NICE DG59 clopidogrel->2-oxo-clopidogrel LC-MS/MS reflex IR"),
     # a <task>-hard variant gives the agent the paper instead of the steps; it shares its base task's reference,
     # except heat-shock, whose hard variant is a different protocol (APEX protocol 1)
     "ecoli-heat-shock-transformation-hard": (None, "APEX protocol 1 (the paper the agent gets); AGPL-3.0: cannot be vendored"),

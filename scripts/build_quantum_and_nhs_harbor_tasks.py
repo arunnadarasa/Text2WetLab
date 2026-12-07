@@ -687,7 +687,110 @@ Reactions are assembled in wells A1:A6 and controls B1:B2 of a 96-well UV-transp
         description_easy="Opentrons OT-2 clinical reflex DPYD [4Fe-4S] VUS 5-FU catabolism (340 nm NADPH) assay",
         description_hard="Paper-only Opentrons OT-2 clinical reflex DPYD [4Fe-4S] VUS 5-FU catabolism (340 nm NADPH) assay",
     )
-    print("Scaffolded all 6 Quantum & NHS Harbor tasks cleanly.")
+
+    # 4. Human CYP2C19 Heme Compound I VUS Reflex Clopidogrel -> 2-Oxo-Clopidogrel Microsomal LC-MS/MS Assay Pair (NICE DG59)
+    cyp_ir = {
+        "title": "Human CYP2C19 Heme Compound I VUS Reflex Clopidogrel Bioactivation & LC-MS/MS Quench Assay (NICE DG59)",
+        "containers": [
+            {"name": "kpo4_mgcl2_buffer_tube", "kind": "tube_1.5ml", "description": "100 mM potassium phosphate pH 7.4 + 3.3 mM MgCl2 reaction buffer (1200 µL)", "assumed": False},
+            {"name": "wt_cyp2c19_microsomes_tube", "kind": "tube_1.5ml", "description": "Recombinant wild-type human CYP2C19*1 + CPR supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "r144h_cyp2c19_vus_tube", "kind": "tube_1.5ml", "description": "Recombinant CYP2C19*9 p.Arg144His (rs17884712) non-*2/*3/*17 VUS supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "r433w_cyp2c19_nofunc_tube", "kind": "tube_1.5ml", "description": "Recombinant CYP2C19*5 p.Arg433Trp (rs56337013 heme-ligand) no-function control supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "r410c_cyp2c19_normal_tube", "kind": "tube_1.5ml", "description": "Recombinant CYP2C19*13 p.Arg410Cys (rs17879685) normal-function specificity control supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "clopidogrel_100um_tube", "kind": "tube_1.5ml", "description": "Clopidogrel prodrug 100 µM substrate stock (300 µL)", "assumed": False},
+            {"name": "nadph_regen_tube", "kind": "tube_1.5ml", "description": "NADPH regenerating system (1.3 mM NADP+, 3.3 mM G6P, 0.4 U/mL G6PDH, 400 µL)", "assumed": False},
+            {"name": "acn_d4_quench_tube", "kind": "tube_1.5ml", "description": "Ice-cold acetonitrile + 100 nM clopidogrel-d4 LC-MS/MS stop solution (800 µL)", "assumed": False},
+            {"name": "cyp2c19_reflex_plate", "kind": "plate_96", "description": "96-well polypropylene microsomal bioactivation & LC-MS/MS quench plate", "assumed": False},
+        ],
+        "initial_contents": [
+            {"container": "kpo4_mgcl2_buffer_tube", "wells": [], "reagent": "kpo4_mgcl2_ph74", "volume_ul": 1200, "assumed": False},
+            {"container": "wt_cyp2c19_microsomes_tube", "wells": [], "reagent": "cyp2c19_wt_supersomes", "volume_ul": 200, "assumed": False},
+            {"container": "r144h_cyp2c19_vus_tube", "wells": [], "reagent": "cyp2c19_r144h_vus", "volume_ul": 200, "assumed": False},
+            {"container": "r433w_cyp2c19_nofunc_tube", "wells": [], "reagent": "cyp2c19_r433w_nofunc", "volume_ul": 200, "assumed": False},
+            {"container": "r410c_cyp2c19_normal_tube", "wells": [], "reagent": "cyp2c19_r410c_normal", "volume_ul": 200, "assumed": False},
+            {"container": "clopidogrel_100um_tube", "wells": [], "reagent": "clopidogrel_100um", "volume_ul": 300, "assumed": False},
+            {"container": "nadph_regen_tube", "wells": [], "reagent": "nadph_regenerating_mix", "volume_ul": 400, "assumed": False},
+            {"container": "acn_d4_quench_tube", "wells": [], "reagent": "acn_clopidogrel_d4_quench", "volume_ul": 800, "assumed": False},
+        ],
+        "steps": [
+            {"kind": "transfer", "source": "kpo4_mgcl2_buffer_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6"], "volume_ul": 60, "reagent": "kpo4_mgcl2_ph74", "mix_cycles": None, "action": "", "source_quote": "60 µL potassium phosphate/MgCl2 pH 7.4 buffer into reaction wells A1:A6", "assumed": False, "note": "60 + 15 + 10 + 15 = 100 µL reaction"},
+            {"kind": "transfer", "source": "kpo4_mgcl2_buffer_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["B1"], "volume_ul": 70, "reagent": "kpo4_mgcl2_ph74", "mix_cycles": None, "action": "", "source_quote": "70 µL buffer into clopidogrel-free blank well B1", "assumed": False, "note": "70 + 15 + 15 = 100 µL"},
+            {"kind": "transfer", "source": "kpo4_mgcl2_buffer_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["B2"], "volume_ul": 75, "reagent": "kpo4_mgcl2_ph74", "mix_cycles": None, "action": "", "source_quote": "75 µL buffer into microsome-free hydrolysis blank well B2", "assumed": False, "note": "75 + 10 + 15 = 100 µL"},
+            {"kind": "transfer", "source": "wt_cyp2c19_microsomes_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A2", "B1"], "volume_ul": 15, "reagent": "cyp2c19_wt_supersomes", "mix_cycles": None, "action": "", "source_quote": "15 µL wild-type CYP2C19*1 supersomes into duplicate reference wells A1:A2 and substrate-free control B1", "assumed": False, "note": "30 pmol/mL final"},
+            {"kind": "transfer", "source": "r144h_cyp2c19_vus_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A3:A4"], "volume_ul": 15, "reagent": "cyp2c19_r144h_vus", "mix_cycles": None, "action": "", "source_quote": "15 µL CYP2C19*9 p.Arg144His (rs17884712) supersomes into duplicate test wells A3:A4", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "r433w_cyp2c19_nofunc_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A5"], "volume_ul": 15, "reagent": "cyp2c19_r433w_nofunc", "mix_cycles": None, "action": "", "source_quote": "15 µL CYP2C19*5 p.Arg433Trp (rs56337013 heme-ligand) no-function control supersomes into A5", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "r410c_cyp2c19_normal_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A6"], "volume_ul": 15, "reagent": "cyp2c19_r410c_normal", "mix_cycles": None, "action": "", "source_quote": "15 µL CYP2C19*13 p.Arg410Cys (rs17879685) normal-function specificity control supersomes into A6", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "clopidogrel_100um_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6", "B2"], "volume_ul": 10, "reagent": "clopidogrel_100um", "mix_cycles": None, "action": "", "source_quote": "10 µL of 100 µM clopidogrel prodrug into A1:A6 and B2 (omitted from B1; fresh tip per microsome well)", "assumed": False, "note": "10 µM final clopidogrel"},
+            {"kind": "transfer", "source": "nadph_regen_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 15, "reagent": "nadph_regenerating_mix", "mix_cycles": None, "action": "", "source_quote": "Initiate Compound I [Fe(IV)=O] catalysis with 15 µL NADPH regenerating system into A1:A6 and B1:B2 (100 µL reaction volume)", "assumed": False, "note": ""},
+            {"kind": "mix", "source": "", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 50, "reagent": "", "mix_cycles": 4, "action": "", "source_quote": "Mix 4 cycles of 50 µL with a fresh tip per well to prevent wild-type microsome carryover", "assumed": False, "note": ""},
+            {"kind": "manual", "source": "", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Incubate 30 min at 37 C for CYP2C19 Compound I clopidogrel -> 2-oxo-clopidogrel oxidation", "source_quote": "Incubate 30 min at 37 °C for microsomal clopidogrel bioactivation", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "acn_d4_quench_tube", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 50, "reagent": "acn_clopidogrel_d4_quench", "mix_cycles": None, "action": "", "source_quote": "Quench all 8 wells (A1:A6, B1:B2) with 50 µL ice-cold acetonitrile + 100 nM clopidogrel-d4 internal standard (150 µL quenched total; fresh tip per well)", "assumed": False, "note": ""},
+            {"kind": "mix", "source": "", "source_wells": [], "dest": "cyp2c19_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 75, "reagent": "", "mix_cycles": 5, "action": "", "source_quote": "Mix quenched wells 5 cycles of 75 µL with a fresh tip per well prior to centrifugation and LC-MS/MS 2-oxo-clopidogrel readout", "assumed": False, "note": ""},
+        ],
+        "assumptions": [
+            "All 8 wells A1:A6, B1:B2 reach 100 µL catalytic reaction volume before incubation and 150 µL total volume after 50 µL acetonitrile/clopidogrel-d4 quench.",
+            "Strict fresh-tip isolation prevents active wild-type CYP2C19*1 microsomes from contaminating deficient VUS wells (NHS DCB0129).",
+        ],
+    }
+    cyp_nl = (
+        "Assemble and quench an 8-well (`100 µL` reaction -> `150 µL` quenched) NICE `DG59` clinical reflex human `CYP2C19` "
+        "Heme Compound I `clopidogrel -> 2-oxo-clopidogrel` microsomal bioactivation assay in `cyp2c19_reflex_plate` (`A1:A6` and "
+        "blanks `B1:B2`) under NHS `DCB0129` fresh-tip isolation: dispense `100 mM` potassium phosphate/`MgCl2` pH 7.4 buffer "
+        "(`60 µL` into `A1:A6`, `70 µL` into substrate-free blank `B1`, `75 µL` into microsome-free blank `B2`), `15 µL` of "
+        "`200 pmol/mL` wild-type `CYP2C19*1` supersomes into `A1:A2` and `B1`, `15 µL` of `CYP2C19*9` `p.Arg144His` (`rs17884712`) "
+        "into `A3:A4`, `15 µL` of `CYP2C19*5` `p.Arg433Trp` (`rs56337013` no-function heme-ligand control) into `A5`, and `15 µL` "
+        "of `CYP2C19*13` `p.Arg410Cys` (`rs17879685` normal-function specificity control) into `A6` (leaving `B2` microsome-free), "
+        "add `10 µL` of `100 µM` `clopidogrel` into `A1:A6` and `B2` (omitting `clopidogrel` in `B1`), initiate catalysis with "
+        "`15 µL` `NADPH` regenerating system into all 8 wells (`A1:A6`, `B1:B2`), mix 4 cycles at `50 µL` (fresh tip per well), "
+        "record a `30 min` `37 °C` incubation, then quench all 8 wells (`A1:A6`, `B1:B2`) with `50 µL` ice-cold acetonitrile + "
+        "`100 nM` `clopidogrel-d4` internal standard and mix 5 cycles at `75 µL` (fresh tip per well) for `LC-MS/MS` quantitation."
+    )
+    cyp_assumptions = (
+        "# Assumptions & NHS DCB0129 Stroke-Prevention Reflex Guardrails (`cyp2c19-heme-clopidogrel-reflex`)\n\n"
+        "- Triggered under NICE `DG59` when explicit-`Fe(3d)` Compound I `[Fe(IV)=O]` `S-CORE SQD` + `Kirchhoff` allostery flags a non-`*2/*3/*17` `CYP2C19` missense allele missed by rapid point-of-care kits and `AlphaMissense` (`e.g. *9 p.Arg144His`, `AM = 0.1736`).\n"
+        "- Prescriber authorizes immediate interim alternative antiplatelet therapy (`dipyridamole + aspirin` or `ticagrelor`) pending `LC-MS/MS` `2-oxo-clopidogrel` confirmation (`NHS DCB0129` human authority).\n"
+    )
+    cyp_paper_txt = """METHODS — Automated NICE DG59 Human CYP2C19 Heme Compound I VUS Reflex Clopidogrel Bioactivation & LC-MS/MS Quench Assay
+
+1. Preventative Stroke Pharmacogenomics & Compound I [Fe(IV)=O] Rationale (PDB 4GQS / AF-P33261-F1):
+Under NHS NICE Diagnostics Guidance DG59 (July 2024), CYP2C19 genotyping guides antiplatelet selection after ischaemic stroke or transient ischaemic attack (TIA) because clopidogrel is an inactive prodrug requiring two sequential cytochrome P450 oxidations—dominated by CYP2C19 Heme Compound I [Fe(IV)=O(Por+.)(Cys435-S-)] Two-State Reactivity (PDB 4GQS, DOI: 10.1074/jbc.m112.408179, PMID: 23118231)—to form 2-oxo-clopidogrel and the active thiol metabolite. Rapid point-of-care kits (*2, *3, *17) miss all rare and ancestry-enriched coding missense alleles (CPIC Guideline, Lee et al., DOI: 10.1002/cpt.2526, PMID: 35034351), while AlphaMissense misclassifies African-enriched CYP2C19*9 p.Arg144His (rs17884712, AM = 0.1736; Blaisdell et al., PMID: 12142727, 28% WT activity) and South/East Asian *26 p.Asp256Asn (AM = 0.1369) as benign. Whenever explicit-Fe(3d) X2C/def2-SVP QM/MM + Multi-Batch S-CORE SQD predicts < 75% WT bioactivation, an automated Opentrons OT-2 8-well microsomal assay confirms true 2-oxo-clopidogrel catalytic impairment while the stroke physician provides interim non-clopidogrel antiplatelet cover.
+
+2. Stock Solutions & 8-Well Plate Layout (100 uL Catalytic Reaction -> 150 uL Quenched Final Volume):
+Reactions are assembled in wells A1:A6 and blanks B1:B2 of a 96-well polypropylene plate (cyp2c19_reflex_plate):
+- 100 mM potassium phosphate pH 7.4 + 3.3 mM MgCl2 buffer (kpo4_mgcl2_buffer_tube, 1200 uL): dispense 60 uL into reaction wells A1:A6, 70 uL into substrate-free blank B1, and 75 uL into microsome-free hydrolysis blank B2.
+- 200 pmol/mL recombinant wild-type CYP2C19*1 + CPR supersomes (wt_cyp2c19_microsomes_tube, 200 uL): dispense 15 uL into duplicate reference wells A1 and A2, and 15 uL into substrate-free blank B1.
+- 200 pmol/mL recombinant CYP2C19*9 p.Arg144His supersomes (r144h_cyp2c19_vus_tube, 200 uL): dispense 15 uL into duplicate test wells A3 and A4.
+- 200 pmol/mL recombinant CYP2C19*5 p.Arg433Trp heme-ligand no-function control supersomes (r433w_cyp2c19_nofunc_tube, 200 uL): dispense 15 uL into positive deficiency control well A5.
+- 200 pmol/mL recombinant CYP2C19*13 p.Arg410Cys normal-function specificity control supersomes (r410c_cyp2c19_normal_tube, 200 uL): dispense 15 uL into normal control well A6 (0 uL microsomes in B2).
+- 100 uM clopidogrel prodrug stock (clopidogrel_100um_tube, 300 uL): dispense 10 uL into A1:A6 and B2 (10 uM final; omit clopidogrel in B1; fresh tip per microsome well).
+- NADPH regenerating system (nadph_regen_tube, 400 uL): dispense 15 uL into all 8 wells A1:A6 and B1:B2 to reach exactly 100 uL reaction volume per well, then mix each well 4 cycles of 50 uL using a fresh tip per well under NHS DCB0129 isolation.
+
+3. Incubation & Acetonitrile / Clopidogrel-d4 LC-MS/MS Quench:
+- Incubate for 30 min at 37 °C to form 2-oxo-clopidogrel.
+- Terminate catalysis by dispensing 50 uL of ice-cold acetonitrile containing 100 nM clopidogrel-d4 internal standard (acn_d4_quench_tube, 800 uL) into all 8 wells A1:A6 and B1:B2 (bringing total quenched volume to 150 uL per well; fresh tip per well), followed by 5 mixing cycles of 75 uL per well with a fresh tip per well prior to protein precipitation centrifugation and LC-MS/MS quantitation.
+"""
+    cyp_rubric_tasks = [
+        {"id": "buffer_and_microsome_allocation", "text": "60 uL buffer in A1:A6, 70 uL in B1, 75 uL in B2; 15 uL WT CYP2C19*1 in A1:A2 & B1, 15 uL R144H in A3:A4, 15 uL R433W in A5, 15 uL R410C in A6, and 0 uL microsomes in B2."},
+        {"id": "clopidogrel_and_nadph_100ul", "text": "10 uL of 100 uM clopidogrel added to A1:A6 and B2 (omitted in B1), plus 15 uL NADPH regenerating mix to all 8 wells (A1:A6, B1:B2) reaching 100 uL reaction volume, mixed 4 cycles of 50 uL with fresh tip per well."},
+        {"id": "incubation_and_acn_quench_150ul", "text": "30 min 37 C incubation recorded, followed by 50 uL ice-cold acetonitrile + clopidogrel-d4 quench into A1:A6 and B1:B2 (150 uL final volume) and 5-cycle 75 uL fresh-tip mixing."},
+        {"id": "dcb0129_zero_carryover", "text": "Strict fresh-tip isolation enforced across all microsome-contacting dispenses and mixes so WT CYP2C19*1 never contaminates deficient VUS wells."},
+    ]
+    scaffold_task_pair(
+        base_name="cyp2c19-heme-clopidogrel-reflex",
+        ir_dict=cyp_ir,
+        nl_instruction=cyp_nl,
+        assumptions_md=cyp_assumptions,
+        paper_slug="cyp2c19-4gqs-heme",
+        paper_relation_easy="NICE DG59 & CPIC Clopidogrel (PMID:35034351) + PDB 4GQS/AF-P33261-F1 Compound I microsomal LC-MS/MS reflex assay",
+        paper_txt_hard=cyp_paper_txt,
+        hard_goal_intro="Automate the 8-well (`100 µL` reaction -> `150 µL` quenched) NICE `DG59` clinical reflex human `CYP2C19` Heme Compound I `clopidogrel -> 2-oxo-clopidogrel` microsomal bioactivation and `LC-MS/MS` quench assay (`A1:A6` and blanks `B1:B2`) specified in `/data/paper.txt`.",
+        hard_source_note="The microsomal reflex protocol linking CYP2C19 Heme Compound I (PDB 4GQS, DOI: 10.1074/jbc.m112.408179, PMID: 23118231; CPIC DOI: 10.1002/cpt.2526, PMID: 35034351) explicit-Fe(3d) S-CORE SQD predictions to LC-MS/MS clopidogrel bioactivation is provided.",
+        rubric_easy_tasks=cyp_rubric_tasks,
+        rubric_hard_tasks=cyp_rubric_tasks,
+        description_easy="Opentrons OT-2 NICE DG59 reflex CYP2C19 Compound I clopidogrel bioactivation & LC-MS/MS quench assay",
+        description_hard="Paper-only Opentrons OT-2 NICE DG59 reflex CYP2C19 Compound I clopidogrel bioactivation & LC-MS/MS quench assay",
+    )
+    print("Scaffolded all 8 Quantum & NHS Harbor tasks (19 total Harbor tasks) cleanly.")
 
 
 if __name__ == "__main__":

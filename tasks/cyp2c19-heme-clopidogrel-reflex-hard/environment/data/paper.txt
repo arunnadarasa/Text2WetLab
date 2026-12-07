@@ -1,0 +1,18 @@
+METHODS — Automated NICE DG59 Human CYP2C19 Heme Compound I VUS Reflex Clopidogrel Bioactivation & LC-MS/MS Quench Assay
+
+1. Preventative Stroke Pharmacogenomics & Compound I [Fe(IV)=O] Rationale (PDB 4GQS / AF-P33261-F1):
+Under NHS NICE Diagnostics Guidance DG59 (July 2024), CYP2C19 genotyping guides antiplatelet selection after ischaemic stroke or transient ischaemic attack (TIA) because clopidogrel is an inactive prodrug requiring two sequential cytochrome P450 oxidations—dominated by CYP2C19 Heme Compound I [Fe(IV)=O(Por+.)(Cys435-S-)] Two-State Reactivity (PDB 4GQS, DOI: 10.1074/jbc.m112.408179, PMID: 23118231)—to form 2-oxo-clopidogrel and the active thiol metabolite. Rapid point-of-care kits (*2, *3, *17) miss all rare and ancestry-enriched coding missense alleles (CPIC Guideline, Lee et al., DOI: 10.1002/cpt.2526, PMID: 35034351), while AlphaMissense misclassifies African-enriched CYP2C19*9 p.Arg144His (rs17884712, AM = 0.1736; Blaisdell et al., PMID: 12142727, 28% WT activity) and South/East Asian *26 p.Asp256Asn (AM = 0.1369) as benign. Whenever explicit-Fe(3d) X2C/def2-SVP QM/MM + Multi-Batch S-CORE SQD predicts < 75% WT bioactivation, an automated Opentrons OT-2 8-well microsomal assay confirms true 2-oxo-clopidogrel catalytic impairment while the stroke physician provides interim non-clopidogrel antiplatelet cover.
+
+2. Stock Solutions & 8-Well Plate Layout (100 uL Catalytic Reaction -> 150 uL Quenched Final Volume):
+Reactions are assembled in wells A1:A6 and blanks B1:B2 of a 96-well polypropylene plate (cyp2c19_reflex_plate):
+- 100 mM potassium phosphate pH 7.4 + 3.3 mM MgCl2 buffer (kpo4_mgcl2_buffer_tube, 1200 uL): dispense 60 uL into reaction wells A1:A6, 70 uL into substrate-free blank B1, and 75 uL into microsome-free hydrolysis blank B2.
+- 200 pmol/mL recombinant wild-type CYP2C19*1 + CPR supersomes (wt_cyp2c19_microsomes_tube, 200 uL): dispense 15 uL into duplicate reference wells A1 and A2, and 15 uL into substrate-free blank B1.
+- 200 pmol/mL recombinant CYP2C19*9 p.Arg144His supersomes (r144h_cyp2c19_vus_tube, 200 uL): dispense 15 uL into duplicate test wells A3 and A4.
+- 200 pmol/mL recombinant CYP2C19*5 p.Arg433Trp heme-ligand no-function control supersomes (r433w_cyp2c19_nofunc_tube, 200 uL): dispense 15 uL into positive deficiency control well A5.
+- 200 pmol/mL recombinant CYP2C19*13 p.Arg410Cys normal-function specificity control supersomes (r410c_cyp2c19_normal_tube, 200 uL): dispense 15 uL into normal control well A6 (0 uL microsomes in B2).
+- 100 uM clopidogrel prodrug stock (clopidogrel_100um_tube, 300 uL): dispense 10 uL into A1:A6 and B2 (10 uM final; omit clopidogrel in B1; fresh tip per microsome well).
+- NADPH regenerating system (nadph_regen_tube, 400 uL): dispense 15 uL into all 8 wells A1:A6 and B1:B2 to reach exactly 100 uL reaction volume per well, then mix each well 4 cycles of 50 uL using a fresh tip per well under NHS DCB0129 isolation.
+
+3. Incubation & Acetonitrile / Clopidogrel-d4 LC-MS/MS Quench:
+- Incubate for 30 min at 37 °C to form 2-oxo-clopidogrel.
+- Terminate catalysis by dispensing 50 uL of ice-cold acetonitrile containing 100 nM clopidogrel-d4 internal standard (acn_d4_quench_tube, 800 uL) into all 8 wells A1:A6 and B1:B2 (bringing total quenched volume to 150 uL per well; fresh tip per well), followed by 5 mixing cycles of 75 uL per well with a fresh tip per well prior to protein precipitation centrifugation and LC-MS/MS quantitation.

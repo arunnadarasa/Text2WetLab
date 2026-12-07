@@ -30,6 +30,11 @@ STUDIO_DATA_FILES = [
     "results/dpyd_cqa/dpyd_blind_wetlab_metrics.json",
     "results/dpyd_cqa/mse_single_trust_sact_shadow_receipt.json",
     "results/dpyd_cqa/dpyd_60q_qprotsim_allosteric_receipt.json",
+    "results/cqa_v23/prefrozen_metalloenzyme_rate_law.json",
+    "results/cqa_v23/explicit_fe3d_qmmm_dmrg_receipt.json",
+    "results/cqa_v23/heron_score_sqd_and_nexus_iceberg_receipt.json",
+    "results/cqa_v23/multi_ancestry_56variant_atlas_receipt.json",
+    "results/cqa_v23/mse_ics_preventative_stroke_and_sact_cea.json",
 ]
 ORDER = ["claude-sonnet-5.5", "claude-opus-5.5", "claude-fable-5.1", "gpt-6.1-sol", "qwen3.8-2.4t-a95b", "deepseek-v4-pro-0813"]
 NAME = {"claude-sonnet-5.5": "Claude Sonnet 5.5", "claude-opus-5.5": "Claude Opus 5.5", "claude-fable-5.1": "Claude Fable 5.1",

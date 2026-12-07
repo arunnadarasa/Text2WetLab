@@ -754,5 +754,22 @@
    "https://github.com/arunnadarasa/Text2WetLab"
   ],
   "note": "PDB 1H7X (2.01 A) + AF-Q12882-F1 [4Fe-4S] X2C/cc-pVDZ QM/MM LUCJ-SQD & 340 nm NADPH 5-FU->DHFU reflex OT-2 assay"
+ },
+ {
+  "slug": "cyp2c19-4gqs-heme",
+  "dois": [
+   "10.1074/jbc.m112.408179",
+   "10.1002/cpt.2526",
+   "10.1097/00008571-200208000-00009"
+  ],
+  "title": "Structural characterization of human microsomal cytochrome P450 2C19 (PDB 4GQS / AF-P33261-F1 Heme Compound I) and CPIC/NICE DG59 clopidogrel bioactivation reflex testing",
+  "origin": [
+   "RCSB PDB 4GQS (CC0 1.0), AlphaFold DB AF-P33261-F1 (CC BY 4.0), NICE DG59 (2024) & CPIC CYP2C19-Clopidogrel Guideline"
+  ],
+  "pmcid": "PMID:23118231",
+  "known_code": [
+   "https://github.com/arunnadarasa/Text2WetLab"
+  ],
+  "note": "PDB 4GQS (2.87 A) + AF-P33261-F1 Heme Compound I [Fe(IV)=O] S-CORE SQD & NICE DG59 clopidogrel->2-oxo-clopidogrel LC-MS/MS reflex OT-2 assay"
  }
 ]

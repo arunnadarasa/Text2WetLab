@@ -1,0 +1,34 @@
+{
+  "schema": "text2wetlab-prefrozen-zero-parameter-metalloenzyme-rate-law-v2.3",
+  "preregistered_utc": "2026-12-07T18:37:00Z",
+  "zero_fitted_clinical_parameters": true,
+  "cohort_independent_single_variant_scoring": true,
+  "physiological_temperature_k": 310.15,
+  "rt_kcal_mol": 0.6163314,
+  "cpic_clinical_deficiency_cutoff_pct_wt": 75.0,
+  "equations": {
+    "outer_sphere_kirchhoff_weight_W_i": "1.0 if d_min_cofactor_A < 5.0 else clip(((1.0 - alpha_burial_i) / 0.75)^2 * sqrt(C_Kirchhoff(i) / median_whole_protein_C_Kirchhoff), 0.03, 1.35)",
+    "inner_sphere_explicit_fe3d_qmmm_barrier_ddG_kcal_mol": "elec_qmmm_fe3d_shift_kcal_mol + biophysical_steric_charge_dipole_core_kcal_mol (Lehninger/Zimmerman table, 0 clinical labels)",
+    "coupled_eyring_barrier_kcal_mol": "W_i * ddG_inner_fe3d_kcal_mol",
+    "predicted_residual_activity_pct_wt": "100.0 * exp(-ddG_coupled_kcal_mol / 0.6163314)",
+    "clinical_call": "Deficient (Decreased / No Function -> Trigger Opentrons OT-2 Reflex & Clinician Review) iff predicted_pct_wt < 75.0"
+  },
+  "target_genes": [
+    {
+      "symbol": "CYP2C19",
+      "ensembl_gene": "ENSG00000165841",
+      "mane_select_transcript": "ENST00000371321",
+      "uniprot": "P33261",
+      "pdb_holo": "4GQS (Compound I [Fe(IV)=O(Por+.)(Cys435-S-)])",
+      "nhs_guideline": "NICE DG59 (July 2024 — CYP2C19 genotype testing after ischaemic stroke or TIA)"
+    },
+    {
+      "symbol": "DPYD",
+      "ensembl_gene": "ENSG00000188641",
+      "mane_select_transcript": "ENST00000370192",
+      "uniprot": "Q12882",
+      "pdb_holo": "1H7X (Explicit [4Fe-4S] / [Fe2S2-Gln156] Electron-Transfer Chain)",
+      "nhs_guideline": "NHS England SACT Commissioning Policy & CPIC Fluoropyrimidine Guideline"
+    }
+  ]
+}

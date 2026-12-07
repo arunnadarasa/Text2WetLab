@@ -1,0 +1,39 @@
+schema_version = "1.4"
+
+[task]
+name = "text2wetlab/cyp2c19-heme-clopidogrel-reflex-hard"
+version = "0.2.0"
+description = "Paper-only Opentrons OT-2 NICE DG59 reflex CYP2C19 Compound I clopidogrel bioactivation & LC-MS/MS quench assay"
+authors = [{ name = "Text2WetLab" }, { name = "Arun Nadarasa" }]
+keywords = ["opentrons", "ot-2", "quantum-chemistry", "nhs-dcb0129", "lab-automation"]
+
+[metadata]
+level = "hard"
+steps = 13
+containers = 9
+source = "handwritten"
+deck = "specified"
+grading = "simulator gate + end-state checks + Sonnet 5.5 rubric judge (75% core: robot practice, tips/contamination, fidelity; 25% task-specific)"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+env = { ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY:-}", OPENROUTER_API_KEY = "${OPENROUTER_API_KEY:-}", JUDGE_MODEL = "${JUDGE_MODEL:-}" }
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["api.anthropic.com", "openrouter.ai", "registry.npmjs.org"]
+build_timeout_sec = 1200.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+gpus = 0
+
+[checks]
+free_wells = []
+
+[[metadata.papers]]
+slug = "cyp2c19-4gqs-heme"
+relation = "paper-only variant of cyp2c19-heme-clopidogrel-reflex; agent derives quantities from /data/paper.txt"
