@@ -39,6 +39,22 @@
    "url": "https://doi.org/10.1101/2024.08.13.607171"
   }
  ],
+ "dpyd-fe4s4-vus-reflex": [
+  {
+   "source": "dpyd-1h7x-fe4s4",
+   "title": "Comparative functional analysis of human DPYD [4Fe-4S] electron-transfer variants (PDB 1H7X / AF-Q12882-F1) for 5-fluorouracil reflex enzyme testing",
+   "doi": "10.1158/0008-5472.can-13-2482",
+   "url": "https://doi.org/10.1158/0008-5472.can-13-2482"
+  }
+ ],
+ "dpyd-fe4s4-vus-reflex-hard": [
+  {
+   "source": "dpyd-1h7x-fe4s4",
+   "title": "Comparative functional analysis of human DPYD [4Fe-4S] electron-transfer variants (PDB 1H7X / AF-Q12882-F1) for 5-fluorouracil reflex enzyme testing",
+   "doi": "10.1158/0008-5472.can-13-2482",
+   "url": "https://doi.org/10.1158/0008-5472.can-13-2482"
+  }
+ ],
  "ecoli-heat-shock-transformation": [
   {
    "source": "apex",

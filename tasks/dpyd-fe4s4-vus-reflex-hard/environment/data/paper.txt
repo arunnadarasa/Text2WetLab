@@ -1,0 +1,20 @@
+METHODS — Automated Human DPYD [4Fe-4S] VUS Reflex 5-Fluorouracil Catabolism Assay (340 nm NADPH Oxidation)
+
+1. Quantum-to-WetLab Clinical Reflex Rationale (PDB 1H7X / AF-Q12882-F1):
+Standard NHS England 4-variant DPYD genotyping (*2A, HapB3, c.2846A>T, *13) misses non-European and rare missense variants along the four [4Fe-4S] (SF4 1026–1029) electron-transfer cubanes, while co-evolutionary fold classifiers (AlphaMissense = 0.1532) classify African-ancestry p.Tyr186Cys (rs115232898; Offer et al., Cancer Res. 2014, DOI: 10.1158/0008-5472.can-13-2482, PMID: 24648345) as benign. Conversely, sequence conservation tools (SIFT/PolyPhen) misclassify normal-function p.Met166Val (rs2297595, 120% WT activity) as deleterious. Whenever first-principles [4Fe-4S] X2C/cc-pVDZ QM/MM + 56-qubit IBM Heron r2 LUCJ-SQD (ibm_fez, job dcbe4isaia7s73esq5dg) predicts reduced Marcus electron-transfer rate (< 75% WT), an automated Opentrons OT-2 8-well enzymatic reflex assay confirms true catalytic deficiency at >99% specificity prior to SACT dose modification.
+
+2. Stock Reagents & 8-Well UV Plate Layout (Final Reaction Volume = 100 uL per well):
+Reactions are assembled in wells A1:A6 and controls B1:B2 of a 96-well UV-transparent plate (reflex_assay_plate):
+- Potassium phosphate pH 7.4 buffer stock (kpo4_buffer_tube, 1200 uL)
+- 2 mM NADPH cofactor stock (nadph_2mm_tube, 300 uL; final concentration 200 uM -> add 10 uL to all 8 wells A1:A6 and B1:B2)
+- 200 nM recombinant wild-type human DPYD [4Fe-4S] holoprotein (wt_dpyd_tube, 200 uL; final concentration 30 nM -> add 15 uL to duplicate reference wells A1 and A2, and 15 uL to substrate-free NADPH-oxidase blank well B1)
+- 200 nM recombinant DPYD p.Tyr186Cys VUS (y186c_dpyd_tube, 200 uL -> add 15 uL to duplicate test wells A3 and A4)
+- 200 nM recombinant DPYD p.Gln156Glu SF4-1026 ligand mutant (q156e_dpyd_tube, 200 uL -> add 15 uL to no-function positive deficiency control well A5)
+- 200 nM recombinant DPYD p.Met166Val variant (m166v_dpyd_tube, 200 uL -> add 15 uL to normal-function specificity control well A6)
+- 500 uM 5-fluorouracil substrate stock (fluorouracil_500um_tube, 300 uL; final concentration 50 uM -> add 10 uL to reaction wells A1:A6 and no-enzyme blank B2; omit 5-FU in B1)
+
+3. Buffer Fill & NHS DCB0129 Fresh-Tip Isolation:
+- Dispense potassium phosphate pH 7.4 buffer first so every well totals exactly 100 uL: 65 uL into wells A1:A6 (65 + 10 NADPH + 15 enzyme + 10 5-FU = 100 uL), 75 uL into substrate-free blank B1 (75 + 10 NADPH + 15 WT enzyme = 100 uL), and 80 uL into enzyme-free blank B2 (80 + 10 NADPH + 10 5-FU = 100 uL).
+- Dispense 10 uL of 2 mM NADPH into A1:A6 and B1:B2, then dispense 15 uL of each respective enzyme stock (WT into A1:A2 and B1; p.Tyr186Cys into A3:A4; p.Gln156Glu into A5; p.Met166Val into A6; 0 uL enzyme in B2).
+- Initiate 5-FU reduction by adding 10 uL of 500 uM 5-fluorouracil to A1:A6 and B2 (fresh tip whenever contacting enzyme-containing wells), then mix each of the 8 wells (A1:A6, B1:B2) for 3 cycles of 50 uL using a fresh tip for every single well so zero active WT holoprotein carries over into p.Tyr186Cys or p.Gln156Glu wells.
+- Incubate for 20 min at 37 °C and measure 340 nm NADPH -> NADP+ oxidation kinetics relative to WT (A1:A2 minus B1/B2 blanks).

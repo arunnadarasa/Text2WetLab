@@ -1,0 +1,208 @@
+{
+  "schema": "text2wetlab-dpyd-fe4s4-x2c-ccpvdz-qmmm-dmrg-v2.1",
+  "phi_present": false,
+  "unconditional_bqp_advantage": false,
+  "target_protein": "Homo sapiens DPYD (UniProt Q12882) [4Fe-4S] Electron-Transfer Chain",
+  "structural_hybrid": {
+    "pdb_id": "1H7X",
+    "alphafold_human_id": "AF-Q12882-F1-v6",
+    "resolution_1h7x_a": 2.01,
+    "conserved_fe4s4_ligands_exact": "16/16",
+    "kabsch_rmsd_16_fe4s4_ca_a": 0.1137,
+    "mean_fe4s4_plddt": 98.41,
+    "dicubane_1026_1027_center_dist_a": 11.8191,
+    "sf4_1026_fe3_gln156_oe1_dist_a": 2.0057,
+    "sf4_1026_fe1_cys91_sg_dist_a": 2.3638,
+    "sf4_1026_to_tyr186_oh_dist_a": 28.5582,
+    "sf4_1026_to_5fu_urf_dist_a": 42.8781,
+    "sf4_1026_k4_fe_fe_edges_a": [
+      2.8554,
+      2.8902,
+      2.7799,
+      2.9551,
+      2.8089,
+      2.8532
+    ]
+  },
+  "basis_and_relativity": "PySCF 2.15 Scalar-Relativistic X2C (sfx2c1e) / cc-pVDZ + Human AF-Q12882-F1 QM/MM",
+  "nao_sf4_1026_cc_pvdz": 88,
+  "nao_sf4_1027_cc_pvdz": 92,
+  "n_mm_point_charges": 260,
+  "rhf_sf4_1026_x2c_ccpvdz_ha": -1272.1897196106,
+  "rhf_sf4_1027_x2c_ccpvdz_ha": -1595.8946012511,
+  "tyr186c_rs115232898_qmmm_shift_mha": 0.5664,
+  "scale0_12q_exact_anchor": {
+    "qubits": 12,
+    "fci_determinants": 400,
+    "pyscf_exact_casci_ha": -1272.5515182285,
+    "pyscf_casci_wall_ms": 193.351,
+    "block2_dmrg_m128_ha": -1272.5514787766,
+    "casci_vs_dmrg_abs_diff_ha": 3.945e-05,
+    "fcidump_sha256": "82cc556fddd5c248fd99a71608c5337ad8d83e8116219637d82b90757cb90e50",
+    "dmrg_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG (C++ get_dmrg_results discarded_weights)",
+      "fcidump": "dpyd_sf4_1026_x2c_ccpvdz_qmmm_6e6o.fcidump",
+      "norb": 6,
+      "nelec": 6,
+      "ecore_ha": -1267.0864921699,
+      "e_dmrg_converged_ha": -1272.5514787766,
+      "triplet_e_ha": -1272.5515182271,
+      "singlet_triplet_gap_mha": -0.0395,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 16,
+          "energy_ha": -1272.5514787767,
+          "final_sweep_discarded_weight": 1.926361e-06,
+          "max_sweep_discarded_weight": 8.252701e-06,
+          "wall_ms": 170.733
+        },
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -1272.5514787766,
+          "final_sweep_discarded_weight": 3.20568e-21,
+          "max_sweep_discarded_weight": 9.115149e-08,
+          "wall_ms": 257.264
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -1272.5514787766,
+          "final_sweep_discarded_weight": 2.979116e-24,
+          "max_sweep_discarded_weight": 8.847318e-16,
+          "wall_ms": 155.921
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -1272.5514787766,
+          "final_sweep_discarded_weight": 3.150787e-24,
+          "max_sweep_discarded_weight": 4.657251e-24,
+          "wall_ms": 158.091
+        }
+      ],
+      "total_dmrg_ms": 2761.056
+    }
+  },
+  "scale1_32q_single_k4_cubane": {
+    "qubits": 32,
+    "fci_determinants": 165636900,
+    "fcidump_sha256": "d2e58c0d9106722181e2c744a054a44f24c4f523d888dab93efa5c3515cd4d1b",
+    "dmrg_m32_discarded_weight": 0.01844093,
+    "dmrg_m512_discarded_weight": 0.003028952,
+    "dmrg_m512_energy_ha": -1270.723633997,
+    "singlet_triplet_gap_mha": 12.7657,
+    "dmrg_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG (C++ get_dmrg_results discarded_weights)",
+      "fcidump": "dpyd_sf4_1026_k4_cubane_16e16o.fcidump",
+      "norb": 16,
+      "nelec": 16,
+      "ecore_ha": -1241.3886147907,
+      "e_dmrg_converged_ha": -1270.723633997,
+      "triplet_e_ha": -1270.7108682729,
+      "singlet_triplet_gap_mha": 12.7657,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -1270.5611297001,
+          "final_sweep_discarded_weight": 0.01844093,
+          "max_sweep_discarded_weight": 0.01844093,
+          "wall_ms": 2518.398
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -1270.6608015923,
+          "final_sweep_discarded_weight": 0.00982709,
+          "max_sweep_discarded_weight": 0.01248859,
+          "wall_ms": 4085.976
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -1270.6911167756,
+          "final_sweep_discarded_weight": 0.006512852,
+          "max_sweep_discarded_weight": 0.006512852,
+          "wall_ms": 10239.382
+        },
+        {
+          "bond_dim_m": 256,
+          "energy_ha": -1270.711731919,
+          "final_sweep_discarded_weight": 0.005075836,
+          "max_sweep_discarded_weight": 0.005102577,
+          "wall_ms": 45224.828
+        },
+        {
+          "bond_dim_m": 512,
+          "energy_ha": -1270.723633997,
+          "final_sweep_discarded_weight": 0.003028952,
+          "max_sweep_discarded_weight": 0.003028952,
+          "wall_ms": 144448.518
+        }
+      ],
+      "total_dmrg_ms": 254085.277
+    }
+  },
+  "scale2_56q_coupled_dicubane": {
+    "qubits": 56,
+    "fci_determinants": 1609341595560000,
+    "dense_fci_vector_pebibytes": 22.87,
+    "fcidump_sha256": "0efb4b83ed846422c001552b227f736b99a770c389630de6faaafb58bc7d1ee9",
+    "dmrg_m32_discarded_weight": 5.60847e-05,
+    "dmrg_m512_discarded_weight": 0.0006999111,
+    "dmrg_m32_to_m512_correlation_gain_mha": 575.6369,
+    "dmrg_m512_energy_ha": -2865.8401926456,
+    "dmrg_trace": {
+      "engine": "pyblock2 SU(2) Spin-Adapted DMRG (C++ get_dmrg_results discarded_weights)",
+      "fcidump": "dpyd_dicubane_1026_1027_28e28o.fcidump",
+      "norb": 28,
+      "nelec": 28,
+      "ecore_ha": -2819.6413730535,
+      "e_dmrg_converged_ha": -2865.8401926456,
+      "triplet_e_ha": null,
+      "singlet_triplet_gap_mha": null,
+      "bond_dim_convergence": [
+        {
+          "bond_dim_m": 32,
+          "energy_ha": -2865.2645557025,
+          "final_sweep_discarded_weight": 5.60847e-05,
+          "max_sweep_discarded_weight": 5.60847e-05,
+          "wall_ms": 3371.729
+        },
+        {
+          "bond_dim_m": 64,
+          "energy_ha": -2865.4878355182,
+          "final_sweep_discarded_weight": 6.80659e-05,
+          "max_sweep_discarded_weight": 6.80659e-05,
+          "wall_ms": 4340.52
+        },
+        {
+          "bond_dim_m": 128,
+          "energy_ha": -2865.7594795147,
+          "final_sweep_discarded_weight": 0.0005609325,
+          "max_sweep_discarded_weight": 0.0005609325,
+          "wall_ms": 13522.966
+        },
+        {
+          "bond_dim_m": 256,
+          "energy_ha": -2865.7873111169,
+          "final_sweep_discarded_weight": 0.0004869023,
+          "max_sweep_discarded_weight": 0.0004957708,
+          "wall_ms": 38641.68
+        },
+        {
+          "bond_dim_m": 512,
+          "energy_ha": -2865.8401926456,
+          "final_sweep_discarded_weight": 0.00069887,
+          "max_sweep_discarded_weight": 0.0006999111,
+          "wall_ms": 204510.672
+        }
+      ],
+      "total_dmrg_ms": 264633.413
+    }
+  },
+  "total_wall_s": 525.091,
+  "modal_cloud_execution": {
+    "region": "eu-west",
+    "airgapped_verified": true,
+    "cpu_threads_used": 16,
+    "visible_cpu_cores": 24,
+    "local_mac_tensor_ram_mb": 0.0,
+    "phi_present": false
+  }
+}

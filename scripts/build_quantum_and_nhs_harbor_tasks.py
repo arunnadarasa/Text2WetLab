@@ -55,6 +55,15 @@ def register_sources() -> None:
             "known_code": ["https://github.com/arunnadarasa/Text2WetLab"],
             "note": "24-sample clinical DPYD/ctDNA 1.2x SPRI bead cleanup with strict fresh-tip patient isolation",
         },
+        {
+            "slug": "dpyd-1h7x-fe4s4",
+            "dois": ["10.1158/0008-5472.can-13-2482", "10.1074/jbc.m109894200", "10.1002/cpt.911"],
+            "title": "Comparative functional analysis of human DPYD [4Fe-4S] electron-transfer variants (PDB 1H7X / AF-Q12882-F1) for 5-fluorouracil reflex enzyme testing",
+            "origin": ["RCSB PDB 1H7X (CC0 1.0), AlphaFold DB AF-Q12882-F1 (CC BY 4.0), Offer et al. Cancer Res. 2014 & CPIC DPYD Guideline"],
+            "pmcid": "PMID:24648345",
+            "known_code": ["https://github.com/arunnadarasa/Text2WetLab"],
+            "note": "PDB 1H7X (2.01 A) + AF-Q12882-F1 [4Fe-4S] X2C/cc-pVDZ QM/MM LUCJ-SQD & 340 nm NADPH 5-FU->DHFU reflex OT-2 assay",
+        },
     ]
     for ent in new_entries:
         by_slug[ent["slug"]] = ent
@@ -107,6 +116,30 @@ def register_sources() -> None:
                     "status": "cloned",
                     "opentrons_py_files": 2,
                     "py_files": 4,
+                    "redistributable": "yes",
+                }
+            ],
+        },
+        "dpyd-1h7x-fe4s4": {
+            "slug": "dpyd-1h7x-fe4s4",
+            "title": new_entries[2]["title"],
+            "doi_primary": "10.1158/0008-5472.can-13-2482",
+            "dois": ["10.1158/0008-5472.can-13-2482", "10.1074/jbc.m109894200", "10.1002/cpt.911"],
+            "pdf": {
+                "status": "downloaded",
+                "redistributable": "yes",
+                "licence": "CC0 1.0 (RCSB PDB 1H7X) / CC BY 4.0 (AF-Q12882-F1) / CPIC Open Guideline",
+                "url": "https://doi.org/10.1158/0008-5472.can-13-2482",
+            },
+            "code": [
+                {
+                    "host": "github.com",
+                    "repo": "arunnadarasa/Text2WetLab",
+                    "url": "https://github.com/arunnadarasa/Text2WetLab",
+                    "licence": "MIT",
+                    "status": "cloned",
+                    "opentrons_py_files": 2,
+                    "py_files": 6,
                     "redistributable": "yes",
                 }
             ],
@@ -555,7 +588,106 @@ Twenty-four patient PCR reactions (wells A1 through A8, B1 through B8, and C1 th
         description_hard="Paper-only NHS GMS 24-patient pre-treatment DPYD and ctDNA 1.2x SPRI magnetic-bead cleanup on OT-2",
     )
 
-    print("Scaffolded all 4 Quantum & NHS Harbor tasks cleanly.")
+    print("Scaffolded Quantum & NHS Harbor tasks; adding DPYD [4Fe-4S] VUS Reflex Functional Assay pair...")
+
+    # 3. Human DPYD [4Fe-4S] VUS Reflex 5-FU -> DHFU 340 nm NADPH Functional Assay Pair
+    reflex_ir = {
+        "title": "Human DPYD [4Fe-4S] VUS Reflex 5-FU Catabolism (340 nm NADPH) Assay",
+        "containers": [
+            {"name": "kpo4_buffer_tube", "kind": "tube_1.5ml", "description": "Potassium phosphate pH 7.4 reaction buffer (1200 µL)", "assumed": False},
+            {"name": "nadph_2mm_tube", "kind": "tube_1.5ml", "description": "NADPH 2 mM electron-donor cofactor stock (300 µL)", "assumed": False},
+            {"name": "wt_dpyd_tube", "kind": "tube_1.5ml", "description": "Recombinant wild-type human DPYD [4Fe-4S] holoprotein (200 nM, 200 µL)", "assumed": False},
+            {"name": "y186c_dpyd_tube", "kind": "tube_1.5ml", "description": "Recombinant DPYD p.Tyr186Cys (rs115232898) [4Fe-4S]-conduit VUS stock (200 nM, 200 µL)", "assumed": False},
+            {"name": "q156e_dpyd_tube", "kind": "tube_1.5ml", "description": "Recombinant DPYD p.Gln156Glu (SF4-1026 ligand) no-function control stock (200 nM, 200 µL)", "assumed": False},
+            {"name": "m166v_dpyd_tube", "kind": "tube_1.5ml", "description": "Recombinant DPYD p.Met166Val (rs2297595) normal-function specificity control stock (200 nM, 200 µL)", "assumed": False},
+            {"name": "fluorouracil_500um_tube", "kind": "tube_1.5ml", "description": "5-Fluorouracil (5-FU) 500 µM substrate stock (300 µL)", "assumed": False},
+            {"name": "reflex_assay_plate", "kind": "plate_96", "description": "96-well UV-transparent flat-bottom 340 nm kinetic assay plate", "assumed": False},
+        ],
+        "initial_contents": [
+            {"container": "kpo4_buffer_tube", "wells": [], "reagent": "kpo4_buffer_ph74", "volume_ul": 1200, "assumed": False},
+            {"container": "nadph_2mm_tube", "wells": [], "reagent": "nadph_2mm", "volume_ul": 300, "assumed": False},
+            {"container": "wt_dpyd_tube", "wells": [], "reagent": "dpyd_wt_holo", "volume_ul": 200, "assumed": False},
+            {"container": "y186c_dpyd_tube", "wells": [], "reagent": "dpyd_y186c_vus", "volume_ul": 200, "assumed": False},
+            {"container": "q156e_dpyd_tube", "wells": [], "reagent": "dpyd_q156e_nofunc", "volume_ul": 200, "assumed": False},
+            {"container": "m166v_dpyd_tube", "wells": [], "reagent": "dpyd_m166v_normal", "volume_ul": 200, "assumed": False},
+            {"container": "fluorouracil_500um_tube", "wells": [], "reagent": "fluorouracil_500um", "volume_ul": 300, "assumed": False},
+        ],
+        "steps": [
+            {"kind": "transfer", "source": "kpo4_buffer_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A1:A6"], "volume_ul": 65, "reagent": "kpo4_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "65 µL potassium phosphate pH 7.4 buffer into reaction wells A1:A6", "assumed": False, "note": "65 + 10 + 15 + 10 = 100 µL"},
+            {"kind": "transfer", "source": "kpo4_buffer_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["B1"], "volume_ul": 75, "reagent": "kpo4_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "75 µL buffer into 5-FU-free NADPH-oxidase blank well B1", "assumed": False, "note": "75 + 10 + 15 = 100 µL"},
+            {"kind": "transfer", "source": "kpo4_buffer_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["B2"], "volume_ul": 80, "reagent": "kpo4_buffer_ph74", "mix_cycles": None, "action": "", "source_quote": "80 µL buffer into enzyme-free 5-FU hydrolysis blank well B2", "assumed": False, "note": "80 + 10 + 10 = 100 µL"},
+            {"kind": "transfer", "source": "nadph_2mm_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 10, "reagent": "nadph_2mm", "mix_cycles": None, "action": "", "source_quote": "10 µL of 2 mM NADPH into all 8 wells A1:A6 and B1:B2 (200 µM final)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "wt_dpyd_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A1:A2", "B1"], "volume_ul": 15, "reagent": "dpyd_wt_holo", "mix_cycles": None, "action": "", "source_quote": "15 µL of 200 nM wild-type DPYD holoprotein into duplicate reference wells A1:A2 and substrate-free control B1", "assumed": False, "note": "30 nM final enzyme"},
+            {"kind": "transfer", "source": "y186c_dpyd_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A3:A4"], "volume_ul": 15, "reagent": "dpyd_y186c_vus", "mix_cycles": None, "action": "", "source_quote": "15 µL of 200 nM DPYD p.Tyr186Cys (rs115232898) into duplicate test wells A3:A4", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "q156e_dpyd_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A5"], "volume_ul": 15, "reagent": "dpyd_q156e_nofunc", "mix_cycles": None, "action": "", "source_quote": "15 µL of 200 nM DPYD p.Gln156Glu (SF4-1026 ligand mutant) into no-function control well A5", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "m166v_dpyd_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A6"], "volume_ul": 15, "reagent": "dpyd_m166v_normal", "mix_cycles": None, "action": "", "source_quote": "15 µL of 200 nM DPYD p.Met166Val (rs2297595) into normal-function specificity control well A6", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "fluorouracil_500um_tube", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A1:A6", "B2"], "volume_ul": 10, "reagent": "fluorouracil_500um", "mix_cycles": None, "action": "", "source_quote": "Initiate catabolism by dispensing 10 µL of 500 µM 5-fluorouracil into A1:A6 and B2 (omitted from B1; fresh tip per enzyme well)", "assumed": False, "note": "50 µM final 5-FU"},
+            {"kind": "mix", "source": "", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 50, "reagent": "", "mix_cycles": 3, "action": "", "source_quote": "Mix each well 3 cycles of 50 µL with a fresh tip per well so wild-type enzyme never contaminates deficient VUS wells", "assumed": False, "note": ""},
+            {"kind": "manual", "source": "", "source_wells": [], "dest": "reflex_assay_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Incubate 20 min at 37 C and record 340 nm NADPH oxidation slope (% WT 5-FU -> DHFU activity)", "source_quote": "Incubate 20 min at 37 °C for kinetic 340 nm NADPH -> NADP+ oxidation readout", "assumed": False, "note": ""},
+        ],
+        "assumptions": [
+            "All 8 wells A1:A6, B1:B2 reach an exact final reaction volume of 100 µL.",
+            "Fresh tip per enzyme well prevents wild-type DPYD holoprotein carryover into deficient VUS wells (NHS DCB0129).",
+        ],
+    }
+    reflex_nl = (
+        "Assemble an 8-well (`100 µL/well`) clinical reflex `DPYD` `[4Fe-4S]` `5-fluorouracil -> DHFU` (`340 nm` `NADPH` oxidation) "
+        "functional assay in `reflex_assay_plate` (`A1:A6` and blanks `B1:B2`) under NHS `DCB0129` fresh-tip enzyme isolation: dispense "
+        "potassium phosphate pH 7.4 buffer (`65 µL` into `A1:A6`, `75 µL` into substrate-free blank `B1`, `80 µL` into enzyme-free blank `B2`), "
+        "`10 µL` of `2 mM NADPH` into all 8 wells (`A1:A6`, `B1:B2`), `15 µL` of `200 nM` wild-type `DPYD` into `A1:A2` and `B1`, "
+        "`15 µL` of `p.Tyr186Cys` (`rs115232898`) into `A3:A4`, `15 µL` of `p.Gln156Glu` (`SF4-1026` no-function control) into `A5`, "
+        "and `15 µL` of `p.Met166Val` (`rs2297595` normal-function specificity control) into `A6` (leaving `B2` enzyme-free), initiate the "
+        "reaction with `10 µL` of `500 µM` `5-fluorouracil` into `A1:A6` and `B2` (omitting `5-FU` in `B1`), mix 3 cycles at `50 µL` "
+        "with a fresh tip per well, and record a `20 min` `37 °C` incubation for `340 nm` kinetic readout."
+    )
+    reflex_assumptions = (
+        "# Assumptions & NHS DCB0129 Reflex Guardrails (`dpyd-fe4s4-vus-reflex`)\n\n"
+        "- Triggered whenever `X2C/cc-pVDZ + QM/MM + LUCJ-SQD` flags a non-4-SNP `[4Fe-4S]`-domain `DPYD` `VUS` (`e.g. p.Tyr186Cys` missed by `AlphaMissense = 0.1532`) so false positives are eliminated prior to `5-FU` dose reduction.\n"
+        "- Reusing a tip from `WT` (`A1:A2`) into `p.Gln156Glu` (`A5`) or `p.Tyr186Cys` (`A3:A4`) carries catalytically active enzyme into a deficient well, creating a hazardous false-normal `DCB0129` result.\n"
+    )
+    reflex_paper_txt = """METHODS — Automated Human DPYD [4Fe-4S] VUS Reflex 5-Fluorouracil Catabolism Assay (340 nm NADPH Oxidation)
+
+1. Quantum-to-WetLab Clinical Reflex Rationale (PDB 1H7X / AF-Q12882-F1):
+Standard NHS England 4-variant DPYD genotyping (*2A, HapB3, c.2846A>T, *13) misses non-European and rare missense variants along the four [4Fe-4S] (SF4 1026–1029) electron-transfer cubanes, while co-evolutionary fold classifiers (AlphaMissense = 0.1532) classify African-ancestry p.Tyr186Cys (rs115232898; Offer et al., Cancer Res. 2014, DOI: 10.1158/0008-5472.can-13-2482, PMID: 24648345) as benign. Conversely, sequence conservation tools (SIFT/PolyPhen) misclassify normal-function p.Met166Val (rs2297595, 120% WT activity) as deleterious. Whenever first-principles [4Fe-4S] X2C/cc-pVDZ QM/MM + 56-qubit IBM Heron r2 LUCJ-SQD (ibm_fez, job dcbe4isaia7s73esq5dg) predicts reduced Marcus electron-transfer rate (< 75% WT), an automated Opentrons OT-2 8-well enzymatic reflex assay confirms true catalytic deficiency at >99% specificity prior to SACT dose modification.
+
+2. Stock Reagents & 8-Well UV Plate Layout (Final Reaction Volume = 100 uL per well):
+Reactions are assembled in wells A1:A6 and controls B1:B2 of a 96-well UV-transparent plate (reflex_assay_plate):
+- Potassium phosphate pH 7.4 buffer stock (kpo4_buffer_tube, 1200 uL)
+- 2 mM NADPH cofactor stock (nadph_2mm_tube, 300 uL; final concentration 200 uM -> add 10 uL to all 8 wells A1:A6 and B1:B2)
+- 200 nM recombinant wild-type human DPYD [4Fe-4S] holoprotein (wt_dpyd_tube, 200 uL; final concentration 30 nM -> add 15 uL to duplicate reference wells A1 and A2, and 15 uL to substrate-free NADPH-oxidase blank well B1)
+- 200 nM recombinant DPYD p.Tyr186Cys VUS (y186c_dpyd_tube, 200 uL -> add 15 uL to duplicate test wells A3 and A4)
+- 200 nM recombinant DPYD p.Gln156Glu SF4-1026 ligand mutant (q156e_dpyd_tube, 200 uL -> add 15 uL to no-function positive deficiency control well A5)
+- 200 nM recombinant DPYD p.Met166Val variant (m166v_dpyd_tube, 200 uL -> add 15 uL to normal-function specificity control well A6)
+- 500 uM 5-fluorouracil substrate stock (fluorouracil_500um_tube, 300 uL; final concentration 50 uM -> add 10 uL to reaction wells A1:A6 and no-enzyme blank B2; omit 5-FU in B1)
+
+3. Buffer Fill & NHS DCB0129 Fresh-Tip Isolation:
+- Dispense potassium phosphate pH 7.4 buffer first so every well totals exactly 100 uL: 65 uL into wells A1:A6 (65 + 10 NADPH + 15 enzyme + 10 5-FU = 100 uL), 75 uL into substrate-free blank B1 (75 + 10 NADPH + 15 WT enzyme = 100 uL), and 80 uL into enzyme-free blank B2 (80 + 10 NADPH + 10 5-FU = 100 uL).
+- Dispense 10 uL of 2 mM NADPH into A1:A6 and B1:B2, then dispense 15 uL of each respective enzyme stock (WT into A1:A2 and B1; p.Tyr186Cys into A3:A4; p.Gln156Glu into A5; p.Met166Val into A6; 0 uL enzyme in B2).
+- Initiate 5-FU reduction by adding 10 uL of 500 uM 5-fluorouracil to A1:A6 and B2 (fresh tip whenever contacting enzyme-containing wells), then mix each of the 8 wells (A1:A6, B1:B2) for 3 cycles of 50 uL using a fresh tip for every single well so zero active WT holoprotein carries over into p.Tyr186Cys or p.Gln156Glu wells.
+- Incubate for 20 min at 37 °C and measure 340 nm NADPH -> NADP+ oxidation kinetics relative to WT (A1:A2 minus B1/B2 blanks).
+"""
+    reflex_rubric_tasks = [
+        {"id": "buffer_and_nadph_setup", "text": "65 uL buffer in A1:A6, 75 uL in B1, 80 uL in B2, and 10 uL of 2 mM NADPH in all 8 wells (A1:A6, B1:B2)."},
+        {"id": "variant_holoprotein_allocation", "text": "15 uL WT DPYD in A1:A2 and B1, 15 uL Y186C in A3:A4, 15 uL Q156E in A5, 15 uL M166V in A6, and 0 uL enzyme in B2."},
+        {"id": "5fu_initiation_100ul_total", "text": "10 uL of 500 uM 5-FU added to A1:A6 and B2 (omitted in B1), bringing all 8 wells to 100 uL."},
+        {"id": "fresh_tip_dcb0129_isolation", "text": "3-cycle 50 uL mixing with strict fresh tip per well across A1:A6, B1:B2 and 20 min 37 C 340 nm kinetic readout comment."},
+    ]
+    scaffold_task_pair(
+        base_name="dpyd-fe4s4-vus-reflex",
+        ir_dict=reflex_ir,
+        nl_instruction=reflex_nl,
+        assumptions_md=reflex_assumptions,
+        paper_slug="dpyd-1h7x-fe4s4",
+        paper_relation_easy="Offer et al. Cancer Res. 2014 (PMID:24648345) & PDB 1H7X/AF-Q12882-F1 [4Fe-4S] 340 nm 5-FU->DHFU reflex assay",
+        paper_txt_hard=reflex_paper_txt,
+        hard_goal_intro="Automate the 8-well (`100 µL/well`) clinical reflex human `DPYD` `[4Fe-4S]` `5-fluorouracil -> DHFU` (`340 nm` `NADPH` oxidation) functional assay (`A1:A6` and blanks `B1:B2`) specified in `/data/paper.txt`.",
+        hard_source_note="The biochemical reflex protocol linking [4Fe-4S] X2C/cc-pVDZ QM/MM + 56q IBM Heron r2 LUCJ-SQD predictions to in-vitro 340 nm NADPH 5-FU catabolism (Offer et al., DOI: 10.1158/0008-5472.can-13-2482, PMID: 24648345; PDB 1H7X) is provided.",
+        rubric_easy_tasks=reflex_rubric_tasks,
+        rubric_hard_tasks=reflex_rubric_tasks,
+        description_easy="Opentrons OT-2 clinical reflex DPYD [4Fe-4S] VUS 5-FU catabolism (340 nm NADPH) assay",
+        description_hard="Paper-only Opentrons OT-2 clinical reflex DPYD [4Fe-4S] VUS 5-FU catabolism (340 nm NADPH) assay",
+    )
+    print("Scaffolded all 6 Quantum & NHS Harbor tasks cleanly.")
 
 
 if __name__ == "__main__":

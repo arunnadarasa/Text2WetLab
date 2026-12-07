@@ -1,0 +1,28 @@
+{
+ "slug": "dpyd-1h7x-fe4s4",
+ "title": "Comparative functional analysis of human DPYD [4Fe-4S] electron-transfer variants (PDB 1H7X / AF-Q12882-F1) for 5-fluorouracil reflex enzyme testing",
+ "doi_primary": "10.1158/0008-5472.can-13-2482",
+ "dois": [
+  "10.1158/0008-5472.can-13-2482",
+  "10.1074/jbc.m109894200",
+  "10.1002/cpt.911"
+ ],
+ "pdf": {
+  "status": "downloaded",
+  "redistributable": "yes",
+  "licence": "CC0 1.0 (RCSB PDB 1H7X) / CC BY 4.0 (AF-Q12882-F1) / CPIC Open Guideline",
+  "url": "https://doi.org/10.1158/0008-5472.can-13-2482"
+ },
+ "code": [
+  {
+   "host": "github.com",
+   "repo": "arunnadarasa/Text2WetLab",
+   "url": "https://github.com/arunnadarasa/Text2WetLab",
+   "licence": "MIT",
+   "status": "cloned",
+   "opentrons_py_files": 2,
+   "py_files": 6,
+   "redistributable": "yes"
+  }
+ ]
+}

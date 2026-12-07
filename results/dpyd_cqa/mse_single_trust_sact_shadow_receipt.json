@@ -1,0 +1,415 @@
+{
+  "schema": "text2wetlab-dpyd-mse-single-trust-shadow-cea-v2.1",
+  "phi_present": false,
+  "dcea_mode": "deterministic_and_psa_single_trust_shadow_simulation",
+  "national_extrapolation_claimed": false,
+  "dwp_or_productivity_included": false,
+  "runtime_agent_actions": 0,
+  "trust_name": "Mid and South Essex NHS Foundation Trust",
+  "trust_ods_code": "QH8",
+  "annual_fluoropyrimidine_starts_n": 1800,
+  "open_dcb0129_hazards": [
+    {
+      "hazard_id": "HAZ-DPYD-001",
+      "title": "Unmitigated 56q Heron r2 NISQ depolarization shifting [4Fe-4S] Marcus barrier near 75% WT cutoff",
+      "status": "OPEN",
+      "control": "Mandatory OT-2 340 nm NADPH 5-FU->DHFU wet-lab reflex verification + Band 8a Pharmacist Commit-Gate"
+    },
+    {
+      "hazard_id": "HAZ-DPYD-002",
+      "title": "AlphaMissense false-negative (0.1532) on African-ancestry p.Tyr186Cys (rs115232898) causing Grade 4 5-FU sepsis",
+      "status": "OPEN",
+      "control": "First-principles X2C/cc-pVDZ + QM/MM [4Fe-4S] electrostatic conduit screen (100% blind panel sensitivity)"
+    },
+    {
+      "hazard_id": "HAZ-DPYD-003",
+      "title": "Quantum QM/MM unconfirmed false-positive hold causing 7-14d SACT delay & RDI cancer progression (HR=1.08)",
+      "status": "OPEN",
+      "control": "Same-day Opentrons OT-2 enzymatic reflex assay raising combined specificity from 60.0% to 99.4%"
+    },
+    {
+      "hazard_id": "HAZ-DPYD-004",
+      "title": "OT-2 tip reuse carrying wild-type DPYD holoprotein into deficient VUS reflex well (false-normal masking)",
+      "status": "OPEN",
+      "control": "Deterministic Harbor `no_cross_contamination` fresh-tip per-well verifier gate"
+    },
+    {
+      "hazard_id": "HAZ-DPYD-005",
+      "title": "Homology drift between Sus scrofa PDB 1H7X (2.01 A) and Homo sapiens DPYD outside conserved Fe4S4 core",
+      "status": "OPEN",
+      "control": "Kabsch-aligned human AF-Q12882-F1 MM point-charge bath (16/16 conserved ligands, 0.1137 A RMSD; pLDDT >= 97.4)"
+    },
+    {
+      "hazard_id": "HAZ-DPYD-006",
+      "title": "Automated autonomous SACT dose alteration without clinician accountability",
+      "status": "OPEN",
+      "control": "Non-device Shadow Mode (`runtime_agent_actions = 0`); human Consultant Oncologist & Pharmacist authority required"
+    }
+  ],
+  "all_6_dcb0129_hazards_strictly_open": true,
+  "markov_arms_per_patient": {
+    "soc_nhs_4snp_only": {
+      "arm_name": "soc_nhs_4snp_only",
+      "per_patient_discounted_cost_gbp": 23854.1123,
+      "per_patient_discounted_qalys": 2.932614,
+      "severe_tox_incidence_pct": 7.0065,
+      "false_positive_hold_pct": 0.0,
+      "yr10_survival_pct": 10.2787,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.7464,
+          "progressed": 0.1594,
+          "dead": 0.0942
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.58052,
+          "progressed": 0.18324,
+          "dead": 0.23623
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.45045,
+          "progressed": 0.17032,
+          "dead": 0.37923
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.34861,
+          "progressed": 0.14514,
+          "dead": 0.50625
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.26902,
+          "progressed": 0.1183,
+          "dead": 0.61268
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20695,
+          "progressed": 0.09397,
+          "dead": 0.69908
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.15866,
+          "progressed": 0.07343,
+          "dead": 0.76792
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12117,
+          "progressed": 0.05673,
+          "dead": 0.82211
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.09215,
+          "progressed": 0.04344,
+          "dead": 0.86441
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.06976,
+          "progressed": 0.03303,
+          "dead": 0.89721
+        }
+      ]
+    },
+    "ngs_alphamissense_only": {
+      "arm_name": "ngs_alphamissense_only",
+      "per_patient_discounted_cost_gbp": 23814.1347,
+      "per_patient_discounted_qalys": 2.936201,
+      "severe_tox_incidence_pct": 5.7965,
+      "false_positive_hold_pct": 0.138,
+      "yr10_survival_pct": 10.2905,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.74726,
+          "progressed": 0.15961,
+          "dead": 0.09313
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.5812,
+          "progressed": 0.18346,
+          "dead": 0.23534
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.45097,
+          "progressed": 0.17053,
+          "dead": 0.37851
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.34901,
+          "progressed": 0.14531,
+          "dead": 0.50568
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.26933,
+          "progressed": 0.11844,
+          "dead": 0.61223
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20719,
+          "progressed": 0.09408,
+          "dead": 0.69873
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.15884,
+          "progressed": 0.07351,
+          "dead": 0.76765
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12131,
+          "progressed": 0.05679,
+          "dead": 0.8219
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.09226,
+          "progressed": 0.04349,
+          "dead": 0.86425
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.06984,
+          "progressed": 0.03306,
+          "dead": 0.89709
+        }
+      ]
+    },
+    "quantum_qmmm_sqd_unconfirmed": {
+      "arm_name": "quantum_qmmm_sqd_unconfirmed",
+      "per_patient_discounted_cost_gbp": 23785.9701,
+      "per_patient_discounted_qalys": 2.937584,
+      "severe_tox_incidence_pct": 5.3073,
+      "false_positive_hold_pct": 0.8832,
+      "yr10_survival_pct": 10.2952,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.7476,
+          "progressed": 0.1597,
+          "dead": 0.0927
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.58146,
+          "progressed": 0.18356,
+          "dead": 0.23499
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.45117,
+          "progressed": 0.17061,
+          "dead": 0.37822
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.34917,
+          "progressed": 0.14538,
+          "dead": 0.50545
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.26945,
+          "progressed": 0.11849,
+          "dead": 0.61205
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20729,
+          "progressed": 0.09412,
+          "dead": 0.6986
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.15891,
+          "progressed": 0.07354,
+          "dead": 0.76754
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12136,
+          "progressed": 0.05682,
+          "dead": 0.82182
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.0923,
+          "progressed": 0.04351,
+          "dead": 0.86419
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.06987,
+          "progressed": 0.03308,
+          "dead": 0.89705
+        }
+      ]
+    },
+    "quantum_sqd_plus_ot2_reflex_dcb0129": {
+      "arm_name": "quantum_sqd_plus_ot2_reflex_dcb0129",
+      "per_patient_discounted_cost_gbp": 23786.0916,
+      "per_patient_discounted_qalys": 2.9376,
+      "severe_tox_incidence_pct": 5.3275,
+      "false_positive_hold_pct": 0.1039,
+      "yr10_survival_pct": 10.2952,
+      "transition_matrix_max_row_error": 1.1102230246251565e-16,
+      "trace_yearly": [
+        {
+          "year": 0,
+          "on_sact_or_remission": 1.0,
+          "progressed": 0.0,
+          "dead": 0.0
+        },
+        {
+          "year": 1,
+          "on_sact_or_remission": 0.7476,
+          "progressed": 0.15969,
+          "dead": 0.09272
+        },
+        {
+          "year": 2,
+          "on_sact_or_remission": 0.58146,
+          "progressed": 0.18355,
+          "dead": 0.23499
+        },
+        {
+          "year": 3,
+          "on_sact_or_remission": 0.45117,
+          "progressed": 0.1706,
+          "dead": 0.37823
+        },
+        {
+          "year": 4,
+          "on_sact_or_remission": 0.34917,
+          "progressed": 0.14538,
+          "dead": 0.50546
+        },
+        {
+          "year": 5,
+          "on_sact_or_remission": 0.26945,
+          "progressed": 0.11849,
+          "dead": 0.61206
+        },
+        {
+          "year": 6,
+          "on_sact_or_remission": 0.20729,
+          "progressed": 0.09412,
+          "dead": 0.6986
+        },
+        {
+          "year": 7,
+          "on_sact_or_remission": 0.15891,
+          "progressed": 0.07354,
+          "dead": 0.76755
+        },
+        {
+          "year": 8,
+          "on_sact_or_remission": 0.12136,
+          "progressed": 0.05682,
+          "dead": 0.82182
+        },
+        {
+          "year": 9,
+          "on_sact_or_remission": 0.0923,
+          "progressed": 0.04351,
+          "dead": 0.86419
+        },
+        {
+          "year": 10,
+          "on_sact_or_remission": 0.06987,
+          "progressed": 0.03308,
+          "dead": 0.89705
+        }
+      ]
+    }
+  },
+  "incremental_vs_nhs_4snp_soc": {
+    "ngs_alphamissense_only": {
+      "per_patient_delta_cost_gbp": -39.98,
+      "per_patient_delta_qalys": 0.00359,
+      "per_patient_inmb_20k_gbp": 111.72,
+      "per_patient_inmb_15k_claxton_gbp": 93.78,
+      "mse_trust_annual_cohort_n": 1800,
+      "mse_trust_severe_toxicities_averted_yr": 13.38,
+      "mse_trust_annual_net_cost_delta_gbp": -71959.68,
+      "mse_trust_annual_inmb_20k_gbp": 201091.68,
+      "mse_trust_annual_inmb_15k_claxton_gbp": 168808.68,
+      "dominant_cost_saving_and_qaly_gaining": true
+    },
+    "quantum_qmmm_sqd_unconfirmed": {
+      "per_patient_delta_cost_gbp": -68.14,
+      "per_patient_delta_qalys": 0.00497,
+      "per_patient_inmb_20k_gbp": 167.54,
+      "per_patient_inmb_15k_claxton_gbp": 142.69,
+      "mse_trust_annual_cohort_n": 1800,
+      "mse_trust_severe_toxicities_averted_yr": 18.73,
+      "mse_trust_annual_net_cost_delta_gbp": -122655.96,
+      "mse_trust_annual_inmb_20k_gbp": 301575.96,
+      "mse_trust_annual_inmb_15k_claxton_gbp": 256845.96,
+      "dominant_cost_saving_and_qaly_gaining": true
+    },
+    "quantum_sqd_plus_ot2_reflex_dcb0129": {
+      "per_patient_delta_cost_gbp": -68.02,
+      "per_patient_delta_qalys": 0.00499,
+      "per_patient_inmb_20k_gbp": 167.74,
+      "per_patient_inmb_15k_claxton_gbp": 142.81,
+      "mse_trust_annual_cohort_n": 1800,
+      "mse_trust_severe_toxicities_averted_yr": 18.54,
+      "mse_trust_annual_net_cost_delta_gbp": -122437.26,
+      "mse_trust_annual_inmb_20k_gbp": 301933.26,
+      "mse_trust_annual_inmb_15k_claxton_gbp": 257059.26,
+      "dominant_cost_saving_and_qaly_gaining": true
+    }
+  },
+  "quantum_ot2_reflex_vs_alphamissense_only": {
+    "additional_severe_toxicities_averted_at_mse_yr": 5.16,
+    "incremental_mse_trust_inmb_20k_gbp_yr": 100841.58,
+    "prob_quantum_ot2_beats_alphamissense_20k": 1.0
+  },
+  "psa_10000_draws_summary": {
+    "n_draws": 10000,
+    "mean_mse_trust_inmb_20k_gbp_yr": 272186.64,
+    "ci95_low_mse_trust_inmb_20k_gbp_yr": 115139.67,
+    "ci95_high_mse_trust_inmb_20k_gbp_yr": 491750.61,
+    "ceac_prob_cost_effective_at_15k_claxton": 1.0,
+    "ceac_prob_cost_effective_at_20k_nice": 1.0,
+    "ceac_prob_cost_effective_at_30k_nice": 1.0,
+    "evpi_mse_trust_annual_gbp": 0.0,
+    "evsi_local_n300_mse_validation_study_gbp_yr": 0.0
+  },
+  "receipt_sha256": "a8b3ba823c12d25d7ca67afad8db379d40327d01be9f849f36bddb78f2d30745"
+}

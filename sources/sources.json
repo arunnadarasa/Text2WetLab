@@ -737,5 +737,22 @@
    "https://github.com/arunnadarasa/Text2WetLab"
   ],
   "note": "24-sample clinical DPYD/ctDNA 1.2x SPRI bead cleanup with strict fresh-tip patient isolation"
+ },
+ {
+  "slug": "dpyd-1h7x-fe4s4",
+  "dois": [
+   "10.1158/0008-5472.can-13-2482",
+   "10.1074/jbc.m109894200",
+   "10.1002/cpt.911"
+  ],
+  "title": "Comparative functional analysis of human DPYD [4Fe-4S] electron-transfer variants (PDB 1H7X / AF-Q12882-F1) for 5-fluorouracil reflex enzyme testing",
+  "origin": [
+   "RCSB PDB 1H7X (CC0 1.0), AlphaFold DB AF-Q12882-F1 (CC BY 4.0), Offer et al. Cancer Res. 2014 & CPIC DPYD Guideline"
+  ],
+  "pmcid": "PMID:24648345",
+  "known_code": [
+   "https://github.com/arunnadarasa/Text2WetLab"
+  ],
+  "note": "PDB 1H7X (2.01 A) + AF-Q12882-F1 [4Fe-4S] X2C/cc-pVDZ QM/MM LUCJ-SQD & 340 nm NADPH 5-FU->DHFU reflex OT-2 assay"
  }
 ]

@@ -1,0 +1,35 @@
+{
+ "level": "easy",
+ "core": [
+  {
+   "id": "robot_practice",
+   "text": "Sound OT-2 practice: a valid apiLevel and metadata; every volume handled by a pipette whose range covers it (nothing below its minimum or above its maximum); no well filled beyond its capacity; modules and labware used as intended; nothing physically unsafe or nonsensical (e.g. pipetting from or into the wrong labware, or needless extra handling that puts samples at risk)."
+  },
+  {
+   "id": "tips_and_contamination",
+   "text": "Never aspirates, dispenses or mixes without a tip attached, and drops every tip so that no tip is left on a pipette at the end of the run. A fresh tip whenever the pipette moves on to a different sample, template or stock that carryover would contaminate, and no cross-contamination of samples or reagent stocks. A fresh tip whenever touching a different sample well (bead mixing, supernatant removal, ethanol removal, elution mixing, recovery); one tip may dispense a reagent into several wells only if it never aspirates from them."
+  },
+  {
+   "id": "fidelity_to_task",
+   "text": "All-or-nothing bonus for a fully faithful protocol: every step in the task text is carried out (or recorded with protocol.comment where it cannot be simulated) in the given order with the given quantities and conditions, nothing is added that would change the outcome, and comments and metadata are accurate. Any deviation fails this item, even one already failed under another item."
+  }
+ ],
+ "task": [
+  {
+   "id": "buffer_and_nadph_setup",
+   "text": "65 uL buffer in A1:A6, 75 uL in B1, 80 uL in B2, and 10 uL of 2 mM NADPH in all 8 wells (A1:A6, B1:B2)."
+  },
+  {
+   "id": "variant_holoprotein_allocation",
+   "text": "15 uL WT DPYD in A1:A2 and B1, 15 uL Y186C in A3:A4, 15 uL Q156E in A5, 15 uL M166V in A6, and 0 uL enzyme in B2."
+  },
+  {
+   "id": "5fu_initiation_100ul_total",
+   "text": "10 uL of 500 uM 5-FU added to A1:A6 and B2 (omitted in B1), bringing all 8 wells to 100 uL."
+  },
+  {
+   "id": "fresh_tip_dcb0129_isolation",
+   "text": "3-cycle 50 uL mixing with strict fresh tip per well across A1:A6, B1:B2 and 20 min 37 C 340 nm kinetic readout comment."
+  }
+ ]
+}

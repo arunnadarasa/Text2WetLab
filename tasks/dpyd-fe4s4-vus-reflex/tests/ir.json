@@ -1,0 +1,291 @@
+{
+  "title": "Human DPYD [4Fe-4S] VUS Reflex 5-FU Catabolism (340 nm NADPH) Assay",
+  "containers": [
+    {
+      "name": "kpo4_buffer_tube",
+      "kind": "tube_1.5ml",
+      "description": "Potassium phosphate pH 7.4 reaction buffer (1200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "nadph_2mm_tube",
+      "kind": "tube_1.5ml",
+      "description": "NADPH 2 mM electron-donor cofactor stock (300 µL)",
+      "assumed": false
+    },
+    {
+      "name": "wt_dpyd_tube",
+      "kind": "tube_1.5ml",
+      "description": "Recombinant wild-type human DPYD [4Fe-4S] holoprotein (200 nM, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "y186c_dpyd_tube",
+      "kind": "tube_1.5ml",
+      "description": "Recombinant DPYD p.Tyr186Cys (rs115232898) [4Fe-4S]-conduit VUS stock (200 nM, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "q156e_dpyd_tube",
+      "kind": "tube_1.5ml",
+      "description": "Recombinant DPYD p.Gln156Glu (SF4-1026 ligand) no-function control stock (200 nM, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "m166v_dpyd_tube",
+      "kind": "tube_1.5ml",
+      "description": "Recombinant DPYD p.Met166Val (rs2297595) normal-function specificity control stock (200 nM, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "fluorouracil_500um_tube",
+      "kind": "tube_1.5ml",
+      "description": "5-Fluorouracil (5-FU) 500 µM substrate stock (300 µL)",
+      "assumed": false
+    },
+    {
+      "name": "reflex_assay_plate",
+      "kind": "plate_96",
+      "description": "96-well UV-transparent flat-bottom 340 nm kinetic assay plate",
+      "assumed": false
+    }
+  ],
+  "initial_contents": [
+    {
+      "container": "kpo4_buffer_tube",
+      "wells": [],
+      "reagent": "kpo4_buffer_ph74",
+      "volume_ul": 1200,
+      "assumed": false
+    },
+    {
+      "container": "nadph_2mm_tube",
+      "wells": [],
+      "reagent": "nadph_2mm",
+      "volume_ul": 300,
+      "assumed": false
+    },
+    {
+      "container": "wt_dpyd_tube",
+      "wells": [],
+      "reagent": "dpyd_wt_holo",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "y186c_dpyd_tube",
+      "wells": [],
+      "reagent": "dpyd_y186c_vus",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "q156e_dpyd_tube",
+      "wells": [],
+      "reagent": "dpyd_q156e_nofunc",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "m166v_dpyd_tube",
+      "wells": [],
+      "reagent": "dpyd_m166v_normal",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "fluorouracil_500um_tube",
+      "wells": [],
+      "reagent": "fluorouracil_500um",
+      "volume_ul": 300,
+      "assumed": false
+    }
+  ],
+  "steps": [
+    {
+      "kind": "transfer",
+      "source": "kpo4_buffer_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A1:A6"
+      ],
+      "volume_ul": 65,
+      "reagent": "kpo4_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "65 µL potassium phosphate pH 7.4 buffer into reaction wells A1:A6",
+      "assumed": false,
+      "note": "65 + 10 + 15 + 10 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "kpo4_buffer_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "B1"
+      ],
+      "volume_ul": 75,
+      "reagent": "kpo4_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "75 µL buffer into 5-FU-free NADPH-oxidase blank well B1",
+      "assumed": false,
+      "note": "75 + 10 + 15 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "kpo4_buffer_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "B2"
+      ],
+      "volume_ul": 80,
+      "reagent": "kpo4_buffer_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "80 µL buffer into enzyme-free 5-FU hydrolysis blank well B2",
+      "assumed": false,
+      "note": "80 + 10 + 10 = 100 µL"
+    },
+    {
+      "kind": "transfer",
+      "source": "nadph_2mm_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 10,
+      "reagent": "nadph_2mm",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "10 µL of 2 mM NADPH into all 8 wells A1:A6 and B1:B2 (200 µM final)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "wt_dpyd_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A1:A2",
+        "B1"
+      ],
+      "volume_ul": 15,
+      "reagent": "dpyd_wt_holo",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL of 200 nM wild-type DPYD holoprotein into duplicate reference wells A1:A2 and substrate-free control B1",
+      "assumed": false,
+      "note": "30 nM final enzyme"
+    },
+    {
+      "kind": "transfer",
+      "source": "y186c_dpyd_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A3:A4"
+      ],
+      "volume_ul": 15,
+      "reagent": "dpyd_y186c_vus",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL of 200 nM DPYD p.Tyr186Cys (rs115232898) into duplicate test wells A3:A4",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "q156e_dpyd_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A5"
+      ],
+      "volume_ul": 15,
+      "reagent": "dpyd_q156e_nofunc",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL of 200 nM DPYD p.Gln156Glu (SF4-1026 ligand mutant) into no-function control well A5",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "m166v_dpyd_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A6"
+      ],
+      "volume_ul": 15,
+      "reagent": "dpyd_m166v_normal",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL of 200 nM DPYD p.Met166Val (rs2297595) into normal-function specificity control well A6",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "fluorouracil_500um_tube",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B2"
+      ],
+      "volume_ul": 10,
+      "reagent": "fluorouracil_500um",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "Initiate catabolism by dispensing 10 µL of 500 µM 5-fluorouracil into A1:A6 and B2 (omitted from B1; fresh tip per enzyme well)",
+      "assumed": false,
+      "note": "50 µM final 5-FU"
+    },
+    {
+      "kind": "mix",
+      "source": "",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 50,
+      "reagent": "",
+      "mix_cycles": 3,
+      "action": "",
+      "source_quote": "Mix each well 3 cycles of 50 µL with a fresh tip per well so wild-type enzyme never contaminates deficient VUS wells",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "manual",
+      "source": "",
+      "source_wells": [],
+      "dest": "reflex_assay_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Incubate 20 min at 37 C and record 340 nm NADPH oxidation slope (% WT 5-FU -> DHFU activity)",
+      "source_quote": "Incubate 20 min at 37 °C for kinetic 340 nm NADPH -> NADP+ oxidation readout",
+      "assumed": false,
+      "note": ""
+    }
+  ],
+  "assumptions": [
+    "All 8 wells A1:A6, B1:B2 reach an exact final reaction volume of 100 µL.",
+    "Fresh tip per enzyme well prevents wild-type DPYD holoprotein carryover into deficient VUS wells (NHS DCB0129)."
+  ]
+}

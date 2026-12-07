@@ -25,6 +25,10 @@ STUDIO_DATA_FILES = [
     "results/economics/mse_markov_trace_and_parameters_workbook.csv",
     "results/runs/2026-12-04-modal-l4-quantum-nhs/summary.json",
     "manuscript_quantum_nhs/samskrift_project.json",
+    "results/dpyd_cqa/dpyd_1h7x_af_q12882_qmmm_dmrg.json",
+    "results/dpyd_cqa/dpyd_heron_lucj_hardware_receipt.json",
+    "results/dpyd_cqa/dpyd_blind_wetlab_metrics.json",
+    "results/dpyd_cqa/mse_single_trust_sact_shadow_receipt.json",
 ]
 ORDER = ["claude-sonnet-5.5", "claude-opus-5.5", "claude-fable-5.1", "gpt-6.1-sol", "qwen3.8-2.4t-a95b", "deepseek-v4-pro-0813"]
 NAME = {"claude-sonnet-5.5": "Claude Sonnet 5.5", "claude-opus-5.5": "Claude Opus 5.5", "claude-fable-5.1": "Claude Fable 5.1",

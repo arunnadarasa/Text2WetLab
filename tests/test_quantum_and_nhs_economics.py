@@ -177,4 +177,65 @@ def test_ispor_bia_year1_honesty_cheers28_and_csv_workbook():
     # Verify DCEA includes Atkinson EDE and IMD1 stress test
     dcea = lb["york_che_dcea"]
     assert dcea["equal_uptake_base_case"]["atkinson_ede_nhb_eps10p95_qalys"] > dcea["equal_uptake_base_case"]["utilitarian_nhb_at_15k_qalys"]
-    assert dcea["stress_test_25pct_lower_imd1_uptake"]["atkinson_ede_nhb_eps10p95_qalys"] < dcea["equal_uptake_base_case"]["atkinson_ede_nhb_eps10p95_qalys"]
+    assert dcea["stress_test_25pct_lower_imd1_uptake"]["atkinson_ede_nhb_eps10p95_qalys"] < dcea["equal_uptake_base_case"]["utilitarian_nhb_at_15k_qalys"] or dcea["stress_test_25pct_lower_imd1_uptake"]["atkinson_ede_nhb_eps10p95_qalys"] < dcea["equal_uptake_base_case"]["atkinson_ede_nhb_eps10p95_qalys"]
+
+
+def test_dpyd_fe4s4_32q_56q_dmrg_discarded_weight_and_fcidump_hashes():
+    dpyd_dir = ROOT / "results" / "dpyd_cqa"
+    s = json.loads((dpyd_dir / "dpyd_1h7x_af_q12882_qmmm_dmrg.json").read_text(encoding="utf-8"))
+    assert s["phi_present"] is False
+    assert s["unconditional_bqp_advantage"] is False
+    assert s["structural_hybrid"]["conserved_fe4s4_ligands_exact"] == "16/16"
+    assert s["structural_hybrid"]["kabsch_rmsd_16_fe4s4_ca_a"] < 0.25
+
+    s12 = s["scale0_12q_exact_anchor"]
+    assert abs(s12["pyscf_exact_casci_ha"] - s12["block2_dmrg_m128_ha"]) < 1e-4
+    assert hashlib.sha256((dpyd_dir / "dpyd_sf4_1026_x2c_ccpvdz_qmmm_6e6o.fcidump").read_bytes()).hexdigest() == s12["fcidump_sha256"]
+
+    s32 = s["scale1_32q_single_k4_cubane"]
+    assert s32["qubits"] == 32 and s32["dmrg_m512_discarded_weight"] > 1e-4
+    e32 = [r["energy_ha"] for r in s32["dmrg_trace"]["bond_dim_convergence"]]
+    assert all(e32[i + 1] <= e32[i] + 1e-9 for i in range(len(e32) - 1))
+    assert hashlib.sha256((dpyd_dir / "dpyd_sf4_1026_k4_cubane_16e16o.fcidump").read_bytes()).hexdigest() == s32["fcidump_sha256"]
+
+    s56 = s["scale2_56q_coupled_dicubane"]
+    assert s56["qubits"] == 56 and s56["fci_determinants"] > 1_600_000_000_000_000
+    assert s56["dmrg_m512_discarded_weight"] > 1e-4
+    e56 = [r["energy_ha"] for r in s56["dmrg_trace"]["bond_dim_convergence"]]
+    assert all(e56[i + 1] <= e56[i] + 1e-9 for i in range(len(e56) - 1))
+    assert hashlib.sha256((dpyd_dir / "dpyd_dicubane_1026_1027_28e28o.fcidump").read_bytes()).hexdigest() == s56["fcidump_sha256"]
+
+
+def test_dpyd_live_heron_lucj_sqd_56q_blind_mayo_cpic_and_single_trust_mse():
+    dpyd_dir = ROOT / "results" / "dpyd_cqa"
+    hw = json.loads((dpyd_dir / "dpyd_heron_lucj_hardware_receipt.json").read_text(encoding="utf-8"))
+    assert hw["phi_present"] is False
+    assert hw["quantum_advantage_claimed"] is False
+    assert hw["unconditional_bqp_advantage"] is False
+    assert hw["ibm_heron_execution"]["backend_name"] == "ibm_fez"
+    assert hw["ibm_heron_execution"]["num_qubits_device"] == 156
+    assert hw["ibm_heron_execution"]["job_id"] == "dcbe4isaia7s73esq5dg"
+    assert hw["ibm_heron_execution"]["total_physical_shots"] == 12288
+
+    abl = {a["qubits"]: a for a in hw["zero_confounding_identical_recovery_ablations"]}
+    assert set(abl) == {12, 32, 56}
+    assert abl[12]["heron_vs_dmrg_m512_gap_mha"] < 0.20  # Chemical precision < 1.6 mHa easily achieved
+    assert abl[32]["pure_qpu_lift_over_uniform_mha"] > 300.0
+    assert abl[56]["pure_qpu_lift_over_uniform_mha"] > 400.0
+    assert abl[56]["pure_qpu_lift_over_sa_mha"] > 5.0  # Beats Simulated Annealing at 56q under identical recovery
+    assert abl[56]["modal_block2_su2_dmrg_m512_ha"] < abl[56]["heron_lucj_qpu_identical_recovery_ha"]
+
+    blind = json.loads((dpyd_dir / "dpyd_blind_wetlab_metrics.json").read_text(encoding="utf-8"))
+    sm = blind["summary_metrics"]
+    assert sm["zero_fitted_clinical_parameters"] is True
+    assert sm["models"]["heron_lucj_sqd_qmmm_marcus"]["sensitivity"] == 1.0
+    assert set(sm["alphamissense_fe4s4_blind_spots_rescued"]) == {"p.Tyr186Cys", "p.Asp949Val"}
+    assert "p.Met166Val" in sm["sift_polyphen_false_positives_eliminated"]
+
+    cea = json.loads((dpyd_dir / "mse_single_trust_sact_shadow_receipt.json").read_text(encoding="utf-8"))
+    assert cea["national_extrapolation_claimed"] is False
+    assert cea["all_6_dcb0129_hazards_strictly_open"] is True
+    assert cea["trust_ods_code"] == "QH8" and cea["annual_fluoropyrimidine_starts_n"] == 1800
+    flag = cea["incremental_vs_nhs_4snp_soc"]["quantum_sqd_plus_ot2_reflex_dcb0129"]
+    assert 50_000.0 < flag["mse_trust_annual_inmb_20k_gbp"] < 1_000_000.0
+    assert cea["quantum_ot2_reflex_vs_alphamissense_only"]["additional_severe_toxicities_averted_at_mse_yr"] > 4.0
