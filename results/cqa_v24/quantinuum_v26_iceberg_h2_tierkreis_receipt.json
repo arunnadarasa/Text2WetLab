@@ -1,0 +1,576 @@
+{
+  "schema_version": "Text2WetLab-Quantinuum-Platform-v26.2-v2.4.0",
+  "timestamp_utc": "2026-12-07T21:13:57Z",
+  "finops_and_epistemic_governance": {
+    "billable_hqc": 0.0,
+    "modal_cost_usd": 0.0,
+    "local_mac_selene_ram_mb": 0.0,
+    "phi_present": false,
+    "emulator_is_classical": true,
+    "unconditional_bqp_advantage": false,
+    "quantum_advantage_claimed": false,
+    "zero_confounding_identical_recovery": true,
+    "dcb0129_hazard_status": "OPEN (HAZ-CQ-001..006 under mandatory human clinician/pharmacist sign-off)"
+  },
+  "helios_1e_lite_live_18q_flag_qed": {
+    "job_id": "889d30ec-4af1-4831-826b-df083f48c0ab",
+    "backend": "Helios-1E-lite (0.00 HQC hosted)",
+    "wall_s": 683.874,
+    "hugr_meta": {
+      "variant": "flag_verified_mid_qed_v26_iceberg",
+      "n_qubits": 18,
+      "flag_verified_qed": true,
+      "use_ternary_leakage_readout": true,
+      "enable_dd": true,
+      "leakage_repump": true,
+      "squash_rxys": true,
+      "attached_to_uploaded_hugr": false,
+      "minimal_hugr_bytes": 42163,
+      "optimized_hugr_bytes": 33033,
+      "helios_1_platform_configured_hugr_bytes": 33076,
+      "helios_1_platform_configured_hugr_sha256": "3e6c6b61c367ed97a6048e15974383423c8ad91c01020bda3cc990804be27623",
+      "hugr_byte_reduction_pct": 21.65,
+      "hugr_sha256": "6f89bfd76bb65d67ae79f7958fe9fa5c59067f175cbaa11545aac458017cb32c"
+    },
+    "qed_stats": {
+      "total_shots": 1024,
+      "postselected_shots": 918,
+      "early_exit_or_discard_rate": 0.10352,
+      "syndrome_survival_rate": 0.89648,
+      "flag_prep_rejected": 0,
+      "mid_qed_rejected": 0,
+      "final_sx_rejected": 0,
+      "final_sz_rejected": 63,
+      "leaked_shots_detected": 65,
+      "leaked_shot_fraction": 0.06348
+    },
+    "score_sqd": {
+      "e0_ha": -2113.8842612003,
+      "single_pass_e0_ha": -2113.8842611893,
+      "iterative_gain_mha": 0.0,
+      "iteration_trace_ha": [
+        -2113.8842611893,
+        -2113.8842611478,
+        -2113.8842612003,
+        -2113.8842611906
+      ],
+      "subspace_dim": 306,
+      "in_sector_retention": 0.99346,
+      "projection_ms": 124.925
+    },
+    "raw_telemetry": {
+      "n_raw_shots": 1024,
+      "runtime_metrics_shot0": {},
+      "user_keys_shot0": [
+        "USER:INT:c",
+        "USER:INT:final_sx",
+        "USER:INT:flag_prep",
+        "USER:INT:leaked_count",
+        "USER:INT:mid_qed"
+      ]
+    }
+  },
+  "guppy4h2_validated_qir_live_executions": {
+    "qir_compiler_meta": {
+      "hugr_qir_version": "0.4.1",
+      "max_rus_attempts": 6,
+      "validate_qir_passed": true,
+      "n_qubits": 6,
+      "qir_bitcode_bytes": 12420,
+      "qir_llvm_ir_lines": 827,
+      "qir_bitcode_sha256": "a35ab7443ed8fbff73456065432110f351ef9d8a6f3f005b1accb555f636b92c",
+      "nexus_uploaded_qir_ref_id": "1f67b5e3-3a57-48ef-af7e-589ee8e3ba28"
+    },
+    "backends": {
+      "H2-1LE": {
+        "job_id": "9240d542-e1bb-4a9a-880d-95947731096b",
+        "device_name": "H2-1LE",
+        "nexus_qir_ref_id": "1f67b5e3-3a57-48ef-af7e-589ee8e3ba28",
+        "nexus_circuit_ref_id": "7875e10b-8bd1-411d-be00-040b7fe2d27d",
+        "billable_hqc": 0.0,
+        "emulator_is_classical": true,
+        "n_shots": 256,
+        "wall_s": 16.441,
+        "rus_convergence_rate": 0.9648,
+        "sector_parity_conservation_rate": 1.0
+      },
+      "H2-Emulator": {
+        "job_id": "d4e87ce0-d7cd-489d-b9ea-48c8c443c027",
+        "device_name": "H2-Emulator",
+        "nexus_qir_ref_id": "1f67b5e3-3a57-48ef-af7e-589ee8e3ba28",
+        "nexus_circuit_ref_id": "7875e10b-8bd1-411d-be00-040b7fe2d27d",
+        "billable_hqc": 0.0,
+        "emulator_is_classical": true,
+        "n_shots": 64,
+        "wall_s": 357.096,
+        "rus_convergence_rate": 0.9688,
+        "sector_parity_conservation_rate": 0.9688
+      }
+    }
+  },
+  "seleneplus_56q_mps_all_to_all_metalloenzymes": {
+    "cyp2c19_32q_compound1_doublet": {
+      "job_id": "f866def1-33b5-4491-b48d-46ef4cad48b5",
+      "backend": "Quantinuum Nexus SelenePlus (56q MPS chi=64 + HeliosRuntime + H2-1E p2=1.10e-3 Noise Twin)",
+      "billable_hqc": 0.0,
+      "emulator_is_classical": true,
+      "unconditional_bqp_advantage": false,
+      "quantum_advantage_claimed": false,
+      "n_qubits": 32,
+      "n_shots": 512,
+      "swap_gates_inserted": 0,
+      "wall_s": 44.88,
+      "hugr_meta": {
+        "n_qubits": 32,
+        "ref_occ_alpha": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "ref_occ_beta": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ref_mask_alpha": 447,
+        "ref_mask_beta": 127,
+        "swap_gates_inserted": 0,
+        "all_to_all_nonlocal_givens_pairs": 12,
+        "minimal_hugr_bytes": 40531,
+        "optimized_hugr_bytes": 26567,
+        "helios_1_platform_configured_sha256": "96e193a5fb5796dd4e9eb79e2caa331e92f0f51b91485b524a0fa8c4e6a92463",
+        "hugr_sha256": "f24cf835ff064f24512513936586ddc356fa06a9304b240a5df7d2df0e48e275"
+      },
+      "helios_runtime_raw_metrics": {
+        "n_raw_shots": 512,
+        "runtime_metrics_shot0": {},
+        "user_keys_shot0": [
+          "USER:BOOL:m0",
+          "USER:BOOL:m1",
+          "USER:BOOL:m10",
+          "USER:BOOL:m11",
+          "USER:BOOL:m12",
+          "USER:BOOL:m13",
+          "USER:BOOL:m14",
+          "USER:BOOL:m15",
+          "USER:BOOL:m16",
+          "USER:BOOL:m17",
+          "USER:BOOL:m18",
+          "USER:BOOL:m19",
+          "USER:BOOL:m2",
+          "USER:BOOL:m20",
+          "USER:BOOL:m21",
+          "USER:BOOL:m22",
+          "USER:BOOL:m23",
+          "USER:BOOL:m24",
+          "USER:BOOL:m25",
+          "USER:BOOL:m26",
+          "USER:BOOL:m27",
+          "USER:BOOL:m28",
+          "USER:BOOL:m29",
+          "USER:BOOL:m3",
+          "USER:BOOL:m30",
+          "USER:BOOL:m31",
+          "USER:BOOL:m4",
+          "USER:BOOL:m5",
+          "USER:BOOL:m6",
+          "USER:BOOL:m7",
+          "USER:BOOL:m8",
+          "USER:BOOL:m9"
+        ]
+      },
+      "qccd_all_to_all_score_sqd": {
+        "e0_ha": -2113.8425258541,
+        "single_pass_e0_ha": -2113.8382924956,
+        "iterative_gain_mha": 4.2334,
+        "iteration_trace_ha": [
+          -2113.8382924956,
+          -2113.8424800186,
+          -2113.8424920438,
+          -2113.8425258541
+        ],
+        "subspace_dim": 386,
+        "in_sector_retention": 0.88086,
+        "projection_ms": 212.861
+      },
+      "gap_to_su2_dmrg_m512_mha": 63.2404,
+      "heron_r2_heavy_hex_gap_to_dmrg_mha": 60.359,
+      "zero_swap_qccd_lift_over_heavy_hex_mha": -2.8815,
+      "lift_over_simulated_annealing_mha": -39.8908,
+      "matched_selected_ci_gap_to_dmrg_mha": 11.3799
+    },
+    "dpyd_44q_2xfe3d_singlet": {
+      "job_id": "89c48f24-1f4f-4ed1-8625-e9e847818e04",
+      "backend": "Quantinuum Nexus SelenePlus (56q MPS chi=64 + HeliosRuntime + H2-1E p2=1.10e-3 Noise Twin)",
+      "billable_hqc": 0.0,
+      "emulator_is_classical": true,
+      "unconditional_bqp_advantage": false,
+      "quantum_advantage_claimed": false,
+      "n_qubits": 44,
+      "n_shots": 512,
+      "swap_gates_inserted": 0,
+      "wall_s": 26.901,
+      "hugr_meta": {
+        "n_qubits": 44,
+        "ref_occ_alpha": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "ref_occ_beta": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          14,
+          15
+        ],
+        "ref_mask_alpha": 60479,
+        "ref_mask_beta": 54135,
+        "swap_gates_inserted": 0,
+        "all_to_all_nonlocal_givens_pairs": 12,
+        "minimal_hugr_bytes": 52020,
+        "optimized_hugr_bytes": 33788,
+        "helios_1_platform_configured_sha256": "cc7cf3e469abbaf38488e9486f355bc79e49dfcbc257d3e38549b6cdf1b4f244",
+        "hugr_sha256": "b5b1ffe8e35d19f9bc38ea315549b6b1825b7e1987ae102e47f4b0f9c8c5245f"
+      },
+      "helios_runtime_raw_metrics": {
+        "n_raw_shots": 512,
+        "runtime_metrics_shot0": {},
+        "user_keys_shot0": [
+          "USER:BOOL:m0",
+          "USER:BOOL:m1",
+          "USER:BOOL:m10",
+          "USER:BOOL:m11",
+          "USER:BOOL:m12",
+          "USER:BOOL:m13",
+          "USER:BOOL:m14",
+          "USER:BOOL:m15",
+          "USER:BOOL:m16",
+          "USER:BOOL:m17",
+          "USER:BOOL:m18",
+          "USER:BOOL:m19",
+          "USER:BOOL:m2",
+          "USER:BOOL:m20",
+          "USER:BOOL:m21",
+          "USER:BOOL:m22",
+          "USER:BOOL:m23",
+          "USER:BOOL:m24",
+          "USER:BOOL:m25",
+          "USER:BOOL:m26",
+          "USER:BOOL:m27",
+          "USER:BOOL:m28",
+          "USER:BOOL:m29",
+          "USER:BOOL:m3",
+          "USER:BOOL:m30",
+          "USER:BOOL:m31",
+          "USER:BOOL:m32",
+          "USER:BOOL:m33",
+          "USER:BOOL:m34",
+          "USER:BOOL:m35",
+          "USER:BOOL:m36",
+          "USER:BOOL:m37",
+          "USER:BOOL:m38",
+          "USER:BOOL:m39",
+          "USER:BOOL:m4",
+          "USER:BOOL:m40",
+          "USER:BOOL:m41",
+          "USER:BOOL:m42",
+          "USER:BOOL:m43",
+          "USER:BOOL:m5",
+          "USER:BOOL:m6",
+          "USER:BOOL:m7",
+          "USER:BOOL:m8",
+          "USER:BOOL:m9"
+        ]
+      },
+      "qccd_all_to_all_score_sqd": {
+        "e0_ha": -4700.6068542142,
+        "single_pass_e0_ha": -4700.6066362005,
+        "iterative_gain_mha": 0.218,
+        "iteration_trace_ha": [
+          -4700.6066362005,
+          -4700.6066400419,
+          -4700.6066402967,
+          -4700.6068542142
+        ],
+        "subspace_dim": 484,
+        "in_sector_retention": 0.8457,
+        "projection_ms": 344.081
+      },
+      "gap_to_su2_dmrg_m512_mha": 633.2917,
+      "heron_r2_heavy_hex_gap_to_dmrg_mha": 569.6882,
+      "zero_swap_qccd_lift_over_heavy_hex_mha": -63.6035,
+      "lift_over_simulated_annealing_mha": 11.1095,
+      "matched_selected_ci_gap_to_dmrg_mha": 423.3376
+    }
+  },
+  "modal_airgapped_selene_v26_sweeps": {
+    "schema_version": "Text2WetLab-Modal-Selene-v26.2-v2.4.0",
+    "execution_venue": "Modal Debian 12 (glibc 2.36) 8-vCPU 16 GiB RAM eu-west (block_network=True, $0.00 Starter-tier)",
+    "local_mac_selene_ram_mb": 0.0,
+    "phi_present": false,
+    "all_workers_airgap_verified": true,
+    "modal_parallel_workers": 9,
+    "modal_wall_s": 89.466,
+    "emulator_is_classical": true,
+    "unconditional_bqp_advantage": false,
+    "quantum_advantage_claimed": false,
+    "cyp2c19_14q_exact_casci_reference": {
+      "doublet_e0_ha": -2113.8857217747,
+      "quartet_e0_ha": -2113.8825919926,
+      "exact_tsr_splitting_mha": 3.1298
+    },
+    "helios_ba137_leakage_repump_and_ternary_ablation": {
+      "leak_p0020_repump_off": {
+        "raw_p_leak": 0.00023,
+        "leakage_repump": false,
+        "effective_p_leak": 0.00023,
+        "leaked_shot_fraction": 0.13867,
+        "syndrome_survival_rate": 0.86133,
+        "ternary_guarded_err_mha": 1.383,
+        "naive_binary_misread_err_mha": 1.383,
+        "unfiltered_raw_err_mha": 1.5015
+      },
+      "leak_p0020_repump_on": {
+        "raw_p_leak": 0.00023,
+        "leakage_repump": true,
+        "effective_p_leak": 3.54e-05,
+        "leaked_shot_fraction": 0.01562,
+        "syndrome_survival_rate": 0.98438,
+        "ternary_guarded_err_mha": 1.4294,
+        "naive_binary_misread_err_mha": 1.4294,
+        "unfiltered_raw_err_mha": 1.4294
+      },
+      "leak_p0050_repump_off": {
+        "raw_p_leak": 0.001,
+        "leakage_repump": false,
+        "effective_p_leak": 0.001,
+        "leaked_shot_fraction": 0.41602,
+        "syndrome_survival_rate": 0.58398,
+        "ternary_guarded_err_mha": 2.0749,
+        "naive_binary_misread_err_mha": 1.9756,
+        "unfiltered_raw_err_mha": 1.8457
+      },
+      "leak_p0050_repump_on": {
+        "raw_p_leak": 0.001,
+        "leakage_repump": true,
+        "effective_p_leak": 0.0001538,
+        "leaked_shot_fraction": 0.06641,
+        "syndrome_survival_rate": 0.93164,
+        "ternary_guarded_err_mha": 2.1362,
+        "naive_binary_misread_err_mha": 2.1362,
+        "unfiltered_raw_err_mha": 2.1342
+      }
+    },
+    "helios_dd_transport_cadence_benchmark": {
+      "dd_disabled": {
+        "full_register_survival": 0.7295,
+        "survival_by_transport_depth": {
+          "1": 0.9641,
+          "2": 0.9751,
+          "4": 0.9873,
+          "8": 0.9883
+        }
+      },
+      "dd_enabled": {
+        "full_register_survival": 0.8848,
+        "survival_by_transport_depth": {
+          "1": 0.9893,
+          "2": 0.9885,
+          "4": 0.9941,
+          "8": 0.9915
+        }
+      }
+    },
+    "guppyft_iceberg_builder_policy_sweep": [
+      {
+        "qed_threshold": 50,
+        "base_hugr_bytes": 19992,
+        "annotated_hugr_bytes": 20429,
+        "annotated_sha256": "b2121473c27ed94be8874843bc883d9c382160d6a6162a109035be7925bd22b2"
+      },
+      {
+        "qed_threshold": 16,
+        "base_hugr_bytes": 20004,
+        "annotated_hugr_bytes": 20448,
+        "annotated_sha256": "ba38f369c9bcb49ede5c32a15b3ffdc912039f252cc5cef55872dfda606e1f30"
+      },
+      {
+        "qed_threshold": 6,
+        "base_hugr_bytes": 20005,
+        "annotated_hugr_bytes": 20448,
+        "annotated_sha256": "54d3c1c82ab8e4823968b988441374212261f668f40d49de0fcb7c9abc4d38ca"
+      }
+    ],
+    "guppy_compiler_todd_and_pauli_optimization": {
+      "minimal_hugr_bytes": 3257,
+      "default_hugr_bytes": 2366,
+      "pauli_resynthesis_hugr_bytes": 2341,
+      "todd_t_opt_budget4_hugr_bytes": 2578,
+      "pauli_reduction_vs_minimal_pct": 28.12
+    },
+    "guppy4h2_validated_qir": {
+      "qir_bytes": 12360,
+      "qir_sha256": "77d7a8db14754759f1a3b0b634d0f807d9348278b5cc973b83dbd58cbc07f600"
+    },
+    "iceberg_16_14_2_flag_qed_summary": {
+      "unverified_v23_doublet_err_mha": 51.2796,
+      "unverified_v23_quartet_err_mha": 4.8674,
+      "unverified_v23_tsr_abs_err_mha": 46.4123,
+      "flag_verified_v26_doublet_err_mha": 1.5936,
+      "flag_verified_v26_quartet_err_mha": 0.2128,
+      "flag_verified_v26_tsr_splitting_mha": 1.749,
+      "flag_verified_v26_tsr_abs_err_mha": 1.3808,
+      "chemical_precision_1p6_mha_achieved": true,
+      "flag_verified_qed_stats": {
+        "total_shots": 512,
+        "postselected_shots": 444,
+        "early_exit_or_discard_rate": 0.13281,
+        "syndrome_survival_rate": 0.86719,
+        "flag_prep_rejected": 8,
+        "mid_qed_rejected": 32,
+        "final_sx_rejected": 32,
+        "final_sz_rejected": 46,
+        "leaked_shots_detected": 0,
+        "leaked_shot_fraction": 0.0
+      },
+      "shot0_trace_and_metrics": {
+        "metric_shots_recorded": 8,
+        "sample_post_runtime": {
+          "custom_op_batch_count": 0,
+          "custom_op_individual_count": 0,
+          "measure_batch_count": 4,
+          "measure_individual_count": 6,
+          "measure_leaked_batch_count": 16,
+          "measure_leaked_individual_count": 16,
+          "reset_batch_count": 8,
+          "reset_individual_count": 23,
+          "rxy_batch_count": 100,
+          "rxy_individual_count": 295,
+          "rz_batch_count": 0,
+          "rz_individual_count": 0,
+          "rzz_batch_count": 67,
+          "rzz_individual_count": 117,
+          "total_duration_ns": 20870000
+        },
+        "raw_first_shot_keys": [
+          "emulator",
+          "error_model",
+          "simulator",
+          "user_program",
+          "post_runtime"
+        ],
+        "mean_shottime_ns": 93915000.0,
+        "mean_rzz_count": 117.0,
+        "mean_rxy_count": 295.0,
+        "mean_meas_ops": 22.0,
+        "shot0_trace_timeline": [
+          {
+            "step": 0,
+            "summary": "<selene_sim.event_hooks.instruction_log.ShotInstructions object at 0x2b56221bdee0>"
+          }
+        ],
+        "shot0_trace_total_ops": 1
+      }
+    }
+  },
+  "nhs_dcb0129_helios_drift_and_leakage_gate": {
+    "hazard_id": "HAZ-CQ-001",
+    "hazard_status": "OPEN",
+    "gate_passed": true,
+    "decision": "PASS_TO_SCORE_SQD_AND_OT2_REFLEX",
+    "leaked_shot_fraction": 0.01562,
+    "syndrome_survival_rate": 0.86719,
+    "mean_shottime_ns": 93915000.0,
+    "reasons": []
+  },
+  "tierkreis_3_2_hybrid_workflow_audit": {
+    "tierkreis_version": "3.2.0",
+    "runtime_backend": "new_sqlite_memory",
+    "workflow_name": "Text2WetLab_v24_QM_MM_Helios_SCORE_OT2_DAG",
+    "workflow_id": "01a2525b-30ec-76fc-8436-b8fcb39f480c",
+    "workflow_graph_sha256": "f70b0c64fd4d116d5ab36f82bb30ec64231caedf847aa99b023fcecaecdfa2f6",
+    "nominal_clinical_reflex_run": {
+      "run_id": "01a2525b-30ef-7762-ac78-2496be6dba18",
+      "inputs": {
+        "leaked_shot_fraction": 0.01562,
+        "max_allowed_leakage": 0.025,
+        "syndrome_survival_rate": 0.86719,
+        "min_allowed_survival": 0.15,
+        "mean_shottime_ns": 93915000.0,
+        "max_allowed_shottime_ns": 250000000.0,
+        "doublet_score_e0_mha": -884.12822,
+        "quartet_score_e0_mha": -882.379232,
+        "exact_dmrg_tsr_mha": 3.1298,
+        "approved_dispense_ul": 25.0
+      },
+      "outputs": {
+        "tsr_abs_error_mha": 1.380811999999946,
+        "chemical_precision_pass": true,
+        "ot2_dispense_volume_ul": 25.0,
+        "full_commit_gate_pass": true,
+        "dcb0129_hardware_gate_pass": true,
+        "tsr_splitting_mha": 1.748988000000054,
+        "ot2_protocol_decision": "RELEASE_OPENTRONS_OT2_CYP2C19_CLOPIDOGREL_REFLEX_PROTOCOL"
+      }
+    },
+    "fault_injected_leakage_hold_run": {
+      "run_id": "01a2525b-3102-75b5-ade6-29b56a06fe18",
+      "inputs": {
+        "leaked_shot_fraction": 0.068,
+        "max_allowed_leakage": 0.025,
+        "syndrome_survival_rate": 0.86719,
+        "min_allowed_survival": 0.15,
+        "mean_shottime_ns": 93915000.0,
+        "max_allowed_shottime_ns": 250000000.0,
+        "doublet_score_e0_mha": -884.12822,
+        "quartet_score_e0_mha": -882.379232,
+        "exact_dmrg_tsr_mha": 3.1298,
+        "approved_dispense_ul": 25.0
+      },
+      "outputs": {
+        "chemical_precision_pass": true,
+        "tsr_abs_error_mha": 1.380811999999946,
+        "tsr_splitting_mha": 1.748988000000054,
+        "dcb0129_hardware_gate_pass": false,
+        "full_commit_gate_pass": false,
+        "ot2_protocol_decision": "HOLD_HUMAN_CSO_AND_RECALIBRATE_HELIOS_BA137_REPUMP",
+        "ot2_dispense_volume_ul": 0.0
+      }
+    },
+    "fcidump_doublet_sha256": "9ff6d51d2ecb89685656ad04e02616d2e269b19af3f4b06352268238a435e2bc",
+    "opentrons_ot2_reflex_manifest": {
+      "assay": "CYP2C19_Compound_I_Clopidogrel_2Oxo_Bioactivation_Reflex",
+      "robot_target": "Opentrons_OT2_P300_Single_Gen2",
+      "dcb0129_hazard": "HAZ-CQ-001 (OPEN \u2014 Mandatory Pharmacist/Clinician Sign-Off)",
+      "workflow_id": "01a2525b-30ec-76fc-8436-b8fcb39f480c",
+      "nominal_run_id": "01a2525b-30ef-7762-ac78-2496be6dba18",
+      "decision": "RELEASE_OPENTRONS_OT2_CYP2C19_CLOPIDOGREL_REFLEX_PROTOCOL",
+      "dispense_volume_ul": 25.0,
+      "fault_hold_verified": true
+    }
+  }
+}

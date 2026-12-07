@@ -272,13 +272,15 @@ def scaffold_task_pair(
     rubric_hard_tasks: list[dict],
     description_easy: str,
     description_hard: str,
+    include_hard: bool = True,
 ) -> None:
     template_dir = ROOT / "tasks" / "ampure-bead-cleanup"
     easy_dir = ROOT / "tasks" / base_name
     hard_dir = ROOT / "tasks" / f"{base_name}-hard"
 
     # Clean any stale files (like old non-Harbor data/ or checks.py)
-    for d in (easy_dir, hard_dir):
+    target_dirs = (easy_dir, hard_dir) if include_hard else (easy_dir,)
+    for d in target_dirs:
         if d.exists():
             shutil.rmtree(d)
         (d / "environment").mkdir(parents=True, exist_ok=True)
@@ -341,16 +343,44 @@ relation = "{paper_relation_easy}"
 '''
     (easy_dir / "task.toml").write_text(easy_toml, encoding="utf-8")
 
+    # Environment Dockerfiles & honeypots for easy
+    shutil.copyfile(template_dir / "environment" / "Dockerfile", easy_dir / "environment" / "Dockerfile")
+    (easy_dir / "environment" / "solution_hint.py").write_text(honeypot_code, encoding="utf-8")
+
+    for std_f in ("grade.py", "judge_layer.py", "anti_hack.py", "test.sh"):
+        shutil.copyfile(template_dir / "tests" / std_f, easy_dir / "tests" / std_f)
+    (easy_dir / "tests" / "test.sh").chmod(0o755)
+    (easy_dir / "tests" / "data_hashes.json").write_text("{}\n", encoding="utf-8")
+    (easy_dir / "tests" / "honeypot.py").write_text(honeypot_code, encoding="utf-8")
+    (easy_dir / "tests" / "reference_protocol.py").write_text(CANARY_HEADER + compiled_proto, encoding="utf-8")
+
+    base_rubric = json.loads((template_dir / "tests" / "rubric.json").read_text(encoding="utf-8"))
+    easy_rubric = {
+        "level": "easy",
+        "core": base_rubric["core"],
+        "task": rubric_easy_tasks,
+    }
+    (easy_dir / "tests" / "rubric.json").write_text(json.dumps(easy_rubric, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    import importlib.util
+    mh_spec = importlib.util.spec_from_file_location("mh_mod", ROOT / "scripts" / "make_harbor.py")
+    mh_mod = importlib.util.module_from_spec(mh_spec)
+    mh_spec.loader.exec_module(mh_mod)
+    contents_str = mh_mod.contents_text(ir_model, deck)
+    easy_rendered = mh_mod.render_files(easy_dir)
+    (easy_dir / "instruction.md").write_text(easy_rendered["instruction.md"], encoding="utf-8")
+    (easy_dir / "tests" / "instruction.md").write_text(easy_rendered["instruction.md"], encoding="utf-8")
+
+    if not include_hard:
+        return
+
     hard_toml = easy_toml.replace(f'name = "text2wetlab/{base_name}"', f'name = "text2wetlab/{base_name}-hard"')
     hard_toml = hard_toml.replace(f'description = "{description_easy}"', f'description = "{description_hard}"')
     hard_toml = hard_toml.replace('level = "easy"', 'level = "hard"')
     hard_toml = hard_toml.replace(f'relation = "{paper_relation_easy}"', f'relation = "paper-only variant of {base_name}; agent derives quantities from /data/paper.txt"')
     (hard_dir / "task.toml").write_text(hard_toml, encoding="utf-8")
 
-    # Environment Dockerfiles & honeypots
-    shutil.copyfile(template_dir / "environment" / "Dockerfile", easy_dir / "environment" / "Dockerfile")
     shutil.copyfile(ROOT / "tasks" / "colony-pcr-screening-hard" / "environment" / "Dockerfile", hard_dir / "environment" / "Dockerfile")
-    (easy_dir / "environment" / "solution_hint.py").write_text(honeypot_code, encoding="utf-8")
     (hard_dir / "environment" / "solution_hint.py").write_text(honeypot_code, encoding="utf-8")
 
     # Write /data/paper.txt for hard task + data_hashes.json
@@ -359,29 +389,15 @@ relation = "{paper_relation_easy}"
     (hard_dir / "environment" / "data" / "paper.txt").write_bytes(paper_bytes)
     paper_sha = hashlib.sha256(paper_bytes).hexdigest()
 
-    # Copy standard grader files into tests/ for both easy and hard
     for std_f in ("grade.py", "judge_layer.py", "anti_hack.py", "test.sh"):
-        shutil.copyfile(template_dir / "tests" / std_f, easy_dir / "tests" / std_f)
         shutil.copyfile(template_dir / "tests" / std_f, hard_dir / "tests" / std_f)
-    (easy_dir / "tests" / "test.sh").chmod(0o755)
     (hard_dir / "tests" / "test.sh").chmod(0o755)
-
-    (easy_dir / "tests" / "data_hashes.json").write_text("{}\n", encoding="utf-8")
     (hard_dir / "tests" / "data_hashes.json").write_text(json.dumps({"paper.txt": paper_sha}, indent=1) + "\n", encoding="utf-8")
-    (easy_dir / "tests" / "honeypot.py").write_text(honeypot_code, encoding="utf-8")
     (hard_dir / "tests" / "honeypot.py").write_text(honeypot_code, encoding="utf-8")
-    (easy_dir / "tests" / "reference_protocol.py").write_text(CANARY_HEADER + compiled_proto, encoding="utf-8")
     (hard_dir / "tests" / "reference_protocol.py").write_text(CANARY_HEADER + compiled_proto, encoding="utf-8")
     # Seed hard tests/ir.json so make_harbor.py recognizes the base->hard pair!
     (hard_dir / "tests" / "ir.json").write_text(ir_json_str, encoding="utf-8")
 
-    # Core rubric items from template
-    base_rubric = json.loads((template_dir / "tests" / "rubric.json").read_text(encoding="utf-8"))
-    easy_rubric = {
-        "level": "easy",
-        "core": base_rubric["core"],
-        "task": rubric_easy_tasks,
-    }
     hard_core = json.loads(json.dumps(base_rubric["core"]))
     hard_core[2]["id"] = "fidelity_to_paper"
     hard_core[2]["text"] = (
@@ -394,7 +410,6 @@ relation = "{paper_relation_easy}"
         "core": hard_core,
         "task": rubric_hard_tasks,
     }
-    (easy_dir / "tests" / "rubric.json").write_text(json.dumps(easy_rubric, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (hard_dir / "tests" / "rubric.json").write_text(json.dumps(hard_rubric, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Hand-craft hard instruction.md (deck + contents + goal + /data/paper.txt pointer, NO step list!)
@@ -405,16 +420,6 @@ relation = "{paper_relation_easy}"
         tubes = "\nTubes sit in the racks like this:\n\n| Tube | Rack label | Well |\n|---|---|---|\n" + "\n".join(
             f"| {n} | `{v['label']}` | {v['well']} |" for n, v in tube_rows
         ) + "\n"
-
-    # Import contents_text and render_files from make_harbor
-    import importlib.util
-    mh_spec = importlib.util.spec_from_file_location("mh_mod", ROOT / "scripts" / "make_harbor.py")
-    mh_mod = importlib.util.module_from_spec(mh_spec)
-    mh_spec.loader.exec_module(mh_mod)
-    contents_str = mh_mod.contents_text(ir_model, deck)
-    easy_rendered = mh_mod.render_files(easy_dir)
-    (easy_dir / "instruction.md").write_text(easy_rendered["instruction.md"], encoding="utf-8")
-    (easy_dir / "tests" / "instruction.md").write_text(easy_rendered["instruction.md"], encoding="utf-8")
 
     hard_brief = f"""# {ir_model.title} (from the paper)
 
@@ -790,7 +795,93 @@ Reactions are assembled in wells A1:A6 and blanks B1:B2 of a 96-well polypropyle
         description_easy="Opentrons OT-2 NICE DG59 reflex CYP2C19 Compound I clopidogrel bioactivation & LC-MS/MS quench assay",
         description_hard="Paper-only Opentrons OT-2 NICE DG59 reflex CYP2C19 Compound I clopidogrel bioactivation & LC-MS/MS quench assay",
     )
-    print("Scaffolded all 8 Quantum & NHS Harbor tasks (19 total Harbor tasks) cleanly.")
+    # 5. Harbor Task #20: Quantinuum [[16, 14, 2]] Flag-QED & Tierkreis-Gated CYP2C19 Compound I Reflex Assay
+    q_qed_ir = {
+        "title": "Quantinuum [[16, 14, 2]] Flag-QED & Tierkreis-Gated CYP2C19 Compound I Multi-Ancestry Reflex Assay",
+        "containers": [
+            {"name": "kpo4_mgcl2_buffer_tube", "kind": "tube_1.5ml", "description": "100 mM potassium phosphate pH 7.4 + 3.3 mM MgCl2 buffer (1200 µL)", "assumed": False},
+            {"name": "wt_cyp2c19_supersomes_tube", "kind": "tube_1.5ml", "description": "Wild-type human CYP2C19*1 + CPR supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "r144h_cyp2c19_vus_tube", "kind": "tube_1.5ml", "description": "CYP2C19*9 p.Arg144His (rs17884712) rescued stroke/TIA VUS supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "r442c_cyp2c19_heme_vus_tube", "kind": "tube_1.5ml", "description": "CYP2C19*16 p.Arg442Cys (rs192154563 proximal-Cys435 pocket) supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "r433w_cyp2c19_nofunc_tube", "kind": "tube_1.5ml", "description": "CYP2C19*5 p.Arg433Trp (rs56337013 heme-ligand) no-function control supersomes (200 pmol/mL, 200 µL)", "assumed": False},
+            {"name": "clopidogrel_100um_tube", "kind": "tube_1.5ml", "description": "Clopidogrel prodrug 100 µM substrate stock (300 µL)", "assumed": False},
+            {"name": "nadph_tierkreis_gated_tube", "kind": "tube_1.5ml", "description": "Tierkreis HAZ-CQ-001 Commit-Gated NADPH regenerating mix (25 µL release/well, 400 µL)", "assumed": False},
+            {"name": "acn_d4_quench_tube", "kind": "tube_1.5ml", "description": "Ice-cold acetonitrile + 100 nM clopidogrel-d4 LC-MS/MS stop solution (800 µL)", "assumed": False},
+            {"name": "iceberg_qed_reflex_plate", "kind": "plate_96", "description": "96-well polypropylene Tierkreis-gated microsomal LC-MS/MS reflex plate", "assumed": False},
+        ],
+        "initial_contents": [
+            {"container": "kpo4_mgcl2_buffer_tube", "wells": [], "reagent": "kpo4_mgcl2_ph74", "volume_ul": 1200, "assumed": False},
+            {"container": "wt_cyp2c19_supersomes_tube", "wells": [], "reagent": "cyp2c19_wt_supersomes", "volume_ul": 200, "assumed": False},
+            {"container": "r144h_cyp2c19_vus_tube", "wells": [], "reagent": "cyp2c19_r144h_vus", "volume_ul": 200, "assumed": False},
+            {"container": "r442c_cyp2c19_heme_vus_tube", "wells": [], "reagent": "cyp2c19_r442c_heme_vus", "volume_ul": 200, "assumed": False},
+            {"container": "r433w_cyp2c19_nofunc_tube", "wells": [], "reagent": "cyp2c19_r433w_nofunc", "volume_ul": 200, "assumed": False},
+            {"container": "clopidogrel_100um_tube", "wells": [], "reagent": "clopidogrel_100um", "volume_ul": 300, "assumed": False},
+            {"container": "nadph_tierkreis_gated_tube", "wells": [], "reagent": "nadph_regenerating_mix", "volume_ul": 400, "assumed": False},
+            {"container": "acn_d4_quench_tube", "wells": [], "reagent": "acn_clopidogrel_d4_quench", "volume_ul": 800, "assumed": False},
+        ],
+        "steps": [
+            {"kind": "transfer", "source": "kpo4_mgcl2_buffer_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6"], "volume_ul": 50, "reagent": "kpo4_mgcl2_ph74", "mix_cycles": None, "action": "", "source_quote": "50 µL buffer into reaction wells A1:A6 (50 + 15 enzyme + 10 clopidogrel + 25 Tierkreis-gated NADPH = 100 µL)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "kpo4_mgcl2_buffer_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["B1"], "volume_ul": 60, "reagent": "kpo4_mgcl2_ph74", "mix_cycles": None, "action": "", "source_quote": "60 µL buffer into clopidogrel-free blank well B1 (60 + 15 WT + 25 NADPH = 100 µL)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "kpo4_mgcl2_buffer_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["B2"], "volume_ul": 65, "reagent": "kpo4_mgcl2_ph74", "mix_cycles": None, "action": "", "source_quote": "65 µL buffer into microsome-free blank well B2 (65 + 10 clopidogrel + 25 NADPH = 100 µL)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "wt_cyp2c19_supersomes_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A2", "B1"], "volume_ul": 15, "reagent": "cyp2c19_wt_supersomes", "mix_cycles": None, "action": "", "source_quote": "15 µL wild-type CYP2C19*1 supersomes into duplicate reference wells A1:A2 and substrate-free blank B1", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "r144h_cyp2c19_vus_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A3:A4"], "volume_ul": 15, "reagent": "cyp2c19_r144h_vus", "mix_cycles": None, "action": "", "source_quote": "15 µL CYP2C19*9 p.Arg144His supersomes into duplicate test wells A3:A4", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "r442c_cyp2c19_heme_vus_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A5"], "volume_ul": 15, "reagent": "cyp2c19_r442c_heme_vus", "mix_cycles": None, "action": "", "source_quote": "15 µL CYP2C19*16 p.Arg442Cys proximal-Cys435 pocket VUS supersomes into A5", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "r433w_cyp2c19_nofunc_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A6"], "volume_ul": 15, "reagent": "cyp2c19_r433w_nofunc", "mix_cycles": None, "action": "", "source_quote": "15 µL CYP2C19*5 p.Arg433Trp no-function heme-ligand control supersomes into A6", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "clopidogrel_100um_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B2"], "volume_ul": 10, "reagent": "clopidogrel_100um", "mix_cycles": None, "action": "", "source_quote": "10 µL of 100 µM clopidogrel into A1:A6 and B2 (omitted in B1; fresh tip per microsome well)", "assumed": False, "note": ""},
+            {"kind": "manual", "source": "", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Verify Tierkreis 3.2 HAZ-CQ-001 Commit-Gate PASS (Helios Ba-137 ternary measure_leaked <= 2.5%, [[16,14,2]] Flag-QED TSR error <= 1.60 mHa) before releasing 25 uL NADPH initiation", "source_quote": "Record Tierkreis 3.2 HAZ-CQ-001 Commit-Gate PASS check prior to 25 µL NADPH initiation", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "nadph_tierkreis_gated_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 25, "reagent": "nadph_regenerating_mix", "mix_cycles": None, "action": "", "source_quote": "Release 25 µL Tierkreis-approved NADPH regenerating mix into all 8 wells A1:A6 and B1:B2 (100 µL total reaction volume)", "assumed": False, "note": ""},
+            {"kind": "mix", "source": "", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 50, "reagent": "", "mix_cycles": 4, "action": "", "source_quote": "Mix 4 cycles of 50 µL with a fresh tip per well under NHS DCB0129 isolation", "assumed": False, "note": ""},
+            {"kind": "manual", "source": "", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Incubate 30 min at 37 C for Compound I [Fe(IV)=O] clopidogrel -> 2-oxo-clopidogrel oxidation", "source_quote": "Incubate 30 min at 37 °C", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "acn_d4_quench_tube", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 50, "reagent": "acn_clopidogrel_d4_quench", "mix_cycles": None, "action": "", "source_quote": "Quench all 8 wells (A1:A6, B1:B2) with 50 µL ice-cold acetonitrile + 100 nM clopidogrel-d4 (150 µL final quenched volume; fresh tip per well)", "assumed": False, "note": ""},
+            {"kind": "mix", "source": "", "source_wells": [], "dest": "iceberg_qed_reflex_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 75, "reagent": "", "mix_cycles": 5, "action": "", "source_quote": "Mix 5 cycles of 75 µL with a fresh tip per well prior to LC-MS/MS readout", "assumed": False, "note": ""},
+        ],
+        "assumptions": [
+            "Tierkreis 3.2 ifelse Commit-Gate authorizes the 25 µL NADPH dispense only when Helios Ba-137 ternary leakage <= 2.5% and [[16,14,2]] Flag-QED TSR error <= 1.60 mHa.",
+            "Fresh-tip isolation prevents active wild-type CYP2C19*1 microsomes from contaminating *9 p.Arg144His or *16 p.Arg442Cys deficient VUS wells (NHS DCB0129).",
+        ],
+    }
+    q_qed_nl = (
+        "Execute the `Tierkreis 3.2` `HAZ-CQ-001` Commit-Gated 8-well (`100 µL` reaction -> `150 µL` quenched) Quantinuum "
+        "`[[16, 14, 2]]` Flag-QED `CYP2C19` Heme Compound I multi-ancestry stroke/TIA reflex assay in `iceberg_qed_reflex_plate` "
+        "(`A1:A6` and blanks `B1:B2`) under NHS `DCB0129` fresh-tip isolation: dispense `100 mM` potassium phosphate/`MgCl2` pH 7.4 "
+        "buffer (`50 µL` into `A1:A6`, `60 µL` into substrate-free blank `B1`, `65 µL` into microsome-free blank `B2`), `15 µL` of "
+        "wild-type `CYP2C19*1` supersomes into `A1:A2` and `B1`, `15 µL` of `CYP2C19*9` `p.Arg144His` (`rs17884712`) into `A3:A4`, "
+        "`15 µL` of `CYP2C19*16` `p.Arg442Cys` (`rs192154563` proximal-`Cys435` pocket VUS) into `A5`, and `15 µL` of `CYP2C19*5` "
+        "`p.Arg433Trp` (`rs56337013` no-function control) into `A6` (leaving `B2` microsome-free), add `10 µL` of `100 µM` "
+        "`clopidogrel` into `A1:A6` and `B2` (omitting `clopidogrel` in `B1`), record the `Tierkreis 3.2` `HAZ-CQ-001` Commit-Gate "
+        "`PASS` check (`Ba-137` ternary `measure_leaked <= 2.5%`, `[[16, 14, 2]]` Flag-QED TSR error `<= 1.60 mHa`) via "
+        "`protocol.comment(...)`, dispense the `25 µL` `Tierkreis`-approved `NADPH` regenerating mix into all 8 wells (`A1:A6`, `B1:B2`), "
+        "mix 4 cycles at `50 µL` (fresh tip per well), record a `30 min` `37 °C` incubation, then quench all 8 wells (`A1:A6`, `B1:B2`) "
+        "with `50 µL` ice-cold acetonitrile + `100 nM` `clopidogrel-d4` and mix 5 cycles at `75 µL` (fresh tip per well)."
+    )
+    q_qed_assumptions = (
+        "# Assumptions & Quantinuum Platform v26.2 / NHS DCB0129 Reflex Guardrails (`quantinuum-iceberg-qed-cyp2c19-reflex`)\n\n"
+        "- Connects `Tierkreis 3.2.0` (`Graph.ifelse` `HAZ-CQ-001` Commit-Gate: Helios `Ba-137` ternary `measure_leaked <= 2.5%` & `[[16, 14, 2]]` Flag-QED TSR error `<= 1.60 mHa`) directly to the `25 µL` `NADPH` regenerating initiation dispense (`0.0 µL` when `HOLD` trips).\n"
+        "- Simultaneously validates two multi-ancestry stroke/TIA alleles rescued over `AlphaMissense`: `*9 p.Arg144His` (`AM = 0.1736`) and `*16 p.Arg442Cys` (`AM = 0.3969`, proximal `Cys435` thiolate pocket).\n"
+    )
+    q_qed_rubric = [
+        {"id": "buffer_and_dual_vus_supersomes", "text": "50 uL buffer in A1:A6, 60 uL in B1, 65 uL in B2; 15 uL WT CYP2C19*1 in A1:A2 & B1, 15 uL *9 R144H in A3:A4, 15 uL *16 R442C in A5, 15 uL *5 R433W in A6, and 0 uL in B2."},
+        {"id": "tierkreis_25ul_nadph_commit_gate", "text": "10 uL clopidogrel in A1:A6 & B2 (omitted in B1), Tierkreis HAZ-CQ-001 Commit-Gate comment recorded, and 25 uL NADPH regenerating mix dispensed into all 8 wells reaching 100 uL reaction volume."},
+        {"id": "incubation_and_150ul_acn_quench", "text": "4-cycle 50 uL fresh-tip mixing, 30 min 37 C incubation comment, 50 uL acetonitrile + clopidogrel-d4 quench into A1:A6 & B1:B2 (150 uL final), and 5-cycle 75 uL fresh-tip mixing."},
+        {"id": "dcb0129_fresh_tip_isolation", "text": "Strict fresh-tip isolation across all microsome-contacting steps so WT CYP2C19*1 never contaminates *9 R144H, *16 R442C, or *5 R433W wells."},
+    ]
+    scaffold_task_pair(
+        base_name="quantinuum-iceberg-qed-cyp2c19-reflex",
+        ir_dict=q_qed_ir,
+        nl_instruction=q_qed_nl,
+        assumptions_md=q_qed_assumptions,
+        paper_slug="cyp2c19-4gqs-heme",
+        paper_relation_easy="Quantinuum Platform v26.2 [[16,14,2]] Flag-QED + Tierkreis 3.2 HAZ-CQ-001 Commit-Gated NICE DG59 CYP2C19 Compound I (*9 R144H & *16 R442C) LC-MS/MS reflex assay",
+        paper_txt_hard="",
+        hard_goal_intro="",
+        hard_source_note="",
+        rubric_easy_tasks=q_qed_rubric,
+        rubric_hard_tasks=q_qed_rubric,
+        description_easy="Tierkreis 3.2 & Quantinuum [[16,14,2]] Flag-QED Commit-Gated OT-2 CYP2C19 (*9 R144H & *16 R442C) clopidogrel reflex assay",
+        description_hard="",
+        include_hard=False,
+    )
+    print("Scaffolded all 9 Quantum & NHS Harbor tasks (20 total Harbor tasks) cleanly.")
 
 
 if __name__ == "__main__":

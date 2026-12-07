@@ -1,0 +1,357 @@
+{
+  "schema_version": "Text2WetLab-Modal-Selene-v26.2-v2.4.0",
+  "execution_venue": "Modal Debian 12 (glibc 2.36) 8-vCPU 16 GiB RAM eu-west (block_network=True, $0.00 Starter-tier)",
+  "local_mac_selene_ram_mb": 0.0,
+  "phi_present": false,
+  "all_workers_airgap_verified": true,
+  "modal_parallel_workers": 9,
+  "modal_wall_s": 89.466,
+  "emulator_is_classical": true,
+  "unconditional_bqp_advantage": false,
+  "quantum_advantage_claimed": false,
+  "cyp2c19_14q_exact_casci_reference": {
+    "doublet_e0_ha": -2113.8857217747,
+    "quartet_e0_ha": -2113.8825919926,
+    "exact_tsr_splitting_mha": 3.1298
+  },
+  "iceberg_16_14_2_flag_qed_vs_unverified": {
+    "unverified_v23_17q_doublet": {
+      "postselected_e0_ha": -2113.8344421332,
+      "postselected_err_mha": 51.2796,
+      "unfiltered_e0_ha": -2113.8803888868,
+      "unfiltered_err_mha": 5.3329,
+      "subspace_dim": 27,
+      "qed_stats": {
+        "total_shots": 512,
+        "postselected_shots": 469,
+        "early_exit_or_discard_rate": 0.08398,
+        "syndrome_survival_rate": 0.91602,
+        "flag_prep_rejected": 0,
+        "mid_qed_rejected": 0,
+        "final_sx_rejected": 21,
+        "final_sz_rejected": 32,
+        "leaked_shots_detected": 0,
+        "leaked_shot_fraction": 0.0
+      },
+      "telemetry": {
+        "metric_shots_recorded": 8,
+        "sample_post_runtime": {
+          "custom_op_batch_count": 0,
+          "custom_op_individual_count": 0,
+          "measure_batch_count": 17,
+          "measure_individual_count": 17,
+          "measure_leaked_batch_count": 0,
+          "measure_leaked_individual_count": 0,
+          "reset_batch_count": 5,
+          "reset_individual_count": 17,
+          "rxy_batch_count": 29,
+          "rxy_individual_count": 89,
+          "rz_batch_count": 0,
+          "rz_individual_count": 0,
+          "rzz_batch_count": 28,
+          "rzz_individual_count": 35,
+          "total_duration_ns": 9580000
+        },
+        "raw_first_shot_keys": [
+          "emulator",
+          "error_model",
+          "simulator",
+          "user_program",
+          "post_runtime"
+        ],
+        "mean_shottime_ns": 43110000.0,
+        "mean_rzz_count": 35.0,
+        "mean_rxy_count": 89.0,
+        "mean_meas_ops": 17.0,
+        "shot0_trace_timeline": [
+          {
+            "step": 0,
+            "summary": "<selene_sim.event_hooks.instruction_log.ShotInstructions object at 0x2b76a3de42f0>"
+          }
+        ],
+        "shot0_trace_total_ops": 1
+      },
+      "minimal_hugr_bytes": 21104,
+      "optimized_hugr_bytes": 21104,
+      "hugr_sha256": "c948b1694ca173e85a9165940a7d811bee38c9e3fd3c628257a79fd5d34550ca"
+    },
+    "unverified_v23_17q_quartet": {
+      "postselected_e0_ha": -2113.8777246239,
+      "postselected_err_mha": 4.8674,
+      "unfiltered_e0_ha": -2113.8807007933,
+      "unfiltered_err_mha": 1.8912,
+      "subspace_dim": 12,
+      "qed_stats": {
+        "total_shots": 512,
+        "postselected_shots": 465,
+        "early_exit_or_discard_rate": 0.0918,
+        "syndrome_survival_rate": 0.9082,
+        "flag_prep_rejected": 0,
+        "mid_qed_rejected": 0,
+        "final_sx_rejected": 19,
+        "final_sz_rejected": 39,
+        "leaked_shots_detected": 0,
+        "leaked_shot_fraction": 0.0
+      },
+      "telemetry": {
+        "metric_shots_recorded": 8,
+        "sample_post_runtime": {
+          "custom_op_batch_count": 0,
+          "custom_op_individual_count": 0,
+          "measure_batch_count": 17,
+          "measure_individual_count": 17,
+          "measure_leaked_batch_count": 0,
+          "measure_leaked_individual_count": 0,
+          "reset_batch_count": 5,
+          "reset_individual_count": 17,
+          "rxy_batch_count": 30,
+          "rxy_individual_count": 89,
+          "rz_batch_count": 0,
+          "rz_individual_count": 0,
+          "rzz_batch_count": 29,
+          "rzz_individual_count": 35,
+          "total_duration_ns": 9840000
+        },
+        "raw_first_shot_keys": [
+          "emulator",
+          "error_model",
+          "simulator",
+          "user_program",
+          "post_runtime"
+        ],
+        "mean_shottime_ns": 44280000.0,
+        "mean_rzz_count": 35.0,
+        "mean_rxy_count": 89.0,
+        "mean_meas_ops": 17.0,
+        "shot0_trace_timeline": [
+          {
+            "step": 0,
+            "summary": "<selene_sim.event_hooks.instruction_log.ShotInstructions object at 0x2af1f5515070>"
+          }
+        ],
+        "shot0_trace_total_ops": 1
+      },
+      "minimal_hugr_bytes": 21132,
+      "optimized_hugr_bytes": 21132,
+      "hugr_sha256": "774c366140210663a13333c754fea593d975954e9d371c0182776ec3e7e4ae5a"
+    },
+    "unverified_tsr_splitting_mha": -43.2825,
+    "unverified_tsr_abs_err_mha": 46.4123,
+    "flag_verified_v26_18q_doublet": {
+      "postselected_e0_ha": -2113.8841282196,
+      "postselected_err_mha": 1.5936,
+      "unfiltered_e0_ha": -2113.8844345891,
+      "unfiltered_err_mha": 1.2872,
+      "subspace_dim": 306,
+      "qed_stats": {
+        "total_shots": 512,
+        "postselected_shots": 444,
+        "early_exit_or_discard_rate": 0.13281,
+        "syndrome_survival_rate": 0.86719,
+        "flag_prep_rejected": 8,
+        "mid_qed_rejected": 32,
+        "final_sx_rejected": 32,
+        "final_sz_rejected": 46,
+        "leaked_shots_detected": 0,
+        "leaked_shot_fraction": 0.0
+      },
+      "telemetry": {
+        "metric_shots_recorded": 8,
+        "sample_post_runtime": {
+          "custom_op_batch_count": 0,
+          "custom_op_individual_count": 0,
+          "measure_batch_count": 4,
+          "measure_individual_count": 6,
+          "measure_leaked_batch_count": 16,
+          "measure_leaked_individual_count": 16,
+          "reset_batch_count": 8,
+          "reset_individual_count": 23,
+          "rxy_batch_count": 100,
+          "rxy_individual_count": 295,
+          "rz_batch_count": 0,
+          "rz_individual_count": 0,
+          "rzz_batch_count": 67,
+          "rzz_individual_count": 117,
+          "total_duration_ns": 20870000
+        },
+        "raw_first_shot_keys": [
+          "emulator",
+          "error_model",
+          "simulator",
+          "user_program",
+          "post_runtime"
+        ],
+        "mean_shottime_ns": 93915000.0,
+        "mean_rzz_count": 117.0,
+        "mean_rxy_count": 295.0,
+        "mean_meas_ops": 22.0,
+        "shot0_trace_timeline": [
+          {
+            "step": 0,
+            "summary": "<selene_sim.event_hooks.instruction_log.ShotInstructions object at 0x2b56221bdee0>"
+          }
+        ],
+        "shot0_trace_total_ops": 1
+      },
+      "minimal_hugr_bytes": 42141,
+      "optimized_hugr_bytes": 33080,
+      "hugr_sha256": "5e374ee438f187c90e0da2d1077b8937861d0d1f8fb188a2f5695570714cb946"
+    },
+    "flag_verified_v26_18q_quartet": {
+      "postselected_e0_ha": -2113.8823792324,
+      "postselected_err_mha": 0.2128,
+      "unfiltered_e0_ha": -2113.882393046,
+      "unfiltered_err_mha": 0.1989,
+      "subspace_dim": 207,
+      "qed_stats": {
+        "total_shots": 512,
+        "postselected_shots": 448,
+        "early_exit_or_discard_rate": 0.125,
+        "syndrome_survival_rate": 0.875,
+        "flag_prep_rejected": 7,
+        "mid_qed_rejected": 32,
+        "final_sx_rejected": 36,
+        "final_sz_rejected": 46,
+        "leaked_shots_detected": 0,
+        "leaked_shot_fraction": 0.0
+      },
+      "telemetry": {
+        "metric_shots_recorded": 8,
+        "sample_post_runtime": {
+          "custom_op_batch_count": 0,
+          "custom_op_individual_count": 0,
+          "measure_batch_count": 4,
+          "measure_individual_count": 6,
+          "measure_leaked_batch_count": 16,
+          "measure_leaked_individual_count": 16,
+          "reset_batch_count": 8,
+          "reset_individual_count": 23,
+          "rxy_batch_count": 92,
+          "rxy_individual_count": 271,
+          "rz_batch_count": 0,
+          "rz_individual_count": 0,
+          "rzz_batch_count": 61,
+          "rzz_individual_count": 109,
+          "total_duration_ns": 19290000
+        },
+        "raw_first_shot_keys": [
+          "emulator",
+          "error_model",
+          "simulator",
+          "user_program",
+          "post_runtime"
+        ],
+        "mean_shottime_ns": 86805000.0,
+        "mean_rzz_count": 109.0,
+        "mean_rxy_count": 271.0,
+        "mean_meas_ops": 22.0,
+        "shot0_trace_timeline": [
+          {
+            "step": 0,
+            "summary": "<selene_sim.event_hooks.instruction_log.ShotInstructions object at 0x2af0edc372c0>"
+          }
+        ],
+        "shot0_trace_total_ops": 1
+      },
+      "minimal_hugr_bytes": 41945,
+      "optimized_hugr_bytes": 32970,
+      "hugr_sha256": "10d23a0ed56e06912ffd0605e632d0bf129414da4cd8c29dc3ab154f95745499"
+    },
+    "flag_verified_tsr_splitting_mha": 1.749,
+    "flag_verified_tsr_abs_err_mha": 1.3808,
+    "chemical_precision_1p6_mha_achieved": true
+  },
+  "helios_ba137_leakage_repump_and_ternary_ablation": {
+    "leak_p0020_repump_off": {
+      "raw_p_leak": 0.00023,
+      "leakage_repump": false,
+      "effective_p_leak": 0.00023,
+      "leaked_shot_fraction": 0.13867,
+      "syndrome_survival_rate": 0.86133,
+      "ternary_guarded_err_mha": 1.383,
+      "naive_binary_misread_err_mha": 1.383,
+      "unfiltered_raw_err_mha": 1.5015
+    },
+    "leak_p0020_repump_on": {
+      "raw_p_leak": 0.00023,
+      "leakage_repump": true,
+      "effective_p_leak": 3.54e-05,
+      "leaked_shot_fraction": 0.01562,
+      "syndrome_survival_rate": 0.98438,
+      "ternary_guarded_err_mha": 1.4294,
+      "naive_binary_misread_err_mha": 1.4294,
+      "unfiltered_raw_err_mha": 1.4294
+    },
+    "leak_p0050_repump_off": {
+      "raw_p_leak": 0.001,
+      "leakage_repump": false,
+      "effective_p_leak": 0.001,
+      "leaked_shot_fraction": 0.41602,
+      "syndrome_survival_rate": 0.58398,
+      "ternary_guarded_err_mha": 2.0749,
+      "naive_binary_misread_err_mha": 1.9756,
+      "unfiltered_raw_err_mha": 1.8457
+    },
+    "leak_p0050_repump_on": {
+      "raw_p_leak": 0.001,
+      "leakage_repump": true,
+      "effective_p_leak": 0.0001538,
+      "leaked_shot_fraction": 0.06641,
+      "syndrome_survival_rate": 0.93164,
+      "ternary_guarded_err_mha": 2.1362,
+      "naive_binary_misread_err_mha": 2.1362,
+      "unfiltered_raw_err_mha": 2.1342
+    }
+  },
+  "helios_dd_transport_cadence_benchmark": {
+    "dd_disabled": {
+      "full_register_survival": 0.7295,
+      "survival_by_transport_depth": {
+        "1": 0.9641,
+        "2": 0.9751,
+        "4": 0.9873,
+        "8": 0.9883
+      }
+    },
+    "dd_enabled": {
+      "full_register_survival": 0.8848,
+      "survival_by_transport_depth": {
+        "1": 0.9893,
+        "2": 0.9885,
+        "4": 0.9941,
+        "8": 0.9915
+      }
+    }
+  },
+  "guppyft_iceberg_builder_policy_sweep": [
+    {
+      "qed_threshold": 50,
+      "base_hugr_bytes": 19992,
+      "annotated_hugr_bytes": 20429,
+      "annotated_sha256": "b2121473c27ed94be8874843bc883d9c382160d6a6162a109035be7925bd22b2"
+    },
+    {
+      "qed_threshold": 16,
+      "base_hugr_bytes": 20004,
+      "annotated_hugr_bytes": 20448,
+      "annotated_sha256": "ba38f369c9bcb49ede5c32a15b3ffdc912039f252cc5cef55872dfda606e1f30"
+    },
+    {
+      "qed_threshold": 6,
+      "base_hugr_bytes": 20005,
+      "annotated_hugr_bytes": 20448,
+      "annotated_sha256": "54d3c1c82ab8e4823968b988441374212261f668f40d49de0fcb7c9abc4d38ca"
+    }
+  ],
+  "guppy_compiler_todd_and_pauli_optimization": {
+    "minimal_hugr_bytes": 3257,
+    "default_hugr_bytes": 2366,
+    "pauli_resynthesis_hugr_bytes": 2341,
+    "todd_t_opt_budget4_hugr_bytes": 2578,
+    "pauli_reduction_vs_minimal_pct": 28.12
+  },
+  "guppy4h2_validated_qir": {
+    "qir_bytes": 12360,
+    "qir_sha256": "77d7a8db14754759f1a3b0b634d0f807d9348278b5cc973b83dbd58cbc07f600"
+  }
+}

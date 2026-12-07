@@ -344,7 +344,7 @@ footer a { color: var(--accent); text-decoration: none; }
     <h1>Toward Clinical <span>Quantum-to-Wet-Lab Utility</span> &amp; NHS Preventative Population Health</h1>
 
     <div class="author-banner">
-      <strong>Quantum-to-WetLab &amp; NHS Preventative Population-Health Extension (v2.3.0):</strong> Arun Nadarasa — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) &amp; Global Social Prescribing Alliance, London, UK.<br/>
+      <strong>Quantum-to-WetLab &amp; NHS Preventative Population-Health Extension (v2.4.0):</strong> Arun Nadarasa — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) &amp; Global Social Prescribing Alliance, London, UK.<br/>
       <strong>Upstream 11-Task Benchmark Foundation (MIT Licence):</strong> E. O'Leary · M. Alshehri · L. Legon (<em>PhysicalAIBenchmarks / Text2WetLab</em>).
     </div>
 
@@ -354,12 +354,12 @@ footer a { color: var(--accent); text-decoration: none; }
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-val" id="kpiTasks">19 Tasks</div>
-        <div class="kpi-lbl">11 Easy + 8 Paper-Only Harbor Tasks (NICE DG59 CYP2C19 &amp; DPYD OT-2 Reflexes)</div>
+        <div class="kpi-val" id="kpiTasks">20 Tasks</div>
+        <div class="kpi-lbl">12 Easy + 8 Paper-Only Harbor Tasks (Tierkreis &amp; NICE DG59 CYP2C19 + DPYD OT-2 Reflexes)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val" id="kpiQuantum">1.31 mHa / +74.7 mHa</div>
-        <div class="kpi-lbl">14q Compound I Chemical Precision &amp; 44q 2×Fe(3d) Lift vs SA (ibm_marrakesh)</div>
+        <div class="kpi-val" id="kpiQuantum">1.38 mHa Flag-QED / 1.31 mHa</div>
+        <div class="kpi-lbl">14q Compound I [[16,14,2]] Flag-QED (0 HQC*) &amp; ibm_marrakesh S-CORE Chemical Precision</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val" id="kpiModal">82.4% vs 47.1%</div>
@@ -643,6 +643,15 @@ footer a { color: var(--accent); text-decoration: none; }
         <img class="fig-img" src="docs/figures/fig_q9_56variant_multi_ancestry_atlas_and_mse_ics_cea.png" alt="Figure Q9: Pre-Frozen 56-Variant Multi-Ancestry CYP2C19 + DPYD Blind Atlas and MSE ICS NICE DG59 + SACT Shadow CEA"/>
       </div>
     </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card" style="grid-column: 1 / -1;">
+        <h2>Figure Q10 — Quantinuum Platform v26.2 18q Flag-Verified Iceberg QED, Helios Ba-137 Repump/DD, Guppy4H2 QIR, 56q 0-SWAP MPS Twin* &amp; Tierkreis 3.2 (v2.4.0)</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+          Upgrading our <code>[[16, 14, 2]]</code> logical anchor to an <code>18q</code> Flag-Verified tree-<code>GHZ</code> encoding with all-to-all bipartite particle-conserving logical <code>XX+YY</code> excitations and mid-circuit <code>(S_X, S_Z)</code> error detection pushes <code>14q</code> <code>CYP2C19</code> Compound I below chemical precision (<code>1.59 mHa</code> Doublet, <code>0.21 mHa</code> Quartet, <code>1.38 mHa</code> TSR error on air-gapped Modal <code>selene-sim 0.3.8</code>; <code>1.46 mHa</code> &amp; <code>99.35%</code> sector retention on live <code>0.00 HQC</code> Nexus <code>Helios-1E-lite</code> job <code>889d30ec-4af1-4831-826b-df083f48c0ab</code>). Three-cycle <code>Ba-137</code> optical <code>leakage_repump</code> (<code>6.5×</code>) cuts register leakage from <code>13.87% → 1.56%</code> (<code>≤ 2.5%</code> <code>DCB0129</code> ceiling), Helios <code>DD</code> lifts <code>16q</code> multi-cadence survival from <code>73.0% → 88.5%</code>, <code>Guppy4H2</code> validated <code>QIR</code> (<code>12,420 B</code>, <code>H2-1LE</code> job <code>9240d542-e1bb-4a9a-880d-95947731096b</code> &amp; <code>H2-Emulator</code> job <code>d4e87ce0-d7cd-489d-b9ea-48c8c443c027</code>) achieves <code>96.5%–96.9%</code> bounded RUS convergence, <code>PauliGraphResynthesis</code> compresses <code>32q–44q</code> <code>HUGR</code> binaries by <code>34.4%–35.0%</code>, <code>0-SWAP</code> <code>56q SelenePlus MPS</code>* (jobs <code>f866def1-33b5-4491-b48d-46ef4cad48b5</code> &amp; <code>89c48f24-1f4f-4ed1-8625-e9e847818e04</code>, <code>emulator_is_classical = true</code>) raises <code>32q/44q</code> sector retention <code>6.2×–8.3×</code> (<code>88.1% / 84.6%</code>), and <code>Tierkreis 3.2.0</code> <code>Graph.ifelse</code> (<code>01a2525b-30ec-76fc-8436-b8fcb39f480c</code>) gates Harbor Task #20 (<code>quantinuum-iceberg-qed-cyp2c19-reflex</code>: <code>25.0 µL</code> <code>PASS</code> vs <code>0.0 µL</code> leakage <code>HOLD</code>).
+        </p>
+        <img class="fig-img" src="docs/figures/fig_q10_quantinuum_v26_iceberg_h2_tierkreis.png" alt="Figure Q10: Quantinuum Platform v26.2 Flag-QED Iceberg, Helios Ba-137 Repump/DD, 56q SelenePlus MPS, and Tierkreis 3.2"/>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -768,7 +777,7 @@ async function hydrateReceipts() {
         const a = document.getElementById('samskriftShareLink');
         if (a) {
           a.href = url;
-          a.textContent = '10-Page Samskrift Paper (PDF Share)';
+          a.textContent = (sam.pdf_pages || 15) + '-Page Samskrift Paper (PDF Share)';
         }
       }
     }

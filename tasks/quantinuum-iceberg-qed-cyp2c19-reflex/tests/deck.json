@@ -1,0 +1,89 @@
+{
+ "slots": {
+  "1": {
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "label": "tubes_1_5ml_1",
+   "kind": "tube_1.5ml"
+  },
+  "2": {
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "label": "iceberg_qed_reflex_plate",
+   "kind": "plate_96"
+  }
+ },
+ "containers": {
+  "kpo4_mgcl2_buffer_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "A1"
+  },
+  "wt_cyp2c19_supersomes_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "B1"
+  },
+  "r144h_cyp2c19_vus_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "C1"
+  },
+  "r442c_cyp2c19_heme_vus_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "D1"
+  },
+  "r433w_cyp2c19_nofunc_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "A2"
+  },
+  "clopidogrel_100um_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "B2"
+  },
+  "nadph_tierkreis_gated_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "C2"
+  },
+  "acn_d4_quench_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "D2"
+  },
+  "iceberg_qed_reflex_plate": {
+   "label": "iceberg_qed_reflex_plate",
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "slot": 2
+  }
+ },
+ "tips": {
+  "300": {
+   "load_name": "opentrons_96_tiprack_300ul",
+   "slot": 11
+  },
+  "20": {
+   "load_name": "opentrons_96_tiprack_20ul",
+   "slot": 10
+  }
+ },
+ "pipettes": {
+  "p20_single_gen2": {
+   "mount": "left",
+   "tips": "20"
+  },
+  "p300_single_gen2": {
+   "mount": "right",
+   "tips": "300"
+  }
+ }
+}

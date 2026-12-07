@@ -1,0 +1,355 @@
+{
+  "title": "Quantinuum [[16, 14, 2]] Flag-QED & Tierkreis-Gated CYP2C19 Compound I Multi-Ancestry Reflex Assay",
+  "containers": [
+    {
+      "name": "kpo4_mgcl2_buffer_tube",
+      "kind": "tube_1.5ml",
+      "description": "100 mM potassium phosphate pH 7.4 + 3.3 mM MgCl2 buffer (1200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "wt_cyp2c19_supersomes_tube",
+      "kind": "tube_1.5ml",
+      "description": "Wild-type human CYP2C19*1 + CPR supersomes (200 pmol/mL, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "r144h_cyp2c19_vus_tube",
+      "kind": "tube_1.5ml",
+      "description": "CYP2C19*9 p.Arg144His (rs17884712) rescued stroke/TIA VUS supersomes (200 pmol/mL, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "r442c_cyp2c19_heme_vus_tube",
+      "kind": "tube_1.5ml",
+      "description": "CYP2C19*16 p.Arg442Cys (rs192154563 proximal-Cys435 pocket) supersomes (200 pmol/mL, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "r433w_cyp2c19_nofunc_tube",
+      "kind": "tube_1.5ml",
+      "description": "CYP2C19*5 p.Arg433Trp (rs56337013 heme-ligand) no-function control supersomes (200 pmol/mL, 200 µL)",
+      "assumed": false
+    },
+    {
+      "name": "clopidogrel_100um_tube",
+      "kind": "tube_1.5ml",
+      "description": "Clopidogrel prodrug 100 µM substrate stock (300 µL)",
+      "assumed": false
+    },
+    {
+      "name": "nadph_tierkreis_gated_tube",
+      "kind": "tube_1.5ml",
+      "description": "Tierkreis HAZ-CQ-001 Commit-Gated NADPH regenerating mix (25 µL release/well, 400 µL)",
+      "assumed": false
+    },
+    {
+      "name": "acn_d4_quench_tube",
+      "kind": "tube_1.5ml",
+      "description": "Ice-cold acetonitrile + 100 nM clopidogrel-d4 LC-MS/MS stop solution (800 µL)",
+      "assumed": false
+    },
+    {
+      "name": "iceberg_qed_reflex_plate",
+      "kind": "plate_96",
+      "description": "96-well polypropylene Tierkreis-gated microsomal LC-MS/MS reflex plate",
+      "assumed": false
+    }
+  ],
+  "initial_contents": [
+    {
+      "container": "kpo4_mgcl2_buffer_tube",
+      "wells": [],
+      "reagent": "kpo4_mgcl2_ph74",
+      "volume_ul": 1200,
+      "assumed": false
+    },
+    {
+      "container": "wt_cyp2c19_supersomes_tube",
+      "wells": [],
+      "reagent": "cyp2c19_wt_supersomes",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "r144h_cyp2c19_vus_tube",
+      "wells": [],
+      "reagent": "cyp2c19_r144h_vus",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "r442c_cyp2c19_heme_vus_tube",
+      "wells": [],
+      "reagent": "cyp2c19_r442c_heme_vus",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "r433w_cyp2c19_nofunc_tube",
+      "wells": [],
+      "reagent": "cyp2c19_r433w_nofunc",
+      "volume_ul": 200,
+      "assumed": false
+    },
+    {
+      "container": "clopidogrel_100um_tube",
+      "wells": [],
+      "reagent": "clopidogrel_100um",
+      "volume_ul": 300,
+      "assumed": false
+    },
+    {
+      "container": "nadph_tierkreis_gated_tube",
+      "wells": [],
+      "reagent": "nadph_regenerating_mix",
+      "volume_ul": 400,
+      "assumed": false
+    },
+    {
+      "container": "acn_d4_quench_tube",
+      "wells": [],
+      "reagent": "acn_clopidogrel_d4_quench",
+      "volume_ul": 800,
+      "assumed": false
+    }
+  ],
+  "steps": [
+    {
+      "kind": "transfer",
+      "source": "kpo4_mgcl2_buffer_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6"
+      ],
+      "volume_ul": 50,
+      "reagent": "kpo4_mgcl2_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "50 µL buffer into reaction wells A1:A6 (50 + 15 enzyme + 10 clopidogrel + 25 Tierkreis-gated NADPH = 100 µL)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "kpo4_mgcl2_buffer_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "B1"
+      ],
+      "volume_ul": 60,
+      "reagent": "kpo4_mgcl2_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "60 µL buffer into clopidogrel-free blank well B1 (60 + 15 WT + 25 NADPH = 100 µL)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "kpo4_mgcl2_buffer_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "B2"
+      ],
+      "volume_ul": 65,
+      "reagent": "kpo4_mgcl2_ph74",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "65 µL buffer into microsome-free blank well B2 (65 + 10 clopidogrel + 25 NADPH = 100 µL)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "wt_cyp2c19_supersomes_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A2",
+        "B1"
+      ],
+      "volume_ul": 15,
+      "reagent": "cyp2c19_wt_supersomes",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL wild-type CYP2C19*1 supersomes into duplicate reference wells A1:A2 and substrate-free blank B1",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "r144h_cyp2c19_vus_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A3:A4"
+      ],
+      "volume_ul": 15,
+      "reagent": "cyp2c19_r144h_vus",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL CYP2C19*9 p.Arg144His supersomes into duplicate test wells A3:A4",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "r442c_cyp2c19_heme_vus_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A5"
+      ],
+      "volume_ul": 15,
+      "reagent": "cyp2c19_r442c_heme_vus",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL CYP2C19*16 p.Arg442Cys proximal-Cys435 pocket VUS supersomes into A5",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "r433w_cyp2c19_nofunc_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A6"
+      ],
+      "volume_ul": 15,
+      "reagent": "cyp2c19_r433w_nofunc",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "15 µL CYP2C19*5 p.Arg433Trp no-function heme-ligand control supersomes into A6",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "clopidogrel_100um_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B2"
+      ],
+      "volume_ul": 10,
+      "reagent": "clopidogrel_100um",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "10 µL of 100 µM clopidogrel into A1:A6 and B2 (omitted in B1; fresh tip per microsome well)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "manual",
+      "source": "",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Verify Tierkreis 3.2 HAZ-CQ-001 Commit-Gate PASS (Helios Ba-137 ternary measure_leaked <= 2.5%, [[16,14,2]] Flag-QED TSR error <= 1.60 mHa) before releasing 25 uL NADPH initiation",
+      "source_quote": "Record Tierkreis 3.2 HAZ-CQ-001 Commit-Gate PASS check prior to 25 µL NADPH initiation",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "nadph_tierkreis_gated_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 25,
+      "reagent": "nadph_regenerating_mix",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "Release 25 µL Tierkreis-approved NADPH regenerating mix into all 8 wells A1:A6 and B1:B2 (100 µL total reaction volume)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "mix",
+      "source": "",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 50,
+      "reagent": "",
+      "mix_cycles": 4,
+      "action": "",
+      "source_quote": "Mix 4 cycles of 50 µL with a fresh tip per well under NHS DCB0129 isolation",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "manual",
+      "source": "",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": null,
+      "reagent": "",
+      "mix_cycles": null,
+      "action": "Incubate 30 min at 37 C for Compound I [Fe(IV)=O] clopidogrel -> 2-oxo-clopidogrel oxidation",
+      "source_quote": "Incubate 30 min at 37 °C",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "transfer",
+      "source": "acn_d4_quench_tube",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 50,
+      "reagent": "acn_clopidogrel_d4_quench",
+      "mix_cycles": null,
+      "action": "",
+      "source_quote": "Quench all 8 wells (A1:A6, B1:B2) with 50 µL ice-cold acetonitrile + 100 nM clopidogrel-d4 (150 µL final quenched volume; fresh tip per well)",
+      "assumed": false,
+      "note": ""
+    },
+    {
+      "kind": "mix",
+      "source": "",
+      "source_wells": [],
+      "dest": "iceberg_qed_reflex_plate",
+      "dest_wells": [
+        "A1:A6",
+        "B1:B2"
+      ],
+      "volume_ul": 75,
+      "reagent": "",
+      "mix_cycles": 5,
+      "action": "",
+      "source_quote": "Mix 5 cycles of 75 µL with a fresh tip per well prior to LC-MS/MS readout",
+      "assumed": false,
+      "note": ""
+    }
+  ],
+  "assumptions": [
+    "Tierkreis 3.2 ifelse Commit-Gate authorizes the 25 µL NADPH dispense only when Helios Ba-137 ternary leakage <= 2.5% and [[16,14,2]] Flag-QED TSR error <= 1.60 mHa.",
+    "Fresh-tip isolation prevents active wild-type CYP2C19*1 microsomes from contaminating *9 p.Arg144His or *16 p.Arg442Cys deficient VUS wells (NHS DCB0129)."
+  ]
+}
