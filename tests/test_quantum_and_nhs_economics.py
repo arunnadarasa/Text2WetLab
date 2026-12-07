@@ -239,3 +239,41 @@ def test_dpyd_live_heron_lucj_sqd_56q_blind_mayo_cpic_and_single_trust_mse():
     flag = cea["incremental_vs_nhs_4snp_soc"]["quantum_sqd_plus_ot2_reflex_dcb0129"]
     assert 50_000.0 < flag["mse_trust_annual_inmb_20k_gbp"] < 1_000_000.0
     assert cea["quantum_ot2_reflex_vs_alphamissense_only"]["additional_severe_toxicities_averted_at_mse_yr"] > 4.0
+
+
+def test_dpyd_60q_qprotsim_vs_kirchhoff_four_way_allosteric_ablation():
+    dpyd_dir = ROOT / "results" / "dpyd_cqa"
+    graph = json.loads((ROOT / "sources" / "dpyd-1h7x-fe4s4" / "dpyd_1031node_holo_contact_graph.json").read_text(encoding="utf-8"))
+    assert graph["phi_present"] is False
+    assert graph["n_nodes_total"] == 1031
+    assert len(graph["subgraph_60_node_indices"]) == 60
+    assert "211" in graph["variant_tertiary_3d_shortcuts"]["186"]
+
+    rec = json.loads((dpyd_dir / "dpyd_60q_qprotsim_allosteric_receipt.json").read_text(encoding="utf-8"))
+    assert rec["phi_present"] is False
+    assert rec["zero_fitted_clinical_parameters"] is True
+    assert rec["quantum_allosteric_advantage_over_kirchhoff_claimed"] is False
+    assert rec["unconditional_bqp_advantage"] is False
+    assert rec["mandatory_ot2_wetlab_reflex_on_positive_vus_dcb0129"] is True
+
+    hw = rec["ibm_heron_60q_physical_execution"]
+    assert hw["backend_name"] == "ibm_marrakesh"
+    assert hw["num_qubits_device"] == 156
+    assert hw["job_id"] == "dcbes44o36ts73d5jd4g"
+    assert hw["total_physical_shots"] == 8192
+
+    arms = rec["four_way_ablation_arms"]
+    kir = arms["arm1_classical_kirchhoff_1031node"]
+    qps_hw = arms["arm3b_qprotsim_60q_gamma095_physical_heron"]
+    coh_mps = arms["arm4a_coherent_60q_gamma100_modal_mps"]
+    assert kir["sensitivity"] == 1.0 and kir["specificity"] == 1.0 and kir["roc_auc"] == 1.0
+    assert qps_hw["sensitivity"] == 1.0 and qps_hw["specificity"] == 1.0 and qps_hw["roc_auc"] == 1.0
+    # Gate G4 honesty: classical Kirchhoff conductance achieves lower Brier error than noisy 60q circuit
+    assert kir["brier_score"] < qps_hw["brier_score"]
+    # Un-decayed gamma=1.0 coherent 60q MPS beats gamma=0.95^l decayed QProtSim MPS on sensitivity & Spearman rho
+    assert coh_mps["sensitivity"] > arms["arm3a_qprotsim_60q_gamma095_modal_mps"]["sensitivity"]
+    assert coh_mps["spearman_rho_vs_invitro_activity"] > arms["arm3a_qprotsim_60q_gamma095_modal_mps"]["spearman_rho_vs_invitro_activity"]
+
+    mse_imp = rec["mse_single_trust_ot2_reflex_workload_impact"]
+    assert mse_imp["mandatory_ot2_confirmation_for_all_positive_vus_hits"] is True
+    assert mse_imp["benign_false_alarm_ot2_assays_eliminated_yr"] > 15.0

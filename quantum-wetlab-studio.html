@@ -619,6 +619,13 @@ footer a { color: var(--accent); text-decoration: none; }
         </p>
         <img class="fig-img" src="docs/figures/fig_q6_dpyd_blind_mayo_cpic_and_mse_cea.png" alt="Figure Q6: Blind Mayo Clinic / CPIC DPYD validation and MSE single-Trust CEA"/>
       </div>
+      <div class="card">
+        <h2>Figure Q7 — 60q QProtSim (arXiv:2608.05491) vs. 1,031-Node Kirchhoff Allosteric Ablation</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+          Scaling <code>QProtSim</code> beyond its <code>25-aa</code> statevector &amp; <code>protein_only</code> limit onto a <code>60-qubit</code> cofactor-aware human <code>DPYD</code> subgraph executed live on <code>156q ibm_marrakesh</code> (job <code>dcbes44o36ts73d5jd4g</code>, <code>172 CZ</code> gates) raises blind Mayo/<code>CPIC</code> specificity from <code>60% → 100%</code> (<code>ROC-AUC = 1.000</code>, rescuing <code>p.Arg21Gln</code> &amp; <code>p.Cys29Arg</code>); our <code>Gate G4</code> spoiler proves <code>62.7 ms</code> classical Kirchhoff Laplacian conductance on the same <code>1,031</code>-node <code>K_ij</code> graph matches <code>ROC-AUC = 1.000</code> with lower <code>Brier = 0.0770</code> (<code>quantum_allosteric_advantage_over_kirchhoff_claimed = false</code>), cutting wasted benign <code>OT-2</code> reflex runs at <code>MSE</code> by <code>15.5/yr</code> while keeping <code>OT-2</code> wet-lab confirmation mandatory on all positive <code>VUS</code> hits.
+        </p>
+        <img class="fig-img" src="docs/figures/fig_q7_qprotsim_60q_vs_kirchhoff_allosteric_ablation.png" alt="Figure Q7: 60q QProtSim on 156q ibm_marrakesh vs 1,031-node Classical Kirchhoff Conductance"/>
+      </div>
     </div>
   </section>
 

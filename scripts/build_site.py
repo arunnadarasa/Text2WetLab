@@ -29,6 +29,7 @@ STUDIO_DATA_FILES = [
     "results/dpyd_cqa/dpyd_heron_lucj_hardware_receipt.json",
     "results/dpyd_cqa/dpyd_blind_wetlab_metrics.json",
     "results/dpyd_cqa/mse_single_trust_sact_shadow_receipt.json",
+    "results/dpyd_cqa/dpyd_60q_qprotsim_allosteric_receipt.json",
 ]
 ORDER = ["claude-sonnet-5.5", "claude-opus-5.5", "claude-fable-5.1", "gpt-6.1-sol", "qwen3.8-2.4t-a95b", "deepseek-v4-pro-0813"]
 NAME = {"claude-sonnet-5.5": "Claude Sonnet 5.5", "claude-opus-5.5": "Claude Opus 5.5", "claude-fable-5.1": "Claude Fable 5.1",
