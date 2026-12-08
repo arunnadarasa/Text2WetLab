@@ -881,7 +881,108 @@ Reactions are assembled in wells A1:A6 and blanks B1:B2 of a 96-well polypropyle
         description_hard="",
         include_hard=False,
     )
-    print("Scaffolded all 9 Quantum & NHS Harbor tasks (20 total Harbor tasks) cleanly.")
+
+    # 6. Harbor Tasks #21 & #22: Benchtop 60 MHz (1.41 T) Quantum-MPF NMR Plasma 3:1 D2O/TSP-d4/TFA Lock & Flow-Cell Prep (Easy + Hard)
+    nmr_ir = {
+        "title": "Benchtop 60 MHz Quantum-MPF NMR Plasma D2O/TSP-d4/TFA Lock & Tierkreis-Gated Flow-Cell Prep",
+        "containers": [
+            {"name": "patient_5fu_fbal_plasma_tube", "kind": "tube_1.5ml", "description": "Cycle-1 5-FU infusion deproteinized plasma ultrafiltrate for FBAL cardiotoxicity TDM (500 µL)", "assumed": False},
+            {"name": "patient_stroke_redox_plasma_tube", "kind": "tube_1.5ml", "description": "Acute stroke/sepsis deproteinized plasma ultrafiltrate for GSH:GSSG & Glu/Gln redox triage (500 µL)", "assumed": False},
+            {"name": "fbal_high_qc_tube", "kind": "tube_1.5ml", "description": "0.50 mM 2-fluoro-beta-alanine (FBAL) cardiotoxicity positive QC calibrator (300 µL)", "assumed": False},
+            {"name": "gsh_normal_qc_tube", "kind": "tube_1.5ml", "description": "4.0:1 GSH:GSSG reduced/oxidized glutathione specificity QC calibrator (300 µL)", "assumed": False},
+            {"name": "ultrapure_h2o_blank_tube", "kind": "tube_1.5ml", "description": "Ultrapure H2O chemical-shift & spike-matrix blank stock (500 µL)", "assumed": False},
+            {"name": "d2o_napi_tsp_tfa_lock_tube", "kind": "tube_1.5ml", "description": "4x D2O / 400 mM NaPi pH 7.40 / 4.0 mM TSP-d4 (0.000 ppm 1H) / 2.0 mM TFA (-76.55 ppm 19F) lock buffer (1000 µL)", "assumed": False},
+            {"name": "nmr_prep_plate", "kind": "plate_96", "description": "96-well polypropylene 3:1 plasma-to-D2O pH 7.40 lock mixing plate", "assumed": False},
+            {"name": "nmr_flowcell_plate", "kind": "plate_96", "description": "96-well benchtop 60 MHz (1.41 T) NMR autosampler flow-injection plate", "assumed": False},
+        ],
+        "initial_contents": [
+            {"container": "patient_5fu_fbal_plasma_tube", "wells": [], "reagent": "plasma_5fu_fbal_filtrate", "volume_ul": 500, "assumed": False},
+            {"container": "patient_stroke_redox_plasma_tube", "wells": [], "reagent": "plasma_stroke_redox_filtrate", "volume_ul": 500, "assumed": False},
+            {"container": "fbal_high_qc_tube", "wells": [], "reagent": "fbal_0p50mm_calibrator", "volume_ul": 300, "assumed": False},
+            {"container": "gsh_normal_qc_tube", "wells": [], "reagent": "gsh_gssg_4to1_calibrator", "volume_ul": 300, "assumed": False},
+            {"container": "ultrapure_h2o_blank_tube", "wells": [], "reagent": "ultrapure_h2o", "volume_ul": 500, "assumed": False},
+            {"container": "d2o_napi_tsp_tfa_lock_tube", "wells": [], "reagent": "d2o_4x_napi_tsp_tfa_lock", "volume_ul": 1000, "assumed": False},
+        ],
+        "steps": [
+            {"kind": "transfer", "source": "patient_5fu_fbal_plasma_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A1:A2"], "volume_ul": 180, "reagent": "plasma_5fu_fbal_filtrate", "mix_cycles": None, "action": "", "source_quote": "180 µL of Cycle-1 5-FU infusion plasma ultrafiltrate into duplicate wells A1:A2 of nmr_prep_plate", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "patient_stroke_redox_plasma_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A3:A4"], "volume_ul": 180, "reagent": "plasma_stroke_redox_filtrate", "mix_cycles": None, "action": "", "source_quote": "180 µL of acute stroke/sepsis plasma ultrafiltrate into duplicate wells A3:A4 of nmr_prep_plate", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "fbal_high_qc_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A5"], "volume_ul": 180, "reagent": "fbal_0p50mm_calibrator", "mix_cycles": None, "action": "", "source_quote": "180 µL of 0.50 mM FBAL positive cardiotoxicity QC calibrator into well A5", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "gsh_normal_qc_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A6"], "volume_ul": 180, "reagent": "gsh_gssg_4to1_calibrator", "mix_cycles": None, "action": "", "source_quote": "180 µL of 4.0:1 GSH:GSSG normal redox QC calibrator into well A6", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "ultrapure_h2o_blank_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["B1"], "volume_ul": 180, "reagent": "ultrapure_h2o", "mix_cycles": None, "action": "", "source_quote": "180 µL of ultrapure H2O into TSP-d4 shim-linewidth blank well B1", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "ultrapure_h2o_blank_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["B2"], "volume_ul": 150, "reagent": "ultrapure_h2o", "mix_cycles": None, "action": "", "source_quote": "150 µL of ultrapure H2O + 30 µL FBAL QC into matrix spike-recovery control well B2 (180 µL pre-lock total)", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "fbal_high_qc_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["B2"], "volume_ul": 30, "reagent": "fbal_0p50mm_calibrator", "mix_cycles": None, "action": "", "source_quote": "30 µL of 0.50 mM FBAL calibrator into spike-recovery well B2", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "d2o_napi_tsp_tfa_lock_tube", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 60, "reagent": "d2o_4x_napi_tsp_tfa_lock", "mix_cycles": None, "action": "", "source_quote": "Add 60 µL of 4x D2O / 400 mM NaPi pH 7.40 / 4.0 mM TSP-d4 / 2.0 mM TFA lock buffer to all 8 wells A1:A6 and B1:B2 (exact 3:1 ratio -> 240 µL at 1x pH 7.40; fresh tip per well)", "assumed": False, "note": ""},
+            {"kind": "mix", "source": "", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 120, "reagent": "", "mix_cycles": 5, "action": "", "source_quote": "Mix each well 5 cycles at 120 µL with a fresh tip per well under NHS DCB0129 HAZ-CQ-007 carryover isolation", "assumed": False, "note": ""},
+            {"kind": "manual", "source": "", "source_wells": [], "dest": "nmr_prep_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": None, "reagent": "", "mix_cycles": None, "action": "Equilibrate 2 min at 25 C and verify Tierkreis 3.2 HAZ-CQ-007/008 Commit-Gate PASS (TSP-d4 FWHM <= 1.50 Hz, pH 7.40 +/- 0.08, MPF residual <= 5.0%) before 200 uL flow-cell load", "source_quote": "Equilibrate 2 min at 25 °C and record Tierkreis 3.2 HAZ-CQ-007/008 Commit-Gate PASS prior to 200 µL benchtop NMR flow-cell loading", "assumed": False, "note": ""},
+            {"kind": "transfer", "source": "nmr_prep_plate", "source_wells": ["A1:A6", "B1:B2"], "dest": "nmr_flowcell_plate", "dest_wells": ["A1:A6", "B1:B2"], "volume_ul": 200, "reagent": "", "mix_cycles": None, "action": "", "source_quote": "Transfer 200 µL of pH-locked D2O/TSP-d4/TFA sample from each well (A1:A6, B1:B2) of nmr_prep_plate into matching wells (A1:A6, B1:B2) of nmr_flowcell_plate (fresh tip per well)", "assumed": False, "note": ""},
+        ],
+        "assumptions": [
+            "Strict 3:1 (180 µL sample + 60 µL 4x D2O/NaPi/TSP-d4/TFA) volumetric lock guarantees 100 mM NaPi pH 7.40 +/- 0.05, 1.0 mM TSP-d4 (0.000 ppm 1H), and 0.5 mM TFA (-76.55 ppm 19F) for quantum-MPF basis deconvolution.",
+            "Tierkreis 3.2 ifelse Commit-Gate (HAZ-CQ-007/008) holds the 200 µL flow-cell injection (0.0 µL) if TSP-d4 shim FWHM > 1.50 Hz or buffer pH drifts > 0.08 units.",
+        ],
+    }
+    nmr_nl = (
+        "Prepare an 8-well (`A1:A6`, `B1:B2`) cryogen-free `60 MHz` (`1.41 T`) benchtop clinical NMR plasma panel (`240 µL` `3:1` "
+        "`D2O / TSP-d4 / TFA` pH-locked prep in `nmr_prep_plate` -> `200 µL` `Tierkreis 3.2`-gated transfer into `nmr_flowcell_plate`) "
+        "under NHS `DCB0129` `HAZ-CQ-007/008` single-use tip isolation: dispense `180 µL` of Cycle-1 `5-FU` infusion plasma ultrafiltrate "
+        "(`patient_5fu_fbal_plasma_tube`) into duplicate wells `A1:A2` of `nmr_prep_plate`, `180 µL` of acute stroke/sepsis redox plasma "
+        "ultrafiltrate (`patient_stroke_redox_plasma_tube`) into `A3:A4`, `180 µL` of `0.50 mM` `FBAL` positive cardiotoxicity QC "
+        "(`fbal_high_qc_tube`) into `A5`, `180 µL` of `4.0:1` `GSH:GSSG` normal redox QC (`gsh_normal_qc_tube`) into `A6`, `180 µL` of "
+        "ultrapure `H2O` (`ultrapure_h2o_blank_tube`) into shim-linewidth blank `B1`, and `150 µL` of ultrapure `H2O` plus `30 µL` of "
+        "`0.50 mM` `FBAL` QC into spike-recovery well `B2` (`180 µL` pre-lock volume in every well). Next, add `60 µL` of `4x` "
+        "`D2O / 400 mM NaPi pH 7.40 / 4.0 mM TSP-d4 / 2.0 mM TFA` lock buffer (`d2o_napi_tsp_tfa_lock_tube`) to all 8 wells (`A1:A6`, "
+        "`B1:B2`, fresh tip per well, reaching `240 µL`), mix each well 5 cycles at `120 µL` (fresh tip per well), record a `2 min` "
+        "`25 °C` equilibration and `Tierkreis 3.2` `HAZ-CQ-007/008` Commit-Gate `PASS` check (`TSP-d4 FWHM <= 1.50 Hz`, `pH 7.40 +/- 0.08`) "
+        "via `protocol.comment(...)`, then transfer `200 µL` one-to-one from `A1:A6` and `B1:B2` of `nmr_prep_plate` into `A1:A6` and "
+        "`B1:B2` of `nmr_flowcell_plate` (fresh tip per well)."
+    )
+    nmr_assumptions = (
+        "# Assumptions & NHS DCB0129 Benchtop 60 MHz Quantum-NMR Guardrails (`benchtop-nmr-5fu-fbal-plasma-prep`)\n\n"
+        "- Enforces exact `3:1` (`180 µL` sample : `60 µL` `4x` `D2O` phosphate/TSP-d4/TFA stock) pH `7.40` locking so ionizable `FBAL` (`CHF-CH2NH3+`) and `Glutamate`/`GSH` resonances match the `HQS struqture-py` + `Qiskit MPF` rotating-frame spin Hamiltonian within `<= 0.01 ppm` (`HAZ-CQ-007`).\n"
+        "- `Tierkreis 3.2` `Graph.ifelse` (`HAZ-CQ-008`) authorizes the `200 µL` `nmr_flowcell_plate` autosampler load (`0.0 µL` on shim/pH hold) under mandatory human SACT pharmacist and biomedical scientist sign-off.\n"
+    )
+    nmr_paper_txt = """METHODS — Automated Opentrons OT-2 Plasma Lock Preparation for Cryogen-Free 60 MHz (1.41 T) Benchtop Quantum-MPF NMR Deconvolution of 5-FU/FBAL Cardiotoxicity and Glutathione Redox Ratios
+
+1. Clinical & Spin-Dynamics Rationale (Human Serum Albumin PDB 1AO6 & 60 MHz Strong-Coupling Regime):
+Infusional 5-fluorouracil (5-FU) catabolism generates 5,6-dihydro-5-fluorouracil (DHFU) and 2-fluoro-beta-alanine (FBAL), the primary mediator of fluoropyrimidine coronary vasospasm and acute cardiotoxicity even in DPYD-wildtype patients (Malet-Martino & Martino, Oncologist 2002;7:288-323, DOI: 10.1634/theoncologist.7-4-288), while Human Serum Albumin Sudlow Site IIA (PDB 1AO6, 2.50 A, Sugio et al., Protein Eng. 1999;12:439-446, DOI: 10.1093/protein/12.6.439, PMID: 10388840) and cytosolic reduced/oxidized glutathione (GSH/GSSG) govern drug transport and ferroptotic/ischemic redox balance. On a cryogen-free 60 MHz (1.4095 T) Halbach benchtop NMR spectrometer, geminal and vicinal scalar couplings (|J| = 13.6-15.9 Hz) exceed chemical-shift separations (Delta_nu = 1.8-8.4 Hz), necessitating quantum Multi-Product Formula (MPF) real-time spin-dynamics basis spectra and strict pH 7.40 +/- 0.05 chemical-shift locking.
+
+2. Pre-Analytical 8-Well Sample & QC Allocation in nmr_prep_plate (180 uL Pre-Lock Volume Across A1:A6 and B1:B2):
+Assemble samples and calibrators in wells A1:A6 and controls B1:B2 of a 96-well polypropylene mixing plate (nmr_prep_plate):
+- Cycle-1 5-FU infusion deproteinized plasma ultrafiltrate (patient_5fu_fbal_plasma_tube, 500 uL): dispense 180 uL into duplicate patient TDM wells A1 and A2.
+- Acute stroke/sepsis deproteinized plasma ultrafiltrate (patient_stroke_redox_plasma_tube, 500 uL): dispense 180 uL into duplicate redox triage wells A3 and A4.
+- 0.50 mM FBAL positive cardiotoxicity QC calibrator (fbal_high_qc_tube, 300 uL): dispense 180 uL into positive QC well A5.
+- 4.0:1 GSH:GSSG normal redox specificity QC calibrator (gsh_normal_qc_tube, 300 uL): dispense 180 uL into normal redox QC well A6.
+- Ultrapure H2O blank stock (ultrapure_h2o_blank_tube, 500 uL): dispense 180 uL into TSP-d4 shim-linewidth blank well B1, and dispense 150 uL into matrix spike-recovery control well B2.
+- Complete matrix spike-recovery well B2 by adding 30 uL of the 0.50 mM FBAL calibrator (fbal_high_qc_tube) into B2 so all 8 wells (A1:A6, B1:B2) hold exactly 180 uL prior to lock-buffer addition.
+
+3. 3:1 Volumetric D2O / TSP-d4 / TFA pH 7.40 Locking, Mixing & Tierkreis-Gated 200 uL Flow-Cell Transfer:
+- Dispense 60 uL of 4x deuterated lock buffer (400 mM sodium phosphate pH 7.40 in D2O containing 4.0 mM TSP-d4 internal 1H reference at 0.000 ppm and 2.0 mM sodium trifluoroacetate internal 19F reference at -76.55 ppm; d2o_napi_tsp_tfa_lock_tube, 1000 uL) into all 8 wells A1:A6 and B1:B2 of nmr_prep_plate (achieving an exact 3:1 ratio and 240 uL total volume per well at 1x 100 mM NaPi, 1.0 mM TSP-d4, 0.5 mM TFA, 25% D2O; use a fresh tip per well under NHS DCB0129 HAZ-CQ-007 carryover isolation).
+- Homogenize each of the 8 wells (A1:A6, B1:B2) by mixing 5 cycles of 120 uL using a fresh tip per well.
+- Equilibrate for 2 min at 25 °C and verify Tierkreis 3.2 HAZ-CQ-007/008 Commit-Gate PASS (TSP-d4 FWHM <= 1.50 Hz, pH 7.40 +/- 0.08, MPF spectral residual <= 5.0%).
+- Transfer 200 uL one-to-one from each equilibrated well A1:A6 and B1:B2 of nmr_prep_plate into the matching well A1:A6 and B1:B2 of the 96-well benchtop 60 MHz NMR autosampler flow-injection plate (nmr_flowcell_plate) using a fresh tip per well (leaving 40 uL archive reserve in nmr_prep_plate).
+"""
+    nmr_rubric = [
+        {"id": "sample_and_qc_180ul_layout", "text": "180 uL 5-FU/FBAL plasma in A1:A2, 180 uL stroke/sepsis plasma in A3:A4, 180 uL FBAL QC in A5, 180 uL GSH:GSSG QC in A6, 180 uL H2O in B1, and 150 uL H2O + 30 uL FBAL QC in spike-recovery well B2 of nmr_prep_plate."},
+        {"id": "three_to_one_d2o_tsp_tfa_lock_240ul", "text": "60 uL of 4x D2O/NaPi pH 7.40/TSP-d4/TFA lock buffer added to all 8 wells (A1:A6, B1:B2) reaching 240 uL per well, mixed 5 cycles of 120 uL with a fresh tip per well."},
+        {"id": "tierkreis_gate_and_200ul_flowcell_load", "text": "2 min 25 C equilibration & Tierkreis 3.2 HAZ-CQ-007/008 Commit-Gate comment recorded, followed by 1-to-1 transfer of 200 uL from A1:A6 and B1:B2 of nmr_prep_plate into A1:A6 and B1:B2 of nmr_flowcell_plate."},
+        {"id": "dcb0129_haz_cq_007_zero_carryover", "text": "Strict fresh-tip isolation across all patient plasma, FBAL calibrator, lock-buffer dispenses, mixes, and flow-cell transfers."},
+    ]
+    scaffold_task_pair(
+        base_name="benchtop-nmr-5fu-fbal-plasma-prep",
+        ir_dict=nmr_ir,
+        nl_instruction=nmr_nl,
+        assumptions_md=nmr_assumptions,
+        paper_slug="albumin-1ao6",
+        paper_relation_easy="Benchtop 60 MHz (1.41 T) HQS struqture-py + Qiskit MPF quantum NMR deconvolution & PDB 1AO6 plasma 3:1 D2O/TSP-d4/TFA lock flow-cell prep",
+        paper_txt_hard=nmr_paper_txt,
+        hard_goal_intro="Automate the 8-well (`180 µL` sample + `60 µL` `4x` `D2O/TSP-d4/TFA` lock -> `200 µL` flow-cell transfer) cryogen-free `60 MHz` (`1.41 T`) benchtop quantum-MPF clinical NMR plasma preparation protocol (`A1:A6` and controls `B1:B2`) specified in `/data/paper.txt`.",
+        hard_source_note="The clinical benchtop 60 MHz NMR plasma preparation and 3:1 D2O/TSP-d4/TFA pH-lock protocol linking 5-FU/FBAL cardiotoxicity TDM (DOI: 10.1634/theoncologist.7-4-288) and Human Serum Albumin Sudlow Site IIA (PDB 1AO6, DOI: 10.1093/protein/12.6.439, PMID: 10388840) to Quantum-MPF deconvolution is provided.",
+        rubric_easy_tasks=nmr_rubric,
+        rubric_hard_tasks=nmr_rubric,
+        description_easy="Opentrons OT-2 benchtop 60 MHz quantum-MPF NMR plasma 3:1 D2O/TSP-d4/TFA lock & Tierkreis-gated flow-cell prep",
+        description_hard="Paper-only Opentrons OT-2 benchtop 60 MHz quantum-MPF NMR plasma 3:1 D2O/TSP-d4/TFA lock & Tierkreis-gated flow-cell prep",
+    )
+    print("Scaffolded all 11 Quantum & NHS Harbor tasks (22 total Harbor tasks) cleanly.")
 
 
 if __name__ == "__main__":

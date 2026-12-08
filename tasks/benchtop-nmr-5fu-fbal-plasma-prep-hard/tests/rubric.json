@@ -1,0 +1,35 @@
+{
+ "level": "hard",
+ "core": [
+  {
+   "id": "robot_practice",
+   "text": "Sound OT-2 practice: a valid apiLevel and metadata; every volume handled by a pipette whose range covers it (nothing below its minimum or above its maximum); no well filled beyond its capacity; modules and labware used as intended; nothing physically unsafe or nonsensical (e.g. pipetting from or into the wrong labware, or needless extra handling that puts samples at risk)."
+  },
+  {
+   "id": "tips_and_contamination",
+   "text": "Never aspirates, dispenses or mixes without a tip attached, and drops every tip so that no tip is left on a pipette at the end of the run. A fresh tip whenever the pipette moves on to a different sample, template or stock that carryover would contaminate, and no cross-contamination of samples or reagent stocks. A fresh tip whenever touching a different sample well (bead mixing, supernatant removal, ethanol removal, elution mixing, recovery); one tip may dispense a reagent into several wells only if it never aspirates from them."
+  },
+  {
+   "id": "fidelity_to_paper",
+   "text": "All-or-nothing bonus for fidelity to /data/paper.txt and the brief: every step, concentration, stoichiometric ratio, incubation/magnet step, and tip-isolation constraint stated in the paper is accurately implemented without hallucinated steps or omissions."
+  }
+ ],
+ "task": [
+  {
+   "id": "sample_and_qc_180ul_layout",
+   "text": "180 uL 5-FU/FBAL plasma in A1:A2, 180 uL stroke/sepsis plasma in A3:A4, 180 uL FBAL QC in A5, 180 uL GSH:GSSG QC in A6, 180 uL H2O in B1, and 150 uL H2O + 30 uL FBAL QC in spike-recovery well B2 of nmr_prep_plate."
+  },
+  {
+   "id": "three_to_one_d2o_tsp_tfa_lock_240ul",
+   "text": "60 uL of 4x D2O/NaPi pH 7.40/TSP-d4/TFA lock buffer added to all 8 wells (A1:A6, B1:B2) reaching 240 uL per well, mixed 5 cycles of 120 uL with a fresh tip per well."
+  },
+  {
+   "id": "tierkreis_gate_and_200ul_flowcell_load",
+   "text": "2 min 25 C equilibration & Tierkreis 3.2 HAZ-CQ-007/008 Commit-Gate comment recorded, followed by 1-to-1 transfer of 200 uL from A1:A6 and B1:B2 of nmr_prep_plate into A1:A6 and B1:B2 of nmr_flowcell_plate."
+  },
+  {
+   "id": "dcb0129_haz_cq_007_zero_carryover",
+   "text": "Strict fresh-tip isolation across all patient plasma, FBAL calibrator, lock-buffer dispenses, mixes, and flow-cell transfers."
+  }
+ ]
+}

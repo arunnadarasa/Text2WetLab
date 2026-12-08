@@ -1,0 +1,638 @@
+{
+  "schema_version": "Text2WetLab-Clinical-NMR-Hardware-MPF-v2.5.0",
+  "timestamp_utc": "2026-12-08T07:22:45Z",
+  "finops_and_epistemic_governance": {
+    "ibm_open_plan_cost_usd": 0.0,
+    "quantinuum_billable_hqc": 0.0,
+    "modal_cost_usd": 0.0,
+    "local_mac_nmr_solver_ram_mb": 0.0,
+    "phi_present": false,
+    "quantinuum_emulator_is_classical": true,
+    "unconditional_bqp_advantage": false,
+    "quantum_advantage_claimed": false,
+    "zero_confounding_identical_magnetization_projection": true,
+    "dcb0129_hazard_status": "OPEN (HAZ-CQ-001..008 under mandatory human clinician/pharmacist/BMS sign-off)"
+  },
+  "ibm_heron_r2_live_9pub_mpf_campaign": {
+    "backend_name": "ibm_marrakesh",
+    "num_qubits_device": 156,
+    "job_id": "dcbjhiq47qes73bmqamg",
+    "shots_per_pub": 1024,
+    "total_physical_shots": 9216,
+    "mitigation_stack": "XY4 Dynamical Decoupling + Pauli Gate/Measurement Twirling + Variance-Bounded MPF + Zero-Oracle Mz Projection",
+    "mpf_steps": [
+      1,
+      2,
+      3
+    ],
+    "mpf_weights": [
+      -0.002911,
+      -0.597089,
+      1.6
+    ],
+    "mpf_l1_norm": 2.2,
+    "estimated_qpu_seconds": 5.161,
+    "actual_qpu_seconds": null,
+    "wall_s": 0.861,
+    "free_seconds_remaining_after": 214,
+    "rungs": {
+      "Rung1_14q_Fluoropyrimidine_FBAL_DHFU_5FU": {
+        "n_qubits": 14,
+        "t_sec": 0.022,
+        "target_hamming_weight": 7,
+        "per_trotter_step": [
+          {
+            "k_steps": 1,
+            "isa_2q_gates": 125,
+            "isa_2q_depth": 47,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 423,
+              "in_sector_retention": 0.41309,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.797703,
+              "acceptor_std_transfer": 0.399527,
+              "donor_acceptor_contrast": 0.398176
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 203,
+              "in_sector_retention": 0.19824,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.500352,
+              "acceptor_std_transfer": 0.490969,
+              "donor_acceptor_contrast": 0.009383
+            }
+          },
+          {
+            "k_steps": 2,
+            "isa_2q_gates": 218,
+            "isa_2q_depth": 78,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 355,
+              "in_sector_retention": 0.34668,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.736821,
+              "acceptor_std_transfer": 0.48169,
+              "donor_acceptor_contrast": 0.255131
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 197,
+              "in_sector_retention": 0.19238,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.515591,
+              "acceptor_std_transfer": 0.478849,
+              "donor_acceptor_contrast": 0.036742
+            }
+          },
+          {
+            "k_steps": 3,
+            "isa_2q_gates": 318,
+            "isa_2q_depth": 117,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 319,
+              "in_sector_retention": 0.31152,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.717868,
+              "acceptor_std_transfer": 0.464995,
+              "donor_acceptor_contrast": 0.252874
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 229,
+              "in_sector_retention": 0.22363,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.494074,
+              "acceptor_std_transfer": 0.518195,
+              "donor_acceptor_contrast": -0.024121
+            }
+          }
+        ],
+        "mpf_reconstructed_contrast": 0.251103,
+        "mpf_reconstructed_acceptor_std_transfer": 0.455217,
+        "uniform_control_mpf_contrast": -0.060559,
+        "uniform_control_mpf_transfer": 0.541767,
+        "pure_qpu_contrast_lift_over_uniform": 0.311662,
+        "exact_reference": {
+          "exact_continuous_contrast": 0.239472,
+          "exact_continuous_acceptor_transfer": 0.53237,
+          "noiseless_trotter_contrast_by_k": [
+            0.45788,
+            0.270627,
+            0.258199
+          ],
+          "noiseless_trotter_transfer_by_k": [
+            0.379484,
+            0.510561,
+            0.51926
+          ]
+        },
+        "mpf_abs_err_vs_exact_contrast": 0.011631
+      },
+      "Rung2_20q_GSSG_Disulfide_Cross_Transfer": {
+        "n_qubits": 20,
+        "t_sec": 0.02,
+        "target_hamming_weight": 10,
+        "per_trotter_step": [
+          {
+            "k_steps": 1,
+            "isa_2q_gates": 306,
+            "isa_2q_depth": 81,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 269,
+              "in_sector_retention": 0.2627,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.839033,
+              "acceptor_std_transfer": 0.160967,
+              "donor_acceptor_contrast": 0.678067
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 190,
+              "in_sector_retention": 0.18555,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.490526,
+              "acceptor_std_transfer": 0.509474,
+              "donor_acceptor_contrast": -0.018947
+            }
+          },
+          {
+            "k_steps": 2,
+            "isa_2q_gates": 534,
+            "isa_2q_depth": 114,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 194,
+              "in_sector_retention": 0.18945,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.734536,
+              "acceptor_std_transfer": 0.265464,
+              "donor_acceptor_contrast": 0.469072
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 181,
+              "in_sector_retention": 0.17676,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.49779,
+              "acceptor_std_transfer": 0.50221,
+              "donor_acceptor_contrast": -0.00442
+            }
+          },
+          {
+            "k_steps": 3,
+            "isa_2q_gates": 870,
+            "isa_2q_depth": 267,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 192,
+              "in_sector_retention": 0.1875,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.688542,
+              "acceptor_std_transfer": 0.311458,
+              "donor_acceptor_contrast": 0.377083
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 191,
+              "in_sector_retention": 0.18652,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.490576,
+              "acceptor_std_transfer": 0.509424,
+              "donor_acceptor_contrast": -0.018848
+            }
+          }
+        ],
+        "mpf_reconstructed_contrast": 0.321281,
+        "mpf_reconstructed_acceptor_std_transfer": 0.339359,
+        "uniform_control_mpf_contrast": -0.027463,
+        "uniform_control_mpf_transfer": 0.513731,
+        "pure_qpu_contrast_lift_over_uniform": 0.348744,
+        "exact_reference": {
+          "exact_continuous_contrast": 0.948019,
+          "exact_continuous_acceptor_transfer": 0.025991,
+          "noiseless_trotter_contrast_by_k": [
+            0.915584,
+            0.941585,
+            0.945223
+          ],
+          "noiseless_trotter_transfer_by_k": [
+            0.042208,
+            0.029208,
+            0.027388
+          ]
+        },
+        "mpf_abs_err_vs_exact_contrast": 0.626738
+      },
+      "Rung3_48q_PDB_1AO6_SudlowIIA_Albumin_STD_NMR": {
+        "n_qubits": 48,
+        "t_sec": 0.015,
+        "target_hamming_weight": 24,
+        "per_trotter_step": [
+          {
+            "k_steps": 1,
+            "isa_2q_gates": 1610,
+            "isa_2q_depth": 207,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 134,
+              "in_sector_retention": 0.13086,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.638993,
+              "acceptor_std_transfer": 0.481343,
+              "donor_acceptor_contrast": 0.157649
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 112,
+              "in_sector_retention": 0.10938,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.497768,
+              "acceptor_std_transfer": 0.477679,
+              "donor_acceptor_contrast": 0.020089
+            }
+          },
+          {
+            "k_steps": 2,
+            "isa_2q_gates": 3112,
+            "isa_2q_depth": 438,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 109,
+              "in_sector_retention": 0.10645,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.566131,
+              "acceptor_std_transfer": 0.442661,
+              "donor_acceptor_contrast": 0.123471
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 134,
+              "in_sector_retention": 0.13086,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.48694,
+              "acceptor_std_transfer": 0.522388,
+              "donor_acceptor_contrast": -0.035448
+            }
+          },
+          {
+            "k_steps": 3,
+            "isa_2q_gates": 4871,
+            "isa_2q_depth": 744,
+            "heron_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 120,
+              "in_sector_retention": 0.11719,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.524306,
+              "acceptor_std_transfer": 0.464583,
+              "donor_acceptor_contrast": 0.059722
+            },
+            "uniform_identical_sector": {
+              "total_shots": 1024,
+              "in_sector_shots": 110,
+              "in_sector_retention": 0.10742,
+              "used_exact_postselection": true,
+              "donor_excitation_p1": 0.504167,
+              "acceptor_std_transfer": 0.497727,
+              "donor_acceptor_contrast": 0.006439
+            }
+          }
+        ],
+        "mpf_reconstructed_contrast": 0.021373,
+        "mpf_reconstructed_acceptor_std_transfer": 0.477624,
+        "uniform_control_mpf_contrast": 0.03141,
+        "uniform_control_mpf_transfer": 0.483061,
+        "pure_qpu_contrast_lift_over_uniform": 0.010037
+      }
+    }
+  },
+  "quantinuum_v26_zero_hqc_executions": {
+    "helios_1e_lite_18q_flag_verified_iceberg_nmr": {
+      "job_id": "9ddac39b-fe44-4a41-8b04-bbb538170a73",
+      "backend": "Helios-1E-lite (0.00 HQC hosted)",
+      "billable_hqc": 0.0,
+      "emulator_is_classical": true,
+      "wall_s": 0.213,
+      "hugr_meta": {
+        "n_physical_qubits": 18,
+        "n_logical_qubits": 14,
+        "minimal_hugr_bytes": 47654,
+        "optimized_hugr_bytes": 36853,
+        "hugr_reduction_pct": 22.67,
+        "hugr_sha256": "c95e9a610647b0f13750894716ca53c2c74747f7eaabd6e79570dbad12ae72f3",
+        "n_logical_xy_bonds": 11,
+        "n_logical_zz_bonds": 20
+      },
+      "qed_stats": {
+        "total_shots": 1024,
+        "qed_kept_shots": 876,
+        "qed_survival_rate": 0.85547,
+        "flag_prep_rejected": 9,
+        "mid_qed_rejected": 81,
+        "final_sx_rejected": 37,
+        "final_sz_rejected": 21
+      },
+      "identical_sector_metrics": {
+        "total_shots": 876,
+        "in_sector_shots": 875,
+        "in_sector_retention": 0.99886,
+        "used_exact_postselection": true,
+        "donor_excitation_p1": 0.702857,
+        "acceptor_std_transfer": 0.69219,
+        "donor_acceptor_contrast": 0.010667
+      },
+      "exact_logical_j_reference": {
+        "exact_logical_j_contrast": -0.00218,
+        "exact_logical_j_acceptor_transfer": 0.701526
+      },
+      "abs_err_vs_exact_logical_j_contrast": 0.012847,
+      "abs_err_vs_exact_logical_j_transfer": 0.009336,
+      "abs_err_vs_exact_14q_contrast": 0.228805
+    },
+    "seleneplus_56q_mps_0swap_48q_1ao6_std_nmr": {
+      "job_id": "d7552b24-9a38-4385-8ee1-653e725cf0af",
+      "backend": "SelenePlus 56q MPS(chi=32) H2-1E Twin (0.00 HQC hosted)",
+      "billable_hqc": 0.0,
+      "emulator_is_classical": true,
+      "wall_s": 414.227,
+      "hugr_meta": {
+        "n_qubits": 48,
+        "k_steps": 1,
+        "t_sec": 0.015,
+        "selected_couplings": 36,
+        "swap_gates_inserted": 0,
+        "minimal_hugr_bytes": 32930,
+        "optimized_hugr_bytes": 25739,
+        "hugr_reduction_pct": 21.84,
+        "hugr_sha256": "cfe4f714cdd86b2fda141d85bb0a184d0f5ccd3a99281779624bafbb74768fc0"
+      },
+      "identical_sector_metrics": {
+        "total_shots": 128,
+        "in_sector_shots": 123,
+        "in_sector_retention": 0.96094,
+        "used_exact_postselection": true,
+        "donor_excitation_p1": 0.890921,
+        "acceptor_std_transfer": 0.345528,
+        "donor_acceptor_contrast": 0.545393
+      },
+      "retention_ratio_vs_heavy_hex_heron": 7.34
+    }
+  },
+  "tierkreis_3_2_nmr_dcb0129_workflow_audit": {
+    "tierkreis_version": "3.2.0",
+    "runtime_backend": "new_sqlite_memory",
+    "workflow_name": "Text2WetLab_v25_Benchtop_60MHz_NMR_MPF_DCB0129_DAG",
+    "workflow_id": "01a25488-8f74-7397-9910-bd6cccf44274",
+    "workflow_graph_sha256": "e4ba7b6d551f5b36ec95140fe4887428d2825d1ec3a7c4a23aa04cfe266fceee",
+    "nominal_cardiotoxic_fbal_run": {
+      "run_id": "01a25488-8f80-7241-a087-9e17e1d53b3c",
+      "inputs": {
+        "tsp_fwhm_hz": 0.92,
+        "max_allowed_fwhm_hz": 1.5,
+        "measured_buffer_ph": 7.41,
+        "target_buffer_ph": 7.4,
+        "max_allowed_ph_drift": 0.08,
+        "mpf_spectral_rel_residual": 0.018,
+        "max_allowed_mpf_residual": 0.05,
+        "deconvolved_fbal_mm": 0.48,
+        "cardiotoxic_fbal_threshold_mm": 0.32,
+        "approved_ot2_nmr_transfer_ul": 200.0
+      },
+      "outputs": {
+        "clinical_report_decision": "RELEASE_URGENT_SACT_PHARMACIST_FBAL_CARDIOTOXICITY_REVIEW",
+        "ot2_flowcell_inject_volume_ul": 200.0,
+        "mpf_convergence_pass": true,
+        "dcb0129_nmr_commit_gate_pass": true,
+        "shim_linewidth_pass": true,
+        "ph_chemical_shift_lock_pass": true,
+        "fbal_cardiotoxicity_flag": true
+      }
+    },
+    "nominal_safe_5fu_run": {
+      "run_id": "01a25488-8faa-768a-ad7b-7a15d7564504",
+      "inputs": {
+        "tsp_fwhm_hz": 0.92,
+        "max_allowed_fwhm_hz": 1.5,
+        "measured_buffer_ph": 7.41,
+        "target_buffer_ph": 7.4,
+        "max_allowed_ph_drift": 0.08,
+        "mpf_spectral_rel_residual": 0.018,
+        "max_allowed_mpf_residual": 0.05,
+        "deconvolved_fbal_mm": 0.14,
+        "cardiotoxic_fbal_threshold_mm": 0.32,
+        "approved_ot2_nmr_transfer_ul": 200.0
+      },
+      "outputs": {
+        "fbal_cardiotoxicity_flag": false,
+        "mpf_convergence_pass": true,
+        "shim_linewidth_pass": true,
+        "ph_chemical_shift_lock_pass": true,
+        "ot2_flowcell_inject_volume_ul": 200.0,
+        "dcb0129_nmr_commit_gate_pass": true,
+        "clinical_report_decision": "RELEASE_STANDARD_SACT_5FU_INFUSION_TDM_REPORT"
+      }
+    },
+    "fault_shim_broadening_hold_run": {
+      "run_id": "01a25488-8fc6-733f-aaee-919104ed090e",
+      "inputs": {
+        "tsp_fwhm_hz": 2.35,
+        "max_allowed_fwhm_hz": 1.5,
+        "measured_buffer_ph": 7.41,
+        "target_buffer_ph": 7.4,
+        "max_allowed_ph_drift": 0.08,
+        "mpf_spectral_rel_residual": 0.018,
+        "max_allowed_mpf_residual": 0.05,
+        "deconvolved_fbal_mm": 0.48,
+        "cardiotoxic_fbal_threshold_mm": 0.32,
+        "approved_ot2_nmr_transfer_ul": 200.0
+      },
+      "outputs": {
+        "fbal_cardiotoxicity_flag": true,
+        "shim_linewidth_pass": false,
+        "dcb0129_nmr_commit_gate_pass": false,
+        "clinical_report_decision": "HOLD_SHIM_OR_PH_DRIFT_ROUTE_TO_CONFIRMATORY_LC_MS_MS",
+        "ot2_flowcell_inject_volume_ul": 0.0,
+        "mpf_convergence_pass": true,
+        "ph_chemical_shift_lock_pass": true
+      }
+    },
+    "fault_ph_buffer_drift_hold_run": {
+      "run_id": "01a25488-8fdd-708c-a1a0-7f856f61307e",
+      "inputs": {
+        "tsp_fwhm_hz": 0.92,
+        "max_allowed_fwhm_hz": 1.5,
+        "measured_buffer_ph": 7.19,
+        "target_buffer_ph": 7.4,
+        "max_allowed_ph_drift": 0.08,
+        "mpf_spectral_rel_residual": 0.018,
+        "max_allowed_mpf_residual": 0.05,
+        "deconvolved_fbal_mm": 0.48,
+        "cardiotoxic_fbal_threshold_mm": 0.32,
+        "approved_ot2_nmr_transfer_ul": 200.0
+      },
+      "outputs": {
+        "ph_chemical_shift_lock_pass": false,
+        "shim_linewidth_pass": true,
+        "clinical_report_decision": "HOLD_SHIM_OR_PH_DRIFT_ROUTE_TO_CONFIRMATORY_LC_MS_MS",
+        "dcb0129_nmr_commit_gate_pass": false,
+        "ot2_flowcell_inject_volume_ul": 0.0,
+        "fbal_cardiotoxicity_flag": true,
+        "mpf_convergence_pass": true
+      }
+    },
+    "all_safety_invariants_verified": true
+  },
+  "mse_single_trust_benchtop_60mhz_nmr_hta_bia": {
+    "schema_version": "Text2WetLab-MSE-Benchtop-60MHz-NMR-Shadow-HTA-v2.5.0",
+    "nhs_trust_name": "Mid and South Essex NHS Foundation Trust",
+    "nhs_ods_code": "QH8",
+    "dcea_mode": "deterministic_single_trust_shadow_evaluation",
+    "national_extrapolation_claimed": false,
+    "dwp_or_productivity_included": false,
+    "phi_present": false,
+    "runtime_agent_actions": 0,
+    "eligible_annual_assays_qh8": {
+      "sact_5fu_fbal_cycle1_tdm": 640,
+      "acute_stroke_sepsis_gsh_gssg_redox": 960,
+      "total_assays_per_year": 1600
+    },
+    "arms": {
+      "soc_outsourced_96h_lcms": {
+        "strategy": "SoC_Outsourced_96h_LC_MS_MS",
+        "turnaround_hours": 96.0,
+        "sensitivity": 0.98,
+        "specificity": 0.99,
+        "per_patient_total_cost_gbp": 354.21,
+        "per_patient_qaly_loss": 0.005305,
+        "annual_cardiotox_admissions_averted_qh8": 1.69,
+        "annual_icu_escalations_averted_qh8": 0.0
+      },
+      "benchtop_60mhz_classical_first_order": {
+        "strategy": "Benchtop_60MHz_Classical_FirstOrder_Lorentzian",
+        "turnaround_hours": 0.7,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "per_patient_total_cost_gbp": 348.44,
+        "per_patient_qaly_loss": 0.005405,
+        "annual_cardiotox_admissions_averted_qh8": 0.0,
+        "annual_icu_escalations_averted_qh8": 0.0,
+        "delta_cost_vs_soc_gbp": -5.77,
+        "delta_qaly_vs_soc": -0.0001,
+        "inmb_per_patient_15k_claxton_gbp": 4.27,
+        "inmb_per_patient_20k_nice_gbp": 3.77,
+        "annual_trust_inmb_15k_gbp": 6832.0,
+        "annual_trust_inmb_20k_gbp": 6032.0,
+        "dominant_cost_saving": false
+      },
+      "benchtop_60mhz_quantum_mpf_ot2_dcb0129": {
+        "strategy": "Benchtop_60MHz_Quantum_MPF_OT2_DCB0129",
+        "turnaround_hours": 0.7,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "per_patient_total_cost_gbp": 239.74,
+        "per_patient_qaly_loss": 0.003314,
+        "annual_cardiotox_admissions_averted_qh8": 21.82,
+        "annual_icu_escalations_averted_qh8": 19.58,
+        "delta_cost_vs_soc_gbp": -114.47,
+        "delta_qaly_vs_soc": 0.001991,
+        "inmb_per_patient_15k_claxton_gbp": 144.33,
+        "inmb_per_patient_20k_nice_gbp": 154.29,
+        "annual_trust_inmb_15k_gbp": 230936.0,
+        "annual_trust_inmb_20k_gbp": 246864.0,
+        "dominant_cost_saving": true
+      },
+      "hospital_600mhz_superconducting_cryo_nmr": {
+        "strategy": "Hospital_600MHz_Superconducting_Cryo_NMR",
+        "turnaround_hours": 1.5,
+        "sensitivity": 0.975,
+        "specificity": 0.985,
+        "per_patient_total_cost_gbp": 427.01,
+        "per_patient_qaly_loss": 0.003366,
+        "annual_cardiotox_admissions_averted_qh8": 21.28,
+        "annual_icu_escalations_averted_qh8": 19.09,
+        "delta_cost_vs_soc_gbp": 72.8,
+        "delta_qaly_vs_soc": 0.001939,
+        "inmb_per_patient_15k_claxton_gbp": -43.72,
+        "inmb_per_patient_20k_nice_gbp": -34.02,
+        "annual_trust_inmb_15k_gbp": -69944.0,
+        "annual_trust_inmb_20k_gbp": -54432.0,
+        "dominant_cost_saving": false
+      }
+    },
+    "quantum_mpf_lift_over_classical_first_order_60mhz": {
+      "annual_inmb_20k_lift_gbp": 240832.0,
+      "unnecessary_confirmatory_lcms_saved_per_year": 0.0
+    },
+    "ispor_5yr_undiscounted_cash_bia_qh8": {
+      "year1_net_cash_flow_gbp": -27514.7,
+      "cumulative_break_even_year": 2,
+      "five_year_cumulative_net_cash_gbp": 536472.09,
+      "annual_schedule": [
+        {
+          "year": 1,
+          "adoption_share": 0.2,
+          "adopted_assays_qh8": 320,
+          "capex_and_fixed_qa_outflow_gbp": 67900.0,
+          "gross_clinical_and_tariff_saving_gbp": 40385.3,
+          "annual_net_cash_flow_gbp": -27514.7,
+          "cumulative_net_cash_flow_gbp": -27514.7
+        },
+        {
+          "year": 2,
+          "adoption_share": 0.45,
+          "adopted_assays_qh8": 720,
+          "capex_and_fixed_qa_outflow_gbp": 5400.0,
+          "gross_clinical_and_tariff_saving_gbp": 90866.92,
+          "annual_net_cash_flow_gbp": 85466.92,
+          "cumulative_net_cash_flow_gbp": 57952.21
+        },
+        {
+          "year": 3,
+          "adoption_share": 0.7,
+          "adopted_assays_qh8": 1120,
+          "capex_and_fixed_qa_outflow_gbp": 5400.0,
+          "gross_clinical_and_tariff_saving_gbp": 141348.54,
+          "annual_net_cash_flow_gbp": 135948.54,
+          "cumulative_net_cash_flow_gbp": 193900.75
+        },
+        {
+          "year": 4,
+          "adoption_share": 0.85,
+          "adopted_assays_qh8": 1360,
+          "capex_and_fixed_qa_outflow_gbp": 5400.0,
+          "gross_clinical_and_tariff_saving_gbp": 171637.51,
+          "annual_net_cash_flow_gbp": 166237.51,
+          "cumulative_net_cash_flow_gbp": 360138.25
+        },
+        {
+          "year": 5,
+          "adoption_share": 0.9,
+          "adopted_assays_qh8": 1440,
+          "capex_and_fixed_qa_outflow_gbp": 5400.0,
+          "gross_clinical_and_tariff_saving_gbp": 181733.83,
+          "annual_net_cash_flow_gbp": 176333.83,
+          "cumulative_net_cash_flow_gbp": 536472.09
+        }
+      ]
+    },
+    "open_dcb0129_hazards": [
+      {
+        "hazard_id": "HAZ-CQ-007",
+        "status": "OPEN",
+        "title": "Pre-analytical OT-2 cross-well carryover or unbuffered plasma pH shift (>0.08 pH units) shifting FBAL/Glu resonances",
+        "mitigation": "Single-use filter tips + 3:1 D2O 100 mM NaPi pH 7.40 TSP-d4/TFA lock buffer + Tierkreis 3.2 ifelse hold"
+      },
+      {
+        "hazard_id": "HAZ-CQ-008",
+        "status": "OPEN",
+        "title": "1.41 T permanent Halbach magnet thermal shim drift (TSP-d4 FWHM > 1.50 Hz) or MPF residual > 5.0%",
+        "mitigation": "Automatic Tierkreis 3.2 HOLD + mandatory confirmatory LC-MS/MS & human SACT pharmacist sign-off"
+      }
+    ]
+  }
+}

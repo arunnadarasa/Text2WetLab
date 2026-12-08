@@ -1,0 +1,148 @@
+{
+  "schema_version": "Text2WetLab-MSE-Benchtop-60MHz-NMR-Shadow-HTA-v2.5.0",
+  "nhs_trust_name": "Mid and South Essex NHS Foundation Trust",
+  "nhs_ods_code": "QH8",
+  "dcea_mode": "deterministic_single_trust_shadow_evaluation",
+  "national_extrapolation_claimed": false,
+  "dwp_or_productivity_included": false,
+  "phi_present": false,
+  "runtime_agent_actions": 0,
+  "eligible_annual_assays_qh8": {
+    "sact_5fu_fbal_cycle1_tdm": 640,
+    "acute_stroke_sepsis_gsh_gssg_redox": 960,
+    "total_assays_per_year": 1600
+  },
+  "arms": {
+    "soc_outsourced_96h_lcms": {
+      "strategy": "SoC_Outsourced_96h_LC_MS_MS",
+      "turnaround_hours": 96.0,
+      "sensitivity": 0.98,
+      "specificity": 0.99,
+      "per_patient_total_cost_gbp": 354.21,
+      "per_patient_qaly_loss": 0.005305,
+      "annual_cardiotox_admissions_averted_qh8": 1.69,
+      "annual_icu_escalations_averted_qh8": 0.0
+    },
+    "benchtop_60mhz_classical_first_order": {
+      "strategy": "Benchtop_60MHz_Classical_FirstOrder_Lorentzian",
+      "turnaround_hours": 0.7,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "per_patient_total_cost_gbp": 348.44,
+      "per_patient_qaly_loss": 0.005405,
+      "annual_cardiotox_admissions_averted_qh8": 0.0,
+      "annual_icu_escalations_averted_qh8": 0.0,
+      "delta_cost_vs_soc_gbp": -5.77,
+      "delta_qaly_vs_soc": -0.0001,
+      "inmb_per_patient_15k_claxton_gbp": 4.27,
+      "inmb_per_patient_20k_nice_gbp": 3.77,
+      "annual_trust_inmb_15k_gbp": 6832.0,
+      "annual_trust_inmb_20k_gbp": 6032.0,
+      "dominant_cost_saving": false
+    },
+    "benchtop_60mhz_quantum_mpf_ot2_dcb0129": {
+      "strategy": "Benchtop_60MHz_Quantum_MPF_OT2_DCB0129",
+      "turnaround_hours": 0.7,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "per_patient_total_cost_gbp": 239.74,
+      "per_patient_qaly_loss": 0.003314,
+      "annual_cardiotox_admissions_averted_qh8": 21.82,
+      "annual_icu_escalations_averted_qh8": 19.58,
+      "delta_cost_vs_soc_gbp": -114.47,
+      "delta_qaly_vs_soc": 0.001991,
+      "inmb_per_patient_15k_claxton_gbp": 144.33,
+      "inmb_per_patient_20k_nice_gbp": 154.29,
+      "annual_trust_inmb_15k_gbp": 230936.0,
+      "annual_trust_inmb_20k_gbp": 246864.0,
+      "dominant_cost_saving": true
+    },
+    "hospital_600mhz_superconducting_cryo_nmr": {
+      "strategy": "Hospital_600MHz_Superconducting_Cryo_NMR",
+      "turnaround_hours": 1.5,
+      "sensitivity": 0.975,
+      "specificity": 0.985,
+      "per_patient_total_cost_gbp": 427.01,
+      "per_patient_qaly_loss": 0.003366,
+      "annual_cardiotox_admissions_averted_qh8": 21.28,
+      "annual_icu_escalations_averted_qh8": 19.09,
+      "delta_cost_vs_soc_gbp": 72.8,
+      "delta_qaly_vs_soc": 0.001939,
+      "inmb_per_patient_15k_claxton_gbp": -43.72,
+      "inmb_per_patient_20k_nice_gbp": -34.02,
+      "annual_trust_inmb_15k_gbp": -69944.0,
+      "annual_trust_inmb_20k_gbp": -54432.0,
+      "dominant_cost_saving": false
+    }
+  },
+  "quantum_mpf_lift_over_classical_first_order_60mhz": {
+    "annual_inmb_20k_lift_gbp": 240832.0,
+    "unnecessary_confirmatory_lcms_saved_per_year": 0.0
+  },
+  "ispor_5yr_undiscounted_cash_bia_qh8": {
+    "year1_net_cash_flow_gbp": -27514.7,
+    "cumulative_break_even_year": 2,
+    "five_year_cumulative_net_cash_gbp": 536472.09,
+    "annual_schedule": [
+      {
+        "year": 1,
+        "adoption_share": 0.2,
+        "adopted_assays_qh8": 320,
+        "capex_and_fixed_qa_outflow_gbp": 67900.0,
+        "gross_clinical_and_tariff_saving_gbp": 40385.3,
+        "annual_net_cash_flow_gbp": -27514.7,
+        "cumulative_net_cash_flow_gbp": -27514.7
+      },
+      {
+        "year": 2,
+        "adoption_share": 0.45,
+        "adopted_assays_qh8": 720,
+        "capex_and_fixed_qa_outflow_gbp": 5400.0,
+        "gross_clinical_and_tariff_saving_gbp": 90866.92,
+        "annual_net_cash_flow_gbp": 85466.92,
+        "cumulative_net_cash_flow_gbp": 57952.21
+      },
+      {
+        "year": 3,
+        "adoption_share": 0.7,
+        "adopted_assays_qh8": 1120,
+        "capex_and_fixed_qa_outflow_gbp": 5400.0,
+        "gross_clinical_and_tariff_saving_gbp": 141348.54,
+        "annual_net_cash_flow_gbp": 135948.54,
+        "cumulative_net_cash_flow_gbp": 193900.75
+      },
+      {
+        "year": 4,
+        "adoption_share": 0.85,
+        "adopted_assays_qh8": 1360,
+        "capex_and_fixed_qa_outflow_gbp": 5400.0,
+        "gross_clinical_and_tariff_saving_gbp": 171637.51,
+        "annual_net_cash_flow_gbp": 166237.51,
+        "cumulative_net_cash_flow_gbp": 360138.25
+      },
+      {
+        "year": 5,
+        "adoption_share": 0.9,
+        "adopted_assays_qh8": 1440,
+        "capex_and_fixed_qa_outflow_gbp": 5400.0,
+        "gross_clinical_and_tariff_saving_gbp": 181733.83,
+        "annual_net_cash_flow_gbp": 176333.83,
+        "cumulative_net_cash_flow_gbp": 536472.09
+      }
+    ]
+  },
+  "open_dcb0129_hazards": [
+    {
+      "hazard_id": "HAZ-CQ-007",
+      "status": "OPEN",
+      "title": "Pre-analytical OT-2 cross-well carryover or unbuffered plasma pH shift (>0.08 pH units) shifting FBAL/Glu resonances",
+      "mitigation": "Single-use filter tips + 3:1 D2O 100 mM NaPi pH 7.40 TSP-d4/TFA lock buffer + Tierkreis 3.2 ifelse hold"
+    },
+    {
+      "hazard_id": "HAZ-CQ-008",
+      "status": "OPEN",
+      "title": "1.41 T permanent Halbach magnet thermal shim drift (TSP-d4 FWHM > 1.50 Hz) or MPF residual > 5.0%",
+      "mitigation": "Automatic Tierkreis 3.2 HOLD + mandatory confirmatory LC-MS/MS & human SACT pharmacist sign-off"
+    }
+  ]
+}

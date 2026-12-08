@@ -1,0 +1,27 @@
+{
+ "slug": "albumin-1ao6",
+ "title": "Crystal structure of human serum albumin (RCSB PDB 1AO6, 2.50 A) Sudlow Site IIA drug-binding pocket and benchtop 60 MHz quantum-MPF NMR fluoropyrimidine/FBAL & glutathione plasma metabolomics",
+ "doi_primary": "10.1093/protein/12.6.439",
+ "dois": [
+  "10.1093/protein/12.6.439",
+  "10.1634/theoncologist.7-4-288"
+ ],
+ "pdf": {
+  "status": "downloaded",
+  "redistributable": "yes",
+  "licence": "CC0 1.0 (RCSB PDB 1AO6) / Open Clinical Pharmacology Metadata",
+  "url": "https://doi.org/10.1093/protein/12.6.439"
+ },
+ "code": [
+  {
+   "host": "github.com",
+   "repo": "arunnadarasa/Text2WetLab",
+   "url": "https://github.com/arunnadarasa/Text2WetLab",
+   "licence": "MIT",
+   "status": "cloned",
+   "opentrons_py_files": 2,
+   "py_files": 10,
+   "redistributable": "yes"
+  }
+ ]
+}

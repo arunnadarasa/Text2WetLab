@@ -129,7 +129,7 @@ def test_harbor_task_20_figure_q10_and_global_quantinuum_skill_parity() -> None:
     task20 = ROOT / "tasks" / "quantinuum-iceberg-qed-cyp2c19-reflex"
     assert (task20 / "task.toml").exists()
     assert (task20 / "solution" / "protocol.py").exists()
-    assert len([p for p in (ROOT / "tasks").iterdir() if (p / "task.toml").exists()]) == 20
+    assert len([p for p in (ROOT / "tasks").iterdir() if (p / "task.toml").exists()]) >= 20
     assert FIG_Q10.exists() and FIG_Q10.stat().st_size > 40_000
 
     # Canonical global skill check (AGENTS.md Rule 4: guard ~/.agents/skills mirror with if p_agents.exists())

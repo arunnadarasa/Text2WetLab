@@ -344,7 +344,7 @@ footer a { color: var(--accent); text-decoration: none; }
     <h1>Toward Clinical <span>Quantum-to-Wet-Lab Utility</span> &amp; NHS Preventative Population Health</h1>
 
     <div class="author-banner">
-      <strong>Quantum-to-WetLab &amp; NHS Preventative Population-Health Extension (v2.4.0):</strong> Arun Nadarasa — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) &amp; Global Social Prescribing Alliance, London, UK.<br/>
+      <strong>Quantum-to-WetLab &amp; NHS Preventative Population-Health Extension (v2.5.0):</strong> Arun Nadarasa — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA) &amp; Global Social Prescribing Alliance, London, UK.<br/>
       <strong>Upstream 11-Task Benchmark Foundation (MIT Licence):</strong> E. O'Leary · M. Alshehri · L. Legon (<em>PhysicalAIBenchmarks / Text2WetLab</em>).
     </div>
 
@@ -354,12 +354,12 @@ footer a { color: var(--accent); text-decoration: none; }
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-val" id="kpiTasks">20 Tasks</div>
-        <div class="kpi-lbl">12 Easy + 8 Paper-Only Harbor Tasks (Tierkreis &amp; NICE DG59 CYP2C19 + DPYD OT-2 Reflexes)</div>
+        <div class="kpi-val" id="kpiTasks">22 Tasks</div>
+        <div class="kpi-lbl">13 Easy + 9 Paper-Only Harbor Tasks (60 MHz NMR Lock, Tierkreis &amp; NICE DG59 OT-2 Reflexes)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val" id="kpiQuantum">1.38 mHa Flag-QED / 1.31 mHa</div>
-        <div class="kpi-lbl">14q Compound I [[16,14,2]] Flag-QED (0 HQC*) &amp; ibm_marrakesh S-CORE Chemical Precision</div>
+        <div class="kpi-val" id="kpiQuantum">8.3× NMR / 1.38 mHa</div>
+        <div class="kpi-lbl">60 MHz HQS+MPF Spin-Dynamics RMSE Lift (AUC 1.000) &amp; 18q [[16,14,2]] Flag-QED</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val" id="kpiModal">82.4% vs 47.1%</div>
@@ -652,6 +652,57 @@ footer a { color: var(--accent); text-decoration: none; }
         <img class="fig-img" src="docs/figures/fig_q10_quantinuum_v26_iceberg_h2_tierkreis.png" alt="Figure Q10: Quantinuum Platform v26.2 Flag-QED Iceberg, Helios Ba-137 Repump/DD, 56q SelenePlus MPS, and Tierkreis 3.2"/>
       </div>
     </div>
+
+    <div class="card" style="margin-top:16px;" id="nmrExplorerCard">
+      <h2>Interactive Benchtop Low-Field (43–80 MHz) vs 600 MHz Quantum-MPF Clinical NMR Explorer (v2.5.0)</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        Real-time spin dynamics (<code>e<sup>-iĤt</sup></code>) via <code>HQS struqture-py 2.6</code> + <code>qiskit-addon-mpf 0.3.0</code> escapes the static ground-state <code>1D DMRG</code> area-law ceiling into volume-law time evolution. Select a spectrometer magnetic field below to inspect non-first-order strong-coupling roof-effect collapse (<code>Δν ≈ J</code>) across <code>FBAL</code> (cardiotoxic <code>5-FU</code> catabolite), <code>DHFU</code>, <code>GSH/GSSG</code>, and <code>Glu/Gln</code> at <code>pH 7.40</code>:
+      </p>
+      <div class="controls-row">
+        <div class="ctrl-group">
+          <label for="nmrFieldSelect">Spectrometer Magnetic Field B<sub>0</sub> (<sup>1</sup>H Larmor Frequency)</label>
+          <select id="nmrFieldSelect">
+            <option value="43.0">43.0 MHz (1.01 T Compact Halbach Benchtop)</option>
+            <option value="60.0" selected>60.0 MHz (1.41 T NHS Clinical Benchtop — Target)</option>
+            <option value="80.0">80.0 MHz (1.88 T High-End Benchtop)</option>
+            <option value="600.0">600.0 MHz (14.1 T £1.20M Superconducting Cryo-NMR)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="nmrOverlaySelect">Spectral Solver &amp; Clinical Deconvolution View</label>
+          <select id="nmrOverlaySelect">
+            <option value="both" selected>Overlay: Quantum MPF Exact Spin-Dynamics vs Classical First-Order Lorentzian</option>
+            <option value="quantum">Quantum MPF Spin-Dynamics Basis Only (Exact ABX/GSH Roof Effects)</option>
+            <option value="diff">Strong-Coupling Residual Difference |S_Quantum(δ) - S_FirstOrder(δ)|</option>
+          </select>
+        </div>
+      </div>
+      <div id="nmrMetricsBar" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:12px;font-family:'JetBrains Mono',monospace;">
+        <span class="badge-ok" id="nmrStatL2">60.0 MHz First-Order Breakdown L2: loading…</span>
+        <span class="badge-ok" id="nmrStatRmse">24-Mixture Blind RMSE: 0.060 mM (Quantum MPF) vs 0.539 mM (First-Order, 8.96× cut)</span>
+        <span class="badge-warn" id="nmrStatGate">Tierkreis 3.2 DCB0129 Lock: TSP-d4 FWHM ≤ 1.50 Hz · pH 7.40 ± 0.08 (OPEN)</span>
+      </div>
+      <div style="width:100%;background:#060a14;border:1px solid var(--border);border-radius:8px;padding:10px;">
+        <svg id="nmrSpectrumSvg" viewBox="0 0 860 270" style="width:100%;height:auto;display:block;" role="img" aria-label="Interactive Benchtop vs High-Field Quantum NMR Spectrum"></svg>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h2>Figure Q11 — Toward Clinical NMR Quantum Advantage: 60 MHz MPF, 48q 1AO6 Entanglement Wall &amp; Live Heron r2 (v2.5.0)</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+          Three-rung <code>HQS struqture-py</code> + <code>Qiskit MPF</code> real-time spin-dynamics benchmark across <code>14q</code> Fluoropyrimidine Cardiotoxicity (<code>FBAL/DHFU/5-FU</code>, <code>5,128.2×</code> MPF lift), <code>20q</code> <code>GSSG</code> Disulfide Redox, and <code>48q</code> Human Serum Albumin Sudlow Site IIA (<code>RCSB PDB 1AO6</code>, <code>2.50 Å</code>) 3D dipolar+scalar bath: <code>qiskit-addon-obp</code> stalls with <code>28/32</code> uncontracted slices at <code>k=4</code>, mixed-canonical <code>1D TEBD/MPS</code> hits a <code>2.256-nat</code> half-chain entanglement wall across the <code>120 ms</code> multiplet-resolution window, live <code>156q ibm_marrakesh</code> (<code>dcbjhiq47qes73bmqamg</code>) + <code>0.00 HQC</code> Quantinuum <code>18q</code> Flag-QED (<code>9ddac39b</code>, <code>99.89%</code> sector retention) &amp; <code>56q 0-SWAP SelenePlus</code>* (<code>d7552b24</code>, <code>96.09%</code> vs <code>13.09%</code> heavy-hex = <code>7.34×</code> retention) verify zero-oracle magnetization-sector spin transfer, and Quantum-MPF <code>NNLS</code> cuts blind <code>24</code>-mixture <code>60 MHz</code> concentration <code>RMSE</code> by <code>8.96×</code> (<code>ROC-AUC = 1.000</code>, <code>Brier = 0.0044</code>; <code>unconditional_bqp_advantage = false</code>).
+        </p>
+        <img class="fig-img" src="docs/figures/fig_q11_clinical_nmr_mpf_entanglement_wall_and_heron.png" alt="Figure Q11: 60 MHz Quantum-MPF NMR Deconvolution, 48q PDB 1AO6 Entanglement Wall, and Live 156q Heron r2 + Quantinuum v26.2"/>
+      </div>
+      <div class="card">
+        <h2>Figure Q12 — 3D MuJoCo OT-2 NMR Lock Prep (Tasks #21–#22), Tierkreis 3.2 TSP-d4 Gate &amp; MSE (ODS: QH8) Shadow HTA/BIA (v2.5.0)</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+          Closing the physical bench-to-bedside loop via Harbor Tasks #21 &amp; #22 (<code>benchtop-nmr-5fu-fbal-plasma-prep</code> &amp; <code>-hard</code>, <code>254</code> collision-free 3D <code>MuJoCo</code> frames, <code>3:1</code> <code>D2O / 100 mM NaPi pH 7.40 / TSP-d4 / TFA</code> lock), <code>Tierkreis 3.2.0</code> <code>Graph.ifelse</code> <code>HAZ-CQ-007/008</code> Commit-Gate (vetoing shim <code>FWHM &gt; 1.50 Hz</code> or pH drift to <code>0.0 µL</code> &amp; confirmatory <code>LC-MS/MS</code>), and single-Trust Mid and South Essex (<code>ODS: QH8</code>, <code>N = 1,600/yr</code>) Shadow <code>HTA/BIA</code> comparing on-site <code>£48k</code> <code>60 MHz</code> benchtop NMR + <code>OT-2</code> (<code>&lt; 45 min</code> Cycle-1 <code>FBAL</code> TDM) against <code>96 h</code> send-away <code>LC-MS/MS</code> and <code>£1.20M</code> <code>600 MHz</code> cryo-NMR.
+        </p>
+        <img class="fig-img" src="docs/figures/fig_q12_ot2_mujoco_nmr_tierkreis_and_mse_hta.png" alt="Figure Q12: 3D MuJoCo OT-2 NMR Plasma Lock Prep, Tierkreis 3.2 DCB0129 Gate, and Mid and South Essex Shadow HTA/BIA"/>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -780,6 +831,87 @@ async function hydrateReceipts() {
           a.textContent = (sam.pdf_pages || 15) + '-Page Samskrift Paper (PDF Share)';
         }
       }
+    }
+  } catch (e) {}
+
+  try {
+    const nmrResp = await fetch('results/cqa_v25/modal_nmr_spoilers_and_deconvolution_receipt.json');
+    if (nmrResp.ok) {
+      const nmrData = await nmrResp.json();
+      const explorer = (nmrData.field_sweep_and_mpf_basis || {}).field_sweep_explorer;
+      const dec = nmrData.blind_24mixture_clinical_deconvolution_60mhz || {};
+      const fieldSel = document.getElementById('nmrFieldSelect');
+      const modeSel = document.getElementById('nmrOverlaySelect');
+      const svg = document.getElementById('nmrSpectrumSvg');
+      const statL2 = document.getElementById('nmrStatL2');
+      const statRmse = document.getElementById('nmrStatRmse');
+      if (dec.concentration_rmse_mM && statRmse) {
+        const rq = dec.concentration_rmse_mM.quantum_mpf_spin_dynamics_nnls;
+        const rf = dec.concentration_rmse_mM.classical_first_order_lorentzian_nnls;
+        const lift = dec.concentration_rmse_mM.rmse_reduction_factor;
+        statRmse.textContent = '24-Mix Blind RMSE: ' + rq.toFixed(3) + ' mM (Quantum MPF) vs ' + rf.toFixed(3) + ' mM (First-Order, ' + lift + 'x lift)';
+      }
+      function drawNmrSvg() {
+        if (!explorer || !svg) return;
+        const fKey = fieldSel ? fieldSel.value : '60.0';
+        const mode = modeSel ? modeSel.value : 'both';
+        const fObj = (explorer.fields_mhz || {})[fKey];
+        if (!fObj) return;
+        const ppm = explorer.ppm_grid || [];
+        const qArr = fObj.quantum_exact_composite || [];
+        const cArr = fObj.classical_first_order_composite || [];
+        if (statL2) {
+          statL2.textContent = fKey + ' MHz First-Order Breakdown L2 Error: ' + (fObj.composite_first_order_rel_l2_error * 100).toFixed(1) + '%';
+        }
+        const W = 860, H = 270, padL = 48, padR = 18, padT = 22, padB = 38;
+        const plotW = W - padL - padR, plotH = H - padT - padB;
+        const pMin = ppm[0], pMax = ppm[ppm.length - 1];
+        let maxY = 1e-6;
+        for (let i = 0; i < ppm.length; i++) {
+          if (qArr[i] > maxY) maxY = qArr[i];
+          if (mode === 'both' && cArr[i] > maxY) maxY = cArr[i];
+        }
+        // NMR convention: high ppm on left, low ppm on right
+        const xOf = p => padL + ((pMax - p) / Math.max(pMax - pMin, 1e-6)) * plotW;
+        const yOf = v => padT + plotH - (Math.max(0, v) / maxY) * plotH;
+        const poly = arr => arr.map((v, idx) => xOf(ppm[idx]).toFixed(1) + ',' + yOf(v).toFixed(1)).join(' ');
+        const diffArr = qArr.map((v, i) => Math.abs(v - (cArr[i] || 0)));
+
+        let ticks = '';
+        for (const tp of [5.0, 4.5, 4.0, 3.5, 3.0, 2.5, 2.0]) {
+          const tx = xOf(tp).toFixed(1);
+          ticks += '<line x1="' + tx + '" y1="' + padT + '" x2="' + tx + '" y2="' + (padT + plotH) + '" stroke="#1e2d4a" stroke-dasharray="3,3"/>';
+          ticks += '<text x="' + tx + '" y="' + (H - 12) + '" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="JetBrains Mono,monospace">' + tp.toFixed(1) + ' ppm</text>';
+        }
+        // Biomarker region markers (FBAL H2 4.96, FBAL CH2 3.31-3.45, DHFU CH2 3.62-3.74, GSH/GSSG/Glu 2.06-3.29)
+        const markers = [
+          [4.96, 'FBAL H2'],
+          [3.68, 'DHFU/Gly/GSH'],
+          [3.38, 'FBAL CH2 (Cardiotox)'],
+          [2.97, 'GSH/GSSG Cys'],
+          [2.36, 'Glu/Gln/GSH']
+        ];
+        let ann = '';
+        for (const [mp, ml] of markers) {
+          const mx = xOf(mp).toFixed(1);
+          ann += '<text x="' + mx + '" y="' + (padT - 6) + '" fill="#7dd3fc" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">' + ml + '</text>';
+        }
+        let curves = '';
+        if (mode === 'diff') {
+          curves += '<polyline fill="none" stroke="#ef4444" stroke-width="2.2" points="' + poly(diffArr) + '"/>';
+        } else {
+          if (mode === 'both') {
+            curves += '<polyline fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,3" points="' + poly(cArr) + '"/>';
+          }
+          curves += '<polyline fill="none" stroke="#00d4ff" stroke-width="2.1" points="' + poly(qArr) + '"/>';
+        }
+        svg.innerHTML = ticks + ann +
+          '<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="none" stroke="#1e2d4a"/>' +
+          curves;
+      }
+      if (fieldSel) fieldSel.addEventListener('change', drawNmrSvg);
+      if (modeSel) modeSel.addEventListener('change', drawNmrSvg);
+      drawNmrSvg();
     }
   } catch (e) {}
 }

@@ -11,6 +11,22 @@
    "url": "https://github.com/Pioneer-Research-Labs/ngs_library_prep"
   }
  ],
+ "benchtop-nmr-5fu-fbal-plasma-prep": [
+  {
+   "source": "albumin-1ao6",
+   "title": "Crystal structure of human serum albumin (RCSB PDB 1AO6, 2.50 A) Sudlow Site IIA drug-binding pocket and benchtop 60 MHz quantum-MPF NMR fluoropyrimidine/FBAL & glutathione plasma metabolomics",
+   "doi": "10.1093/protein/12.6.439",
+   "url": "https://doi.org/10.1093/protein/12.6.439"
+  }
+ ],
+ "benchtop-nmr-5fu-fbal-plasma-prep-hard": [
+  {
+   "source": "albumin-1ao6",
+   "title": "Crystal structure of human serum albumin (RCSB PDB 1AO6, 2.50 A) Sudlow Site IIA drug-binding pocket and benchtop 60 MHz quantum-MPF NMR fluoropyrimidine/FBAL & glutathione plasma metabolomics",
+   "doi": "10.1093/protein/12.6.439",
+   "url": "https://doi.org/10.1093/protein/12.6.439"
+  }
+ ],
  "colony-pcr-screening": [
   {
    "source": "slowpoke",

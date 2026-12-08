@@ -1,0 +1,19 @@
+METHODS — Automated Opentrons OT-2 Plasma Lock Preparation for Cryogen-Free 60 MHz (1.41 T) Benchtop Quantum-MPF NMR Deconvolution of 5-FU/FBAL Cardiotoxicity and Glutathione Redox Ratios
+
+1. Clinical & Spin-Dynamics Rationale (Human Serum Albumin PDB 1AO6 & 60 MHz Strong-Coupling Regime):
+Infusional 5-fluorouracil (5-FU) catabolism generates 5,6-dihydro-5-fluorouracil (DHFU) and 2-fluoro-beta-alanine (FBAL), the primary mediator of fluoropyrimidine coronary vasospasm and acute cardiotoxicity even in DPYD-wildtype patients (Malet-Martino & Martino, Oncologist 2002;7:288-323, DOI: 10.1634/theoncologist.7-4-288), while Human Serum Albumin Sudlow Site IIA (PDB 1AO6, 2.50 A, Sugio et al., Protein Eng. 1999;12:439-446, DOI: 10.1093/protein/12.6.439, PMID: 10388840) and cytosolic reduced/oxidized glutathione (GSH/GSSG) govern drug transport and ferroptotic/ischemic redox balance. On a cryogen-free 60 MHz (1.4095 T) Halbach benchtop NMR spectrometer, geminal and vicinal scalar couplings (|J| = 13.6-15.9 Hz) exceed chemical-shift separations (Delta_nu = 1.8-8.4 Hz), necessitating quantum Multi-Product Formula (MPF) real-time spin-dynamics basis spectra and strict pH 7.40 +/- 0.05 chemical-shift locking.
+
+2. Pre-Analytical 8-Well Sample & QC Allocation in nmr_prep_plate (180 uL Pre-Lock Volume Across A1:A6 and B1:B2):
+Assemble samples and calibrators in wells A1:A6 and controls B1:B2 of a 96-well polypropylene mixing plate (nmr_prep_plate):
+- Cycle-1 5-FU infusion deproteinized plasma ultrafiltrate (patient_5fu_fbal_plasma_tube, 500 uL): dispense 180 uL into duplicate patient TDM wells A1 and A2.
+- Acute stroke/sepsis deproteinized plasma ultrafiltrate (patient_stroke_redox_plasma_tube, 500 uL): dispense 180 uL into duplicate redox triage wells A3 and A4.
+- 0.50 mM FBAL positive cardiotoxicity QC calibrator (fbal_high_qc_tube, 300 uL): dispense 180 uL into positive QC well A5.
+- 4.0:1 GSH:GSSG normal redox specificity QC calibrator (gsh_normal_qc_tube, 300 uL): dispense 180 uL into normal redox QC well A6.
+- Ultrapure H2O blank stock (ultrapure_h2o_blank_tube, 500 uL): dispense 180 uL into TSP-d4 shim-linewidth blank well B1, and dispense 150 uL into matrix spike-recovery control well B2.
+- Complete matrix spike-recovery well B2 by adding 30 uL of the 0.50 mM FBAL calibrator (fbal_high_qc_tube) into B2 so all 8 wells (A1:A6, B1:B2) hold exactly 180 uL prior to lock-buffer addition.
+
+3. 3:1 Volumetric D2O / TSP-d4 / TFA pH 7.40 Locking, Mixing & Tierkreis-Gated 200 uL Flow-Cell Transfer:
+- Dispense 60 uL of 4x deuterated lock buffer (400 mM sodium phosphate pH 7.40 in D2O containing 4.0 mM TSP-d4 internal 1H reference at 0.000 ppm and 2.0 mM sodium trifluoroacetate internal 19F reference at -76.55 ppm; d2o_napi_tsp_tfa_lock_tube, 1000 uL) into all 8 wells A1:A6 and B1:B2 of nmr_prep_plate (achieving an exact 3:1 ratio and 240 uL total volume per well at 1x 100 mM NaPi, 1.0 mM TSP-d4, 0.5 mM TFA, 25% D2O; use a fresh tip per well under NHS DCB0129 HAZ-CQ-007 carryover isolation).
+- Homogenize each of the 8 wells (A1:A6, B1:B2) by mixing 5 cycles of 120 uL using a fresh tip per well.
+- Equilibrate for 2 min at 25 °C and verify Tierkreis 3.2 HAZ-CQ-007/008 Commit-Gate PASS (TSP-d4 FWHM <= 1.50 Hz, pH 7.40 +/- 0.08, MPF spectral residual <= 5.0%).
+- Transfer 200 uL one-to-one from each equilibrated well A1:A6 and B1:B2 of nmr_prep_plate into the matching well A1:A6 and B1:B2 of the 96-well benchtop 60 MHz NMR autosampler flow-injection plate (nmr_flowcell_plate) using a fresh tip per well (leaving 40 uL archive reserve in nmr_prep_plate).

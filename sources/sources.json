@@ -771,5 +771,21 @@
    "https://github.com/arunnadarasa/Text2WetLab"
   ],
   "note": "PDB 4GQS (2.87 A) + AF-P33261-F1 Heme Compound I [Fe(IV)=O] S-CORE SQD & NICE DG59 clopidogrel->2-oxo-clopidogrel LC-MS/MS reflex OT-2 assay"
+ },
+ {
+  "slug": "albumin-1ao6",
+  "dois": [
+   "10.1093/protein/12.6.439",
+   "10.1634/theoncologist.7-4-288"
+  ],
+  "title": "Crystal structure of human serum albumin (RCSB PDB 1AO6, 2.50 A) Sudlow Site IIA drug-binding pocket and benchtop 60 MHz quantum-MPF NMR fluoropyrimidine/FBAL & glutathione plasma metabolomics",
+  "origin": [
+   "RCSB PDB 1AO6 (CC0 1.0), Sugio et al. Protein Eng. 1999;12:439-446 & Malet-Martino Oncologist 2002"
+  ],
+  "pmcid": "PMID:10388840",
+  "known_code": [
+   "https://github.com/arunnadarasa/Text2WetLab"
+  ],
+  "note": "PDB 1AO6 (2.50 A) Sudlow Site IIA 48q dipolar+scalar NMR spin bath, HQS struqture-py + Qiskit MPF 60 MHz deconvolution & 3:1 D2O/TSP-d4/TFA OT-2 flow-cell prep"
  }
 ]

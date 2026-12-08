@@ -1,0 +1,87 @@
+{
+ "slots": {
+  "1": {
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "label": "tubes_1_5ml_1",
+   "kind": "tube_1.5ml"
+  },
+  "2": {
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "label": "nmr_prep_plate",
+   "kind": "plate_96"
+  },
+  "3": {
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "label": "nmr_flowcell_plate",
+   "kind": "plate_96"
+  }
+ },
+ "containers": {
+  "patient_5fu_fbal_plasma_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "A1"
+  },
+  "patient_stroke_redox_plasma_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "B1"
+  },
+  "fbal_high_qc_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "C1"
+  },
+  "gsh_normal_qc_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "D1"
+  },
+  "ultrapure_h2o_blank_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "A2"
+  },
+  "d2o_napi_tsp_tfa_lock_tube": {
+   "label": "tubes_1_5ml_1",
+   "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+   "slot": 1,
+   "well": "B2"
+  },
+  "nmr_prep_plate": {
+   "label": "nmr_prep_plate",
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "slot": 2
+  },
+  "nmr_flowcell_plate": {
+   "label": "nmr_flowcell_plate",
+   "load_name": "corning_96_wellplate_360ul_flat",
+   "slot": 3
+  }
+ },
+ "tips": {
+  "300": {
+   "load_name": "opentrons_96_tiprack_300ul",
+   "slot": 11
+  },
+  "20": {
+   "load_name": "opentrons_96_tiprack_20ul",
+   "slot": 10
+  }
+ },
+ "pipettes": {
+  "p20_single_gen2": {
+   "mount": "left",
+   "tips": "20"
+  },
+  "p300_single_gen2": {
+   "mount": "right",
+   "tips": "300"
+  }
+ }
+}
